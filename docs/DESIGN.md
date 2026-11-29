@@ -12,3 +12,14 @@ D/C/C/A: marca Barlow Condensed 800, títulos Source Serif 4 Variable, interface
 
 ## 07B — refinamento cromático aprovado
 Sistema semântico opcional design.colorSystem, na origem editorial. Base clara marfim #F7F5EF, papel #FFFFFF, tinta #26313A; base escura #111820, superfície #1B2530, tinta #EEF0F2. Esmeralda na marca/futebol brasileiro; aço nas regras/análises, bronze em clubes/história e avisos de revisão, vinho em competições, ameixa em números; neutros nos controles. Seleção preenchida pela cor da tinta, títulos e ações neutros, ícones e filetes por editoria, links documentais azuis, status textuais. Tintas contrastadas >=4.5 em ambas as bases e mistura de 8%; sem promessa de certificação WCAG integral. CSS editorial-colors.css isolado por atributo, outros blogs mantêm preset anterior. Arte SVG própria de sete matérias recolorida sem modificar geometria, rótulos ou dados, com imagens esquemáticas sem corte. Nova revisão humana de mídia permanece pendente. Nenhuma alteração de mascote/portal, estrutura tipográfica, rotas ou conteúdo textual.
+
+## 08A — composição editorial por proximidade
+
+A solicitação de 29/11/2026 aplica às interfaces o princípio de agrupar informações por proximidade, alinhamento, títulos e espaçamento, usando caixas onde a separação é útil. A camada compartilhada `v2/src/styles/editorial-layout.css`, carregada depois da paleta, atende home, artigos, séries, transparência e central de futebol.
+
+- Na home, título, resumo, estado e ação formam um único grupo. A ilustração fica ao lado no desktop e depois do texto no celular; permanece inteira, com crédito. O cabeçalho mantém marca, navegação circular e controles de idioma/tema em uma composição mais compacta.
+- Destaques e séries usam espaços e filetes, com fundo aberto. Categorias e pesquisa aparecem antes do arquivo esportivo, deixando a descoberta de textos próxima da abertura editorial. Os espaços de anúncios inativos deixam de ocupar a interface da prévia; a política de monetização continua desligada.
+- A central reserva superfícies para cada conjunto de tabelas e seus avisos de cobertura. Artigos mantêm uma coluna de leitura medida, introdução agrupada, sumário, referências e navegação por episódios. Séries e transparência seguem a mesma hierarquia.
+- Preservados: Barlow/Source Serif/Inter, paletas e cores por editoria, PT/EN, preferência de tema, conteúdo e fontes, caminhos e âncoras, pesquisa/filtros, acessibilidade dos controles e estado de prévia/noindex. Esta mudança não aprova nem publica editorialmente as matérias.
+
+Verificação de implementação: 216 testes existentes passaram; build estático gerou 32 páginas do Futebolando e as duas páginas de demonstração do núcleo. Conferência visual e publicação integradas são realizadas pelo portfólio consumidor.

@@ -1,7 +1,7 @@
 name: Blog engine V2 - preview checks
 on:
   push:
-    branches: ['dev/blog-engine-v2']
+    branches: ['dev/blog-engine-v2', 'design/editorial-proximidade']
     paths:
       - 'v2/**'
       - '.github/workflows/blog-engine-v2-ci.yml'

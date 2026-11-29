@@ -1,6 +1,7 @@
 ---
 import '../styles/blog.css';
 import '../styles/editorial-colors.css';
+import '../styles/editorial-layout.css';
 import '@fontsource/barlow-condensed/800.css';
 import '@fontsource-variable/source-serif-4';
 import '@fontsource-variable/inter';
@@ -57,7 +58,7 @@ const pageDescription=description??view.description;
     })();
   </script>
 </head>
-<body class="blog" style={vars} data-color-system={config.design.colorSystem?"editorial":"classic"} data-publication-mode={live?"published":"preview"} data-motif={d.motif} data-density={d.density} data-typography={ref.typography} data-navigation={ref.navigation} data-action={ref.action} data-motion={ref.motion}>
+<body class="blog" style={vars} data-layout="editorial" data-color-system={config.design.colorSystem?"editorial":"classic"} data-publication-mode={live?"published":"preview"} data-motif={d.motif} data-density={d.density} data-typography={ref.typography} data-navigation={ref.navigation} data-action={ref.action} data-motion={ref.motion}>
   <a class="skip" href="#content">{u.skip}</a>
   <div class="blog-notice">{live?pub.notice:u.notice}</div>
   <header class="blog-header" id="top">
