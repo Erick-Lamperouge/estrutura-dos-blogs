@@ -1,7 +1,7 @@
 name: Blog engine V2 - preview checks
 on:
   push:
-    branches: ['dev/blog-engine-v2', 'design/editorial-proximidade']
+    branches: ['dev/blog-engine-v2', 'design/editorial-proximidade', 'work/**']
     paths:
       - 'v2/**'
       - '.github/workflows/blog-engine-v2-ci.yml'
@@ -9,7 +9,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: blog-engine-v2-ci
+  group: blog-engine-v2-ci-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   preview:
@@ -26,63 +26,69 @@ jobs:
       - name: Validate configuration contract
         run: npm test
       - name: Install preview dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Compile preview
         run: npm run build
       - name: Verify generated routes
         run: |
-          test -s dist/futebolando/index.html
-          test -s dist/culinaria-demo/index.html
-          grep -q 'noindex,nofollow' dist/futebolando/index.html
-          grep -q 'noindex,nofollow' dist/culinaria-demo/index.html
-          test -s dist/futebolando/en/index.html
-          test -s dist/culinaria-demo/en/index.html
-          grep -q 'lang="en"' dist/futebolando/en/index.html
-          grep -q 'lang="pt-BR"' dist/futebolando/index.html
-          grep -q 'The story kicks off here' dist/futebolando/en/index.html
-          grep -q 'data-highlight-mode="curated-preview"' dist/futebolando/en/index.html
-          grep -q 'data-football-centre' dist/futebolando/index.html
-          grep -q 'data-competition="brasileirao"' dist/futebolando/index.html
-          grep -q 'data-competition="world-cup"' dist/futebolando/en/index.html
-          ! grep -q 'data-football-centre' dist/culinaria-demo/index.html
-          grep -q 'href="/futebolando/en/"' dist/futebolando/index.html
-          grep -q 'href="/futebolando/"' dist/futebolando/en/index.html
-          grep -q 'noindex,nofollow' dist/futebolando/en/index.html
-          grep -q 'noindex,nofollow' dist/culinaria-demo/en/index.html
-          test -s dist/futebolando/artigos/impedimento/index.html
-          test -s dist/futebolando/en/articles/offside/index.html
-          test -s dist/futebolando/artigos/impedimento-reinicios/index.html
-          test -s dist/futebolando/en/articles/offside-restarts/index.html
-          grep -q 'noindex,nofollow' dist/futebolando/artigos/impedimento/index.html
-          grep -q 'noindex,nofollow' dist/futebolando/en/articles/offside/index.html
-          test -s dist/blog-font-licenses/barlow-condensed.txt
-          test -s dist/blog-font-licenses/source-serif-4.txt
-          test -s dist/blog-font-licenses/inter.txt
-          test -s dist/futebolando/artigos/bola-em-jogo/index.html
-          test -s dist/futebolando/en/articles/ball-in-play/index.html
-          test -s dist/futebolando/artigos/oito-segundos-goleiro/index.html
-          test -s dist/futebolando/en/articles/goalkeeper-eight-seconds/index.html
-          test -s dist/futebolando/series/index.html
-          test -s dist/futebolando/series/regras-do-jogo/index.html
-          test -s dist/futebolando/en/series/index.html
-          test -s dist/futebolando/en/series/laws-of-the-game/index.html
-          test -s dist/futebolando/media/ball-line-schematic.svg
-          test -s dist/futebolando/media/goalkeeper-clock-schematic.svg
-          grep -q 'noindex,nofollow' dist/futebolando/series/regras-do-jogo/index.html
-          for path in real-madrid-historia libertadores-formato barcelona-jogo-posicional xg-gols-esperados; do
-            test -s "dist/futebolando/artigos/$path/index.html"
-            grep -q 'noindex,nofollow' "dist/futebolando/artigos/$path/index.html"
-          done
-          for path in real-madrid-history libertadores-format barcelona-positional-play expected-goals; do
-            test -s "dist/futebolando/en/articles/$path/index.html"
-            grep -q 'noindex,nofollow' "dist/futebolando/en/articles/$path/index.html"
-          done
-          for path in clubs competitions numbers tactics; do
-            test -s "dist/futebolando/series/$path/index.html"
-            test -s "dist/futebolando/en/series/$path/index.html"
-          done
-          test -s dist/futebolando/media/xg-example.svg
-          grep -q 'data-stat-example="illustrative"' dist/futebolando/artigos/xg-gols-esperados/index.html
+          if node -e "process.exit(JSON.parse(require('node:fs').readFileSync('content/publication.json')).mode==='preview'?0:1)"; then
+            test -s dist/futebolando/index.html
+            test -s dist/culinaria-demo/index.html
+            grep -q 'noindex,nofollow' dist/futebolando/index.html
+            grep -q 'noindex,nofollow' dist/culinaria-demo/index.html
+            test -s dist/futebolando/en/index.html
+            test -s dist/culinaria-demo/en/index.html
+            grep -q 'lang="en"' dist/futebolando/en/index.html
+            grep -q 'lang="pt-BR"' dist/futebolando/index.html
+            grep -q 'The story kicks off here' dist/futebolando/en/index.html
+            grep -q 'data-highlight-mode="curated-preview"' dist/futebolando/en/index.html
+            grep -q 'data-football-centre' dist/futebolando/index.html
+            grep -q 'data-competition="brasileirao"' dist/futebolando/index.html
+            grep -q 'data-competition="world-cup"' dist/futebolando/en/index.html
+            ! grep -q 'data-football-centre' dist/culinaria-demo/index.html
+            grep -q 'href="/futebolando/en/"' dist/futebolando/index.html
+            grep -q 'href="/futebolando/"' dist/futebolando/en/index.html
+            grep -q 'noindex,nofollow' dist/futebolando/en/index.html
+            grep -q 'noindex,nofollow' dist/culinaria-demo/en/index.html
+            test -s dist/futebolando/artigos/impedimento/index.html
+            test -s dist/futebolando/en/articles/offside/index.html
+            test -s dist/futebolando/artigos/impedimento-reinicios/index.html
+            test -s dist/futebolando/en/articles/offside-restarts/index.html
+            grep -q 'noindex,nofollow' dist/futebolando/artigos/impedimento/index.html
+            grep -q 'noindex,nofollow' dist/futebolando/en/articles/offside/index.html
+            test -s dist/blog-font-licenses/barlow-condensed.txt
+            test -s dist/blog-font-licenses/source-serif-4.txt
+            test -s dist/blog-font-licenses/inter.txt
+            test -s dist/futebolando/artigos/bola-em-jogo/index.html
+            test -s dist/futebolando/en/articles/ball-in-play/index.html
+            test -s dist/futebolando/artigos/oito-segundos-goleiro/index.html
+            test -s dist/futebolando/en/articles/goalkeeper-eight-seconds/index.html
+            test -s dist/futebolando/series/index.html
+            test -s dist/futebolando/series/regras-do-jogo/index.html
+            test -s dist/futebolando/en/series/index.html
+            test -s dist/futebolando/en/series/laws-of-the-game/index.html
+            test -s dist/futebolando/media/ball-line-schematic.svg
+            test -s dist/futebolando/media/goalkeeper-clock-schematic.svg
+            grep -q 'noindex,nofollow' dist/futebolando/series/regras-do-jogo/index.html
+            for path in real-madrid-historia libertadores-formato barcelona-jogo-posicional xg-gols-esperados; do
+              test -s "dist/futebolando/artigos/$path/index.html"
+              grep -q 'noindex,nofollow' "dist/futebolando/artigos/$path/index.html"
+            done
+            for path in real-madrid-history libertadores-format barcelona-positional-play expected-goals; do
+              test -s "dist/futebolando/en/articles/$path/index.html"
+              grep -q 'noindex,nofollow' "dist/futebolando/en/articles/$path/index.html"
+            done
+            for path in clubs competitions numbers tactics; do
+              test -s "dist/futebolando/series/$path/index.html"
+              test -s "dist/futebolando/en/series/$path/index.html"
+            done
+            test -s dist/futebolando/media/xg-example.svg
+            grep -q 'data-stat-example="illustrative"' dist/futebolando/artigos/xg-gols-esperados/index.html
+          else
+            test -s dist/futebolando/index.html
+            test -s dist/futebolando/en/index.html
+            test ! -e dist/culinaria-demo
+          fi
       - name: Verify SEO inventory and release safeguards
         run: node scripts/verify-seo-preview.mjs
       - name: Verify isolated publication build

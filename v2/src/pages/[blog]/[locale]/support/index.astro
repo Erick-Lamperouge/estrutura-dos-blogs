@@ -1,0 +1,7 @@
+---
+import SupportPage from '../../../../components/SupportPage.astro';
+import {siteConfigs} from '../../../../lib/site-context.mjs';
+import {SUPPORT_BLOG} from '../../../../lib/support.mjs';
+export function getStaticPaths(){return siteConfigs.filter(c=>c.slug===SUPPORT_BLOG).flatMap(config=>config.international.editions.filter(e=>e.path).map(e=>({params:{blog:config.slug,locale:e.path},props:{config,locale:e.locale}})));}
+---
+<SupportPage {...Astro.props}/>

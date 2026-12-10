@@ -1,10 +1,20 @@
-# Futebolando — caderno de revisão editorial
+# Futebolando — caderno de revisão editorial em português
 
-Versão de conteúdo: 202addd2d8f1000da146ce4d37402300102a4d46. Blob: 8f77552f0075cad6e8d9f8daa4e28c9d44d17832. Oito artigos e 16 edições; conferência assistida realizada, aprovação humana pendente. Este arquivo é uma apresentação de leitura do catálogo, não fonte editorial editável. Não é uma autorização de publicação. As alterações devem ser feitas em Futebolando/editorial/articles.json e novamente sincronizadas.
+Versão de conteúdo: `87c333e504d638fa06101192682920bd923f826e`. Blob do catálogo: `286e16413912da8b9260a8e7900f04748756030d`. Este caderno reproduz os oito artigos em **pt-BR** do [catálogo editorial](https://github.com/Erick-Lamperouge/futebolando/blob/87c333e504d638fa06101192682920bd923f826e/editorial/articles.json); o lote completo tem 16 versões, incluindo [as oito em inglês](REVIEW-EN.md).
+
+A revisão **assistida por IA de 10/12/2026** conferiu fatos, clareza, termos de futebol e correspondência entre os idiomas. A preparação e a consulta das fontes desta versão têm essa data. A preparação original de 26/11/2026 permanece no histórico. Os textos continuam como rascunhos, com `reviewedAt: null`: não houve revisão humana, revisão linguística independente ou aprovação de publicação nesta rodada.
+
+O [relatório de 10/12/2026](https://github.com/Erick-Lamperouge/futebolando/blob/87c333e504d638fa06101192682920bd923f826e/editorial/REVIEW-2026-12-10.md) registra os resultados e os limites. Este arquivo é uma apresentação de leitura, não a fonte de edição nem uma autorização. As correções devem começar em `futebolando/editorial/articles.json`; depois, é necessário sincronizar o núcleo e atualizar estes cadernos.
 
 ## Como revisar
 
-Leia os textos, confirme precisão, clareza, referências e ilustrações, e indique o ID da matéria e os pontos a corrigir. Aprovar texto não significa autorizar indexação ou monetização. A versão inglesa exige revisão linguística independente; a Libertadores ainda requer conferência visual do PDF e circulares aplicáveis. As ilustrações originais esquemáticas devem ser avaliadas com o texto.
+Leia os textos, as referências e as ilustrações no idioma que vai aprovar. Registre a decisão sobre a versão identificada acima e indique o ID da matéria, o idioma e os trechos de qualquer ressalva. A revisão humana do conteúdo e a revisão linguística de cada edição precisam corresponder a uma leitura real; a revisão assistida não preenche esses registros. O responsável pode avaliar os oito artigos em uma única rodada, identificando as edições abrangidas. Aprovar o texto, por si só, não registra autorização de publicação, indexação, monetização ou coleta de dados.
+
+## Evidência complementar e limite do PDF
+
+O artigo da Libertadores descreve a edição de 2026. O texto extraído dos manuais oficiais foi consultado; a [AFA confirmou em HTML os critérios de desempate em 26/5/2026](https://www.afa.com.ar/home/posts/los-criterios-de-desempate-para-definir-la-fase-de-grupos), inclusive a orientação de não retornar a critérios anteriores. A [CONMEBOL também confirma em HTML o formato e a classificação dos terceiros colocados à Sul-Americana](https://gol.conmebol.com/libertadores/pt-br/news/sorteio-da-fase-de-grupos-da-conmebol-libertadores-2026-data-horario-classificados-potes-e). Essa evidência complementa o manual e resolve a antiga dependência exclusiva da extração do PDF para esses pontos.
+
+A abertura visual do PDF de 2026 recebeu HTTP 403: suas páginas não foram inspecionadas como imagem. Não se afirma busca exaustiva de todas as circulares posteriores nem revisão humana do regulamento. A conferência assistida não identificou um motivo factual concreto para reter esse artigo separadamente; a decisão editorial sobre o lote continua pendente. O texto não deve ser apresentado como regulamento de 2027.
 
 ## Índice
 
@@ -13,7 +23,7 @@ Leia os textos, confirme precisão, clareza, referências e ilustrações, e ind
 3. [Quando a bola realmente sai de jogo?](#ball-in-play)
 4. [Os oito segundos do goleiro: por que a punição virou escanteio?](#goalkeeper-eight-seconds)
 5. [Real Madrid: como uma história de conquistas europeias se construiu](#real-madrid-history)
-6. [Como funciona a Libertadores? O formato e os critérios de 2026](#libertadores-format)
+6. [Libertadores 2026: entenda o formato e os critérios de desempate](#libertadores-format)
 7. [Barcelona: de Cruyff a Guardiola, o que é o jogo posicional?](#barcelona-positional-play)
 8. [O que é xG? Entenda por que nem toda finalização vale a mesma coisa](#expected-goals)
 
@@ -23,13 +33,17 @@ Leia os textos, confirme precisão, clareza, referências e ilustrações, e ind
 
 ## 1. Impedimento: como interpretar a posição e a participação no lance
 
-**ID:** `offside-guide` · **Status:** rascunho, revisão humana pendente.
+**ID:** `offside-guide` · **Slug:** `impedimento` · **Idioma:** `pt-BR` · **Status:** rascunho, revisão humana pendente.
+
+**Preparação atual:** 2026-12-10. `reviewedAt: null`.
 
 O atacante recebe a bola, faz o gol e só então percebe a bandeira levantada. Para entender a decisão, vale separar duas coisas: a posição do jogador e sua participação no lance.
 
 **Ilustração:** Diagrama esquemático de um campo com linha defensiva e posições de jogadores, sem representar uma partida real.
 
 ![Diagrama esquemático de um campo com linha defensiva e posições de jogadores, sem representar uma partida real.](../v2/public/futebolando/media/offside-schematic.svg)
+
+**Crédito:** Futebolando. `rights: original`.
 
 ### Entenda em 30 segundos
 
@@ -47,7 +61,7 @@ Repare que os dois podem terminar a corrida no mesmo lugar. O que faz diferença
 
 ### O que diz a Regra 11?
 
-Para estar em posição de impedimento, uma parte válida do corpo precisa estar na metade adversária, sem contar a linha central, e mais próxima da linha de gol do que a bola e o penúltimo adversário. A comparação inclui cabeça, tronco e pés, mas exclui mãos e braços; o limite do braço fica na altura da parte inferior da axila. Se o atacante estiver nivelado com o penúltimo adversário ou com os dois últimos, não estará em posição de impedimento.
+Para estar em posição de impedimento, uma parte válida do corpo precisa estar na metade adversária, sem contar a linha central, e mais próxima da linha de gol adversária do que a bola e o penúltimo adversário. A comparação inclui cabeça, tronco e pés, mas exclui mãos e braços; o limite do braço fica na altura da parte inferior da axila. Se o atacante estiver nivelado com o penúltimo adversário ou com os dois últimos, não estará em posição de impedimento.
 
 Depois de identificar a posição, o árbitro avalia a participação. Ela pode ocorrer quando o jogador toca na bola, interfere na ação de um adversário ou aproveita determinados rebotes, desvios e defesas. Confirmada a infração, a equipe adversária recebe um tiro livre indireto no local em que ela ocorreu.
 
@@ -57,11 +71,11 @@ Depois de identificar a posição, o árbitro avalia a participação. Ela pode 
 
 Um atacante que não toca na bola ainda pode interferir claramente na visão do goleiro. Em contrapartida, outro jogador pode permanecer adiantado sem participar da jogada. Há também situações em que a própria origem da bola muda a análise, como o recebimento direto de um lateral, tema do próximo episódio.
 
-Outra distinção importante aparece quando a bola passa por um defensor. Um simples desvio não elimina necessariamente o impedimento, enquanto uma ação deliberada de jogar a bola pode permitir que o atacante a receba legalmente. A exceção a essa última situação é uma defesa deliberada para evitar um gol. Por isso, não basta observar se houve contato com o adversário: é preciso interpretar a natureza da ação.
+Outra distinção importante aparece quando a bola passa por um defensor. Um simples desvio não elimina necessariamente o impedimento, enquanto uma ação deliberada de jogar a bola pode permitir que o atacante a receba legalmente. A exceção a essa última situação é uma defesa deliberada: a tentativa de impedir que uma bola entre no gol ou passe muito perto dele. Por isso, não basta observar se houve contato com o adversário: é preciso interpretar a natureza da ação.
 
 *Referências: 1.*
 
-### O instante do passe também mudou
+### O instante usado para avaliar a posição
 
 A edição 2025/26 passou a indicar uma referência específica para lançamentos com as mãos do goleiro: o fim do contato com a bola. Nos demais toques e passes de companheiros, considera-se o início do contato. Essa diferença ajuda a entender por que o quadro usado para avaliar a posição depende da forma como a bola foi jogada.
 
@@ -69,8 +83,13 @@ A edição 2025/26 passou a indicar uma referência específica para lançamento
 
 ### Fontes
 
-1. [IFAB — Law 11: Offside (2026/27 edition consulted)](https://www.theifab.com/laws/latest/offside/) — consulta registrada: 2026-11-26.
-2. [IFAB — Law changes 2025/26](https://www.theifab.com/law-changes/2025-26/) — consulta registrada: 2026-11-26.
+1. [IFAB — Law 11: Offside (2026/27 edition consulted)](https://www.theifab.com/laws/latest/offside/) — consulta registrada: 2026-12-10.
+2. [IFAB — Law changes 2025/26](https://www.theifab.com/law-changes/2025-26/) — consulta registrada: 2026-12-10.
+
+### Leitura relacionada
+
+- [Em quais reinícios não há infração de impedimento?](#offside-restarts)
+- [Quando a bola realmente sai de jogo?](#ball-in-play)
 
 ---
 
@@ -78,7 +97,9 @@ A edição 2025/26 passou a indicar uma referência específica para lançamento
 
 ## 2. Em quais reinícios não há infração de impedimento?
 
-**ID:** `offside-restarts` · **Status:** rascunho, revisão humana pendente.
+**ID:** `offside-restarts` · **Slug:** `impedimento-reinicios` · **Idioma:** `pt-BR` · **Status:** rascunho, revisão humana pendente.
+
+**Preparação atual:** 2026-12-10. `reviewedAt: null`.
 
 Um atacante pode receber a bola atrás da defesa sem que a bandeira seja levantada. Em algumas reposições, essa decisão está expressamente prevista na regra.
 
@@ -120,7 +141,12 @@ Na próxima partida, experimente observar o tipo de reposição antes de reparar
 
 ### Fontes
 
-1. [IFAB — Law 11: Offside (2026/27 edition consulted)](https://www.theifab.com/laws/latest/offside/) — consulta registrada: 2026-11-26.
+1. [IFAB — Law 11: Offside (2026/27 edition consulted)](https://www.theifab.com/laws/latest/offside/) — consulta registrada: 2026-12-10.
+
+### Leitura relacionada
+
+- [Impedimento: como interpretar a posição e a participação no lance](#offside-guide)
+- [Quando a bola realmente sai de jogo?](#ball-in-play)
 
 ---
 
@@ -128,13 +154,17 @@ Na próxima partida, experimente observar o tipo de reposição antes de reparar
 
 ## 3. Quando a bola realmente sai de jogo?
 
-**ID:** `ball-in-play` · **Status:** rascunho, revisão humana pendente.
+**ID:** `ball-in-play` · **Slug:** `bola-em-jogo` · **Idioma:** `pt-BR` · **Status:** rascunho, revisão humana pendente.
+
+**Preparação atual:** 2026-12-10. `reviewedAt: null`.
 
 A bola parece ter saído, mas o árbitro deixa a partida seguir. Entender o que realmente precisa cruzar a linha ajuda a explicar esse tipo de lance.
 
 **Ilustração:** Dois exemplos vistos de cima: uma bola ainda sobre a linha e outra inteiramente fora do campo.
 
 ![Dois exemplos vistos de cima: uma bola ainda sobre a linha e outra inteiramente fora do campo.](../v2/public/futebolando/media/ball-line-schematic.svg)
+
+**Crédito:** Futebolando. `rights: original`.
 
 ### Entenda em 30 segundos
 
@@ -162,7 +192,7 @@ A partir daí, surge uma dúvida interessante: o que acontece quando a bola bate
 
 O simples contato com um integrante da equipe de arbitragem, inclusive um assistente, não basta para interromper o lance. Se a bola permanece no campo, mas o toque muda a equipe que tem a posse, origina um ataque promissor ou manda a bola diretamente para o gol, o reinício é uma bola ao chão. Fora dessas situações, o toque por si só não determina a interrupção.
 
-A edição 2026/27 também prevê um caso específico: se um membro da comissão técnica, suplente, jogador substituído ou expulso, ou atleta temporariamente fora do campo, toca na bola que está claramente saindo, ainda em jogo, sem intenção de interferir de maneira injusta, o reinício é um tiro livre indireto para a outra equipe. A regra não prevê cartão apenas por esse contato. É uma situação diferente de esperar a bola ultrapassar totalmente a linha.
+A Regra 9 também prevê um caso específico: se um membro da comissão técnica, suplente, jogador substituído ou expulso, ou atleta temporariamente fora do campo, toca na bola que está claramente saindo, ainda em jogo, sem intenção de interferir de maneira injusta, o reinício é um tiro livre indireto para a outra equipe. A regra não prevê cartão apenas por esse contato. É uma situação diferente de esperar a bola ultrapassar totalmente a linha.
 
 *Referências: 1.*
 
@@ -174,7 +204,12 @@ Um ângulo inclinado pode esconder a parte da bola que ainda se projeta sobre a 
 
 ### Fontes
 
-1. [IFAB — Law 9: The Ball in and out of Play (2026/27 edition consulted)](https://www.theifab.com/laws/latest/the-ball-in-and-out-of-play/) — consulta registrada: 2026-11-26.
+1. [IFAB — Law 9: The Ball in and out of Play (2026/27 edition consulted)](https://www.theifab.com/laws/latest/the-ball-in-and-out-of-play/) — consulta registrada: 2026-12-10.
+
+### Leitura relacionada
+
+- [Em quais reinícios não há infração de impedimento?](#offside-restarts)
+- [Os oito segundos do goleiro: por que a punição virou escanteio?](#goalkeeper-eight-seconds)
 
 ---
 
@@ -182,13 +217,17 @@ Um ângulo inclinado pode esconder a parte da bola que ainda se projeta sobre a 
 
 ## 4. Os oito segundos do goleiro: por que a punição virou escanteio?
 
-**ID:** `goalkeeper-eight-seconds` · **Status:** rascunho, revisão humana pendente.
+**ID:** `goalkeeper-eight-seconds` · **Slug:** `oito-segundos-goleiro` · **Idioma:** `pt-BR` · **Status:** rascunho, revisão humana pendente.
 
-Demorar com a bola nas mãos deixou de provocar a antiga punição de tiro livre indireto. O novo limite e a cobrança de escanteio mudaram a forma de acompanhar essa situação.
+**Preparação atual:** 2026-12-10. `reviewedAt: null`.
+
+Desde a mudança de 2025/26, controlar a bola com as mãos por mais de oito segundos resulta em escanteio para o adversário. Entenda a contagem e o que acontece se um atacante impedir a reposição.
 
 **Ilustração:** Esquema temporal de oito segundos, com destaque para os cinco últimos segundos da contagem visual.
 
 ![Esquema temporal de oito segundos, com destaque para os cinco últimos segundos da contagem visual.](../v2/public/futebolando/media/goalkeeper-clock-schematic.svg)
+
+**Crédito:** Futebolando. `rights: original`.
 
 ### Entenda em 30 segundos
 
@@ -208,7 +247,7 @@ A contagem não começa de novo a cada quique, porque o goleiro ainda controla a
 
 Cabe ao árbitro determinar quando a bola passou ao controle do goleiro. Nos cinco segundos finais, ele utiliza a mão levantada para tornar a contagem visível. Se o limite for ultrapassado, o escanteio será cobrado do lado mais próximo da posição do goleiro no momento da punição.
 
-O cartão amarelo não acompanha necessariamente a primeira infração. A repetição da conduta, entretanto, pode levar à advertência. A cobrança e a sanção disciplinar são decisões distintas.
+O excesso de tempo, por si só, não gera cartão na primeira ocorrência. A advertência cabe quando o goleiro comete essa infração repetidamente. Outras condutas ocorridas no mesmo lance são avaliadas separadamente.
 
 *Referências: 1.*
 
@@ -228,8 +267,12 @@ A mudança de 2025/26 substituiu o limite anterior, de seis segundos, e a puniç
 
 ### Fontes
 
-1. [IFAB — Law 12: Fouls and Misconduct (2026/27 edition consulted)](https://www.theifab.com/laws/latest/fouls-and-misconduct/) — consulta registrada: 2026-11-26.
-2. [IFAB — Law changes 2025/26](https://www.theifab.com/law-changes/2025-26/) — consulta registrada: 2026-11-26.
+1. [IFAB — Law 12: Fouls and Misconduct (2026/27 edition consulted)](https://www.theifab.com/laws/latest/fouls-and-misconduct/) — consulta registrada: 2026-12-10.
+2. [IFAB — Law changes 2025/26](https://www.theifab.com/law-changes/2025-26/) — consulta registrada: 2026-12-10.
+
+### Leitura relacionada
+
+- [Quando a bola realmente sai de jogo?](#ball-in-play)
 
 ---
 
@@ -237,7 +280,9 @@ A mudança de 2025/26 substituiu o limite anterior, de seis segundos, e a puniç
 
 ## 5. Real Madrid: como uma história de conquistas europeias se construiu
 
-**ID:** `real-madrid-history` · **Status:** rascunho, revisão humana pendente.
+**ID:** `real-madrid-history` · **Slug:** `real-madrid-historia` · **Idioma:** `pt-BR` · **Status:** rascunho, revisão humana pendente.
+
+**Preparação atual:** 2026-12-10. `reviewedAt: null`.
 
 O clube espanhol tem uma relação especial com o principal torneio de clubes da Europa. Para entendê-la, vale olhar para diferentes gerações, não apenas para os troféus.
 
@@ -245,9 +290,11 @@ O clube espanhol tem uma relação especial com o principal torneio de clubes da
 
 ![Linha do tempo dos títulos europeus do Real Madrid: cinco de 1956 a 1960, títulos em 1966 e 1998 e três entre 2016 e 2018; seleção de marcos, não lista completa.](../v2/public/futebolando/media/real-madrid-timeline.svg)
 
+**Crédito:** Futebolando. `rights: original`.
+
 ### O começo de uma identidade
 
-Quando o Madrid Foot Ball Club organizou sua primeira diretoria, em 6 de março de 1902, a competição continental que hoje conhecemos como Champions League ainda não existia. Mais de meio século depois, o clube encontraria nela uma parte decisiva de sua identidade esportiva.
+Quando o Madrid Foot Ball Club elegeu sua primeira diretoria, em 6 de março de 1902, a competição continental que hoje conhecemos como Champions League ainda não existia. Mais de meio século depois, o clube encontraria nela uma parte decisiva de sua identidade esportiva.
 
 A chegada da Copa dos Campeões Europeus na década de 1950 coincidiu com uma geração de jogadores liderada em campo por Alfredo Di Stéfano. O Real venceu as cinco primeiras edições, entre 1956 e 1960. A sequência ajuda a explicar por que seu nome se tornou tão associado ao torneio.
 
@@ -277,31 +324,40 @@ Na próxima vez que comparar grandes equipes europeias, separe o histórico da f
 
 ### Fontes
 
-1. [Real Madrid — 124 years of club history (6 March 2026)](https://www.realmadrid.com/en-US/news/club/latest-news/124-anos-de-leyenda-06-03-2026) — consulta registrada: 2026-11-26.
-2. [UEFA — European Cup / Champions League honours, 30 May 2026](https://www.uefa.com/uefachampionsleague/news/0275-1541637ad1db-88aeeefefefd-1000--all-time-european-cup-honours-board/) — consulta registrada: 2026-11-26.
-3. [Real Madrid — 28 years since winning the seventh European Cup (20 May 2026)](https://www.realmadrid.com/en-US/news/club/latest-news/hace-28-anos-se-gano-la-septima-copa-de-europa-20-05-2026) — consulta registrada: 2026-11-26.
+1. [Real Madrid — 124 years of club history (6 March 2026)](https://www.realmadrid.com/en-US/news/club/latest-news/124-anos-de-leyenda-06-03-2026) — consulta registrada: 2026-12-10.
+2. [UEFA — European Cup / Champions League honours, 30 May 2026](https://www.uefa.com/uefachampionsleague/news/0275-1541637ad1db-88aeeefefefd-1000--all-time-european-cup-honours-board/) — consulta registrada: 2026-12-10.
+3. [Real Madrid — 28 years since winning the seventh European Cup (20 May 2026)](https://www.realmadrid.com/en-US/news/club/latest-news/hace-28-anos-se-gano-la-septima-copa-de-europa-20-05-2026) — consulta registrada: 2026-12-10.
+
+### Leitura relacionada
+
+- [Barcelona: de Cruyff a Guardiola, o que é o jogo posicional?](#barcelona-positional-play)
+- [O que é xG? Entenda por que nem toda finalização vale a mesma coisa](#expected-goals)
 
 ---
 
 <a id="libertadores-format"></a>
 
-## 6. Como funciona a Libertadores? O formato e os critérios de 2026
+## 6. Libertadores 2026: entenda o formato e os critérios de desempate
 
-**ID:** `libertadores-format` · **Status:** rascunho, revisão humana pendente.
+**ID:** `libertadores-format` · **Slug:** `libertadores-formato` · **Idioma:** `pt-BR` · **Status:** rascunho, revisão humana pendente.
 
-Da fase preliminar à decisão em jogo único, entenda o caminho até o título e a mudança no desempate dos grupos.
+**Preparação atual:** 2026-12-10. `reviewedAt: null`.
+
+O regulamento de 2026 mudou o desempate da fase de grupos. Entenda a ordem dos critérios, o caminho até a final e por que a decisão tem uma regra própria.
 
 **Ilustração:** Fluxo da Libertadores 2026: 32 equipes, oito grupos de quatro, 16 classificadas às oitavas, oito às quartas, quatro às semifinais, duas à final.
 
 ![Fluxo da Libertadores 2026: 32 equipes, oito grupos de quatro, 16 classificadas às oitavas, oito às quartas, quatro às semifinais, duas à final.](../v2/public/futebolando/media/libertadores-format-2026.svg)
 
+**Crédito:** Futebolando. `rights: original`.
+
 ### O caminho começa antes dos grupos
 
-Para algumas equipes, a Libertadores começa com confrontos eliminatórios preliminares. Superada essa etapa, forma-se a fase de grupos com 32 clubes. A edição de 2026 distribuiu essas equipes em oito chaves de quatro, nas quais cada participante enfrenta os três adversários em casa e fora.
+A Libertadores reúne clubes classificados diretamente para os grupos e outros que passam por fases preliminares. A edição de 2026 distribuiu 32 equipes em oito chaves de quatro, com jogos em casa e fora contra os três adversários do grupo.
 
 Ao fim das seis rodadas, os dois primeiros de cada grupo avançam às oitavas de final. O terceiro colocado ainda tem uma oportunidade continental, mas em outra competição: os playoffs das oitavas da Sul-Americana.
 
-*Referências: 2.*
+*Referências: 5, 1.*
 
 ### O desempate mudou em 2026
 
@@ -311,13 +367,13 @@ Na versão de fevereiro de 2026 do manual, a primeira comparação é restrita �
 
 Em 2025, o saldo geral era o primeiro critério. O manual daquela edição ainda considerava gols fora de casa na fase de grupos e a posição no ranking da CONMEBOL em etapas posteriores do desempate. Essas regras não devem ser transportadas automaticamente para 2026.
 
-*Referências: 1, 3.*
+*Referências: 1, 3, 4.*
 
 ### Por que a final funciona de outra maneira
 
 Nas oitavas, quartas e semifinais, os clubes jogam em ida e volta. Em igualdade de pontos, o saldo do confronto decide; persistindo o empate, a vaga é resolvida por pênaltis, sem prorrogação. Não existe um critério adicional de gol fora de casa nesse desempate.
 
-A final de 2026 é disputada em partida única. Se o placar terminar igual no tempo regulamentar, o manual prevê mais 30 minutos, divididos em dois períodos de 15. Se o empate persistir, o campeão será definido nos pênaltis.
+Para a final de 2026, o regulamento estabeleceu uma partida única. Em caso de empate no tempo regulamentar, previa mais 30 minutos, divididos em dois períodos de 15, e disputa de pênaltis se a igualdade persistisse.
 
 *Referências: 1, 2.*
 
@@ -327,13 +383,20 @@ Imagine dois times com dez pontos no grupo. Um tem saldo geral superior, mas o o
 
 Antes de comparar classificações de temporadas diferentes, lembre-se de consultar a versão aplicável do regulamento. O formato geral pode parecer familiar mesmo quando um detalhe importante mudou.
 
-*Referências: 1.*
+*Referências: 1, 4.*
 
 ### Fontes
 
-1. [CONMEBOL — Manual de Clubes Libertadores 2026, versão atualizada de fevereiro, §§2.2–2.4, pp. 54–55](https://cdn.conmebol.com/wp-content/uploads/2025/12/CL-2026-Manual-de-Clubes-POR-2.pdf) — consulta registrada: 2026-11-26.
-2. [CONMEBOL — Grupos da Libertadores 2026, 19 de março](https://gol.conmebol.com/libertadores/pt-br/news/rumo-gloria-eterna-este-sao-os-grupos-da-conmebol-libertadores-2026) — consulta registrada: 2026-11-26.
-3. [CONMEBOL — Manual de Clubes Libertadores 2025, §2.4](https://cdn.conmebol.com/wp-content/uploads/2025/01/Manual-de-Clubes-CL-2025-POR-Digital.pdf) — consulta registrada: 2026-11-26.
+1. [CONMEBOL — Manual de Clubes Libertadores 2026, versão atualizada de fevereiro, §§2.2–2.4, pp. 54–55](https://cdn.conmebol.com/wp-content/uploads/2025/12/CL-2026-Manual-de-Clubes-POR-2.pdf) — consulta registrada: 2026-12-10.
+2. [CONMEBOL — Grupos da Libertadores 2026, 19 de março](https://gol.conmebol.com/libertadores/pt-br/news/rumo-gloria-eterna-este-sao-os-grupos-da-conmebol-libertadores-2026) — consulta registrada: 2026-12-10.
+3. [CONMEBOL — Manual de Clubes Libertadores 2025, §2.4](https://cdn.conmebol.com/wp-content/uploads/2025/01/Manual-de-Clubes-CL-2025-POR-Digital.pdf) — consulta registrada: 2026-12-10.
+4. [AFA — Los criterios de desempate para definir la fase de grupos (26 May 2026)](https://www.afa.com.ar/home/posts/los-criterios-de-desempate-para-definir-la-fase-de-grupos) — consulta registrada: 2026-12-10.
+5. [CONMEBOL — Libertadores 2026: participantes, formato e classificação à Sudamericana (15 de março)](https://gol.conmebol.com/libertadores/pt-br/news/sorteio-da-fase-de-grupos-da-conmebol-libertadores-2026-data-horario-classificados-potes-e) — consulta registrada: 2026-12-10.
+
+### Leitura relacionada
+
+- [Real Madrid: como uma história de conquistas europeias se construiu](#real-madrid-history)
+- [O que é xG? Entenda por que nem toda finalização vale a mesma coisa](#expected-goals)
 
 ---
 
@@ -341,7 +404,9 @@ Antes de comparar classificações de temporadas diferentes, lembre-se de consul
 
 ## 7. Barcelona: de Cruyff a Guardiola, o que é o jogo posicional?
 
-**ID:** `barcelona-positional-play` · **Status:** rascunho, revisão humana pendente.
+**ID:** `barcelona-positional-play` · **Slug:** `barcelona-jogo-posicional` · **Idioma:** `pt-BR` · **Status:** rascunho, revisão humana pendente.
+
+**Preparação atual:** 2026-12-10. `reviewedAt: null`.
 
 Mais do que ter a bola, o jogo posicional envolve ocupar espaços e criar caminhos para avançar. A história do Barcelona ajuda a entender essa ideia.
 
@@ -349,9 +414,11 @@ Mais do que ter a bola, o jogo posicional envolve ocupar espaços e criar caminh
 
 ![Campo esquemático com jogadores distribuídos em largura e profundidade e uma combinação de terceiro homem; exemplo hipotético, não reconstrução de uma partida.](../v2/public/futebolando/media/positional-play-schematic.svg)
 
+**Crédito:** Futebolando. `rights: original`.
+
 ### Uma ideia que atravessou gerações
 
-Ao assumir o Barcelona em 1988, Johan Cruyff iniciou uma fase marcada pelo jogo ofensivo e pela circulação de bola. O chamado Dream Team venceu quatro campeonatos espanhóis consecutivos, de 1991 a 1994, e conquistou a primeira Copa dos Campeões Europeus do clube, em 1992.
+Ao assumir o Barcelona em 1988, Johan Cruyff iniciou uma fase marcada pelo jogo ofensivo e pela circulação de bola. O chamado Dream Team venceu quatro campeonatos espanhóis consecutivos, nas temporadas de 1990/91 a 1993/94, e conquistou a primeira Copa dos Campeões Europeus do clube, em 1992.
 
 Guardiola, que havia sido jogador daquele time, voltou como treinador em 2008. Em sua primeira temporada, venceu a liga espanhola, a Copa do Rei e a Champions League. Ao fim de quatro temporadas, em 2012, somava 14 troféus, entre eles duas Champions. Os resultados dimensionam o ciclo; para entender a proposta tática, vale observar também como os jogadores se distribuíam no campo.
 
@@ -379,15 +446,20 @@ O desenho que acompanha o artigo é um exemplo criado para explicar esse princí
 
 Ter a bola por mais tempo pode facilitar certas estratégias, mas a posse sozinha não mede a qualidade de um ataque. Uma equipe pode circular a bola sem criar perigo, enquanto outra progride rapidamente após recuperá-la. É por isso que a leitura tática ganha quando observa onde as ações acontecem, contra que adversário e que oportunidades elas produzem.
 
-A série Futebol em números dará continuidade a essa questão ao explicar o xG, uma métrica que permite discutir a qualidade das finalizações sem confundir o número de chutes com o número de gols.
+A série Futebol em números aprofunda essa questão ao explicar o xG, uma métrica que permite discutir a qualidade das finalizações sem confundir o número de chutes com o número de gols.
 
 *Referências: 3.*
 
 ### Fontes
 
-1. [FC Barcelona — 1988–1996: the Dream Team](https://www.fcbarcelona.com/en/card/643913/1988-1996-the-era-of-the-dream-team) — consulta registrada: 2026-11-26.
-2. [FC Barcelona — Pep Guardiola's Barça, 2008–2012](https://www.fcbarcelona.com/en/guardiolas-barcelona) — consulta registrada: 2026-11-26.
-3. [FIFA Training Centre — width, depth and third-player movement in practice](https://www.fifatrainingcentre.com/en/practice/training-perspectives/on-the-training-ground-with/gilberto-silva/on-the-training-ground-with-gilberto-silva-part-2.php) — consulta registrada: 2026-11-26.
+1. [FC Barcelona — 1988–1996: the Dream Team](https://www.fcbarcelona.com/en/card/643913/1988-1996-the-era-of-the-dream-team) — consulta registrada: 2026-12-10.
+2. [FC Barcelona — Pep Guardiola's Barça, 2008–2012](https://www.fcbarcelona.com/en/guardiolas-barcelona) — consulta registrada: 2026-12-10.
+3. [FIFA Training Centre — width, depth and third-player movement in practice](https://www.fifatrainingcentre.com/en/practice/training-perspectives/on-the-training-ground-with/gilberto-silva/on-the-training-ground-with-gilberto-silva-part-2.php) — consulta registrada: 2026-12-10.
+
+### Leitura relacionada
+
+- [O que é xG? Entenda por que nem toda finalização vale a mesma coisa](#expected-goals)
+- [Real Madrid: como uma história de conquistas europeias se construiu](#real-madrid-history)
 
 ---
 
@@ -395,13 +467,17 @@ A série Futebol em números dará continuidade a essa questão ao explicar o xG
 
 ## 8. O que é xG? Entenda por que nem toda finalização vale a mesma coisa
 
-**ID:** `expected-goals` · **Status:** rascunho, revisão humana pendente.
+**ID:** `expected-goals` · **Slug:** `xg-gols-esperados` · **Idioma:** `pt-BR` · **Status:** rascunho, revisão humana pendente.
+
+**Preparação atual:** 2026-12-10. `reviewedAt: null`.
 
 Um time pode finalizar muito e criar pouco perigo. Os gols esperados ajudam a distinguir a quantidade de chutes da qualidade das oportunidades.
 
 **Ilustração:** Exemplo fictício: equipe A, seis finalizações de 0,05 xG, total 0,30; equipe B, duas finalizações de 0,35 e 0,25 xG, total 0,60.
 
 ![Exemplo fictício: equipe A, seis finalizações de 0,05 xG, total 0,30; equipe B, duas finalizações de 0,35 e 0,25 xG, total 0,60.](../v2/public/futebolando/media/xg-example.svg)
+
+**Crédito:** Futebolando. `rights: original`.
 
 ### O que o xG realmente mede?
 
@@ -437,6 +513,9 @@ Por isso, nesta série vamos usar estatísticas para formular perguntas e interp
 
 ### Fontes
 
-1. [StatsBomb — Understanding StatsBomb Radars (xG model and per-90 metrics)](https://blogarchive.statsbomb.com/articles/soccer/understanding-statsbomb-radars/) — consulta registrada: 2026-11-26.
-2. [StatsBomb — The beginner's guide to football analytics](https://blogarchive.statsbomb.com/articles/soccer/the-beginners-guide-to-reading-writing-and-pitching-about-football-analytics/) — consulta registrada: 2026-11-26.
+1. [StatsBomb — Understanding StatsBomb Radars (xG model and per-90 metrics)](https://blogarchive.statsbomb.com/articles/soccer/understanding-statsbomb-radars/) — consulta registrada: 2026-12-10.
+2. [StatsBomb — The beginner's guide to football analytics](https://blogarchive.statsbomb.com/articles/soccer/the-beginners-guide-to-reading-writing-and-pitching-about-football-analytics/) — consulta registrada: 2026-12-10.
 
+### Leitura relacionada
+
+- [Barcelona: de Cruyff a Guardiola, o que é o jogo posicional?](#barcelona-positional-play)

@@ -1,24 +1,28 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
+import {preview} from 'astro';
 import {mkdirSync,readFileSync} from 'node:fs';
+import {publicationPlan} from '../src/lib/publication-plan.mjs';
 const load=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'));
-const catalog=load('content/articles.json'),series=load('content/series.json');
+const config=load('config/futebolando.json'),profile=load('config/futebolando-trust.json'),support=load('config/futebolando-support.json');
+const plan=publicationPlan(config,load('content/articles.json'),load('content/series.json'),load('content/publication.json'),{asOf:new Date().toISOString().slice(0,10),readMedia:p=>readFileSync(new URL('../public'+p,import.meta.url))});
+const catalog=plan.articles,series=plan.series,robots=plan.indexable?'index,follow':'noindex,nofollow';
 const fixture=load('config/culinaria-demo.json');
-import {spawn} from 'node:child_process';
-const origin='http://127.0.0.1:4321';
-const server=spawn(process.platform==='win32'?'npm.cmd':'npm',['run','preview','--','--host','127.0.0.1','--port','4321'],{stdio:'inherit'});
+const server=await preview({server:{host:'127.0.0.1',port:4321},logLevel:'silent'});
+const origin='http://127.0.0.1:'+server.port;
 let browser;
 try{
-  for(let i=0;i<60;i++){try{if((await fetch(origin+'/futebolando/')).ok)break;}catch{}await new Promise(r=>setTimeout(r,500));}
-  browser=await chromium.launch({headless:true});
+  browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:process.env.CHROMIUM_PATH?['--no-sandbox']:[]});
   mkdirSync('review-shots',{recursive:true});
   for(const [name,route,locale,motif,width,height] of [
     ['futebolando-desktop','/futebolando/','pt-BR','pitch',1440,1050],
     ['futebolando-mobile','/futebolando/','pt-BR','pitch',390,844],
     ['futebolando-small','/futebolando/','pt-BR','pitch',320,700],
     ['futebolando-english','/futebolando/en/','en','pitch',1280,900],
-    ['culinaria-desktop','/culinaria-demo/','pt-BR','table',1440,1050],
-    ['culinaria-mobile','/culinaria-demo/en/','en','table',390,844]
+    ...(!plan.live?[
+      ['culinaria-desktop','/culinaria-demo/','pt-BR','table',1440,1050],
+      ['culinaria-mobile','/culinaria-demo/en/','en','table',390,844]
+    ]:[])
   ]){
     const localized=catalog.filter(a=>a.editions[locale]);
     const expectedStories=motif==='pitch'?localized.length:fixture.preview.cards.length;
@@ -27,7 +31,7 @@ try{
     await page.goto(origin+route,{waitUntil:'networkidle'});
     assert.equal(await page.locator('html').getAttribute('lang'),locale);
     assert.equal(await page.locator('body').getAttribute('data-motif'),motif);
-    assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),'noindex,nofollow');
+    assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),motif==='pitch'?robots:'noindex,nofollow');
     assert.equal(await page.locator('h1').count(),1);
     assert.equal(await page.locator('[data-pauta]:visible').count(),expectedStories);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),'overflow '+name);
@@ -53,13 +57,14 @@ try{
       // Wait for the selected control's finite CSS transition before inspecting its final color.
       await page.waitForFunction(()=>getComputedStyle(document.querySelector('[data-category-filter=all]')).backgroundColor===getComputedStyle(document.body).color,undefined,{timeout:3000});
       const got=await page.evaluate(()=>{
-        const style=(q,p='color')=>getComputedStyle(document.querySelector(q))[p];
+        const style=(q,p='color')=>{const el=document.querySelector(q);return el?getComputedStyle(el)[p]:null;};
         const roles=[...document.querySelectorAll('.primary-nav [data-tone]:not([aria-current]) .nav-icon')].map(e=>getComputedStyle(e).color);
-        return {bg:style('body','backgroundColor'),ink:style('body'),heading:style('.section-kicker'),selected:style('[data-category-filter=all]','backgroundColor'),brand:style('.brand span'),club:style('[data-article-id=real-madrid-history] .eyebrow'),rules:style('[data-article-id=offside-guide] .eyebrow'),stats:style('[data-article-id=expected-goals] .eyebrow'),cup:style('[data-article-id=libertadores-format] .eyebrow'),draft:style('[data-article-id=real-madrid-history] .draft-label'),action:style('[data-article-id=real-madrid-history] .editorial-action'),roles:[...new Set(roles)]};
+        return {bg:style('body','backgroundColor'),ink:style('body'),heading:style('.section-kicker'),selected:style('[data-category-filter=all]','backgroundColor'),brand:style('.brand span'),club:style('[data-article-id=real-madrid-history] .eyebrow'),rules:style('[data-article-id=offside-guide] .eyebrow'),stats:style('[data-article-id=expected-goals] .eyebrow'),cup:style('[data-article-id=libertadores-format] .eyebrow'),draft:style('[data-article-id=real-madrid-history] .draft-label'),action:style('[data-pauta] .editorial-action'),roles:[...new Set(roles)]};
       });
       const expected=mode==='dark'?{bg:'rgb(17, 24, 32)',ink:'rgb(238, 240, 242)',brand:'rgb(135, 198, 160)',club:'rgb(226, 184, 120)',rules:'rgb(154, 189, 230)',stats:'rgb(199, 180, 223)',cup:'rgb(232, 165, 173)'}:{bg:'rgb(247, 245, 239)',ink:'rgb(38, 49, 58)',brand:'rgb(32, 103, 68)',club:'rgb(128, 85, 34)',rules:'rgb(40, 92, 128)',stats:'rgb(102, 82, 128)',cup:'rgb(142, 70, 84)'};
-      for(const [k,v] of Object.entries(expected))assert.equal(got[k],v,name+' '+mode+' '+k);
-      assert.equal(got.heading,got.ink,name+' '+mode+' section heading');assert.equal(got.selected,got.ink,name+' '+mode+' selected filter');assert.equal(got.action,got.ink,name+' '+mode+' editorial action');assert.equal(got.draft,got.club,name+' '+mode+' review status');
+      for(const [k,v] of Object.entries(expected)){if(plan.live&&['club','rules','stats','cup'].includes(k)&&got[k]===null)continue;assert.equal(got[k],v,name+' '+mode+' '+k);}
+      assert.equal(got.heading,got.ink,name+' '+mode+' section heading');assert.equal(got.selected,got.ink,name+' '+mode+' selected filter');assert.equal(got.action,got.ink,name+' '+mode+' editorial action');
+      if(plan.live)assert.equal(await page.locator('.draft-label').count(),0);else assert.equal(got.draft,got.club,name+' '+mode+' review status');
       assert.ok(got.roles.length>=3,'Navigation icons must not all have one color');
     };
     await verifyColors('light');
@@ -76,8 +81,8 @@ try{
     assert.equal(await page.locator('#blog-theme').inputValue(),'dark');
     assert.equal(await page.locator('html').getAttribute('data-blog-theme'),'dark');
     if(motif==='pitch'){
-      assert.equal(await page.locator('[data-highlight-mode]').getAttribute('data-highlight-mode'),'curated-preview');
-      assert.equal(await page.locator('[data-highlight-article]').count(),2);
+      assert.ok((plan.live?['recency-only','hybrid']:['curated-preview']).includes(await page.locator('[data-highlight-mode]').getAttribute('data-highlight-mode')));
+      assert.equal(await page.locator('[data-highlight-article]').count(),Math.max(0,Math.min(3,localized.length)-1));
       assert.equal(await page.locator('[data-football-centre]').count(),1);
       assert.equal(await page.locator('[data-competition]').count(),2);
       assert.equal(await page.locator('[data-competition="brasileirao"] tbody tr').count(),20);
@@ -118,7 +123,33 @@ try{
     await page.waitForFunction(()=>document.documentElement.dataset.blogTheme==='dark');
     await page.emulateMedia({reducedMotion:'reduce'});
     assert.equal(await page.locator('[data-category-filter]').first().evaluate(el=>getComputedStyle(el).transitionDuration),'0s');
-    if(motif==='pitch'){
+    if(motif==='pitch'&&plan.live){
+      // A legitimate launch may release only one article; test only its real routes.
+      const article=catalog.find(a=>a.editions[other]),record=plan.records[article.id];
+      await page.locator('[data-article-id="'+article.id+'"] .editorial-action').focus();await page.keyboard.press('Enter');
+      await page.waitForURL(/\/(artigos|articles)\//);
+      assert.equal(await page.locator('article.article-page h1').count(),1);
+      assert.equal(await page.locator('.article-references a').count(),article.sources.length);
+      assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),robots);
+      const schema=JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+      assert.equal(schema.author.name,record.author.name);assert.equal(schema.datePublished,record.publishedAt);
+      assert.equal(await page.locator('.draft-label').count(),0);
+      assert.equal(await page.locator('.blog-languages a').count(),Object.keys(article.editions).length);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'published article overflow');
+      await page.screenshot({path:'review-shots/'+name+'-article.png',fullPage:true,animations:'disabled'});
+      await page.locator('[data-trust-link]').click();
+      assert.equal(await page.locator('[data-trust-page]').count(),1);
+      assert.equal(await page.locator('[data-contact-pending]').count(),0);
+      assert.equal(await page.locator('a[href^="mailto:"]').count(),1);
+      assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),robots);
+      await page.locator('[data-support-link]').click();
+      assert.equal(await page.locator('[data-support-page]').count(),1);
+      assert.equal(await page.locator('[data-financial-support]').count(),support.methods.length?1:0);
+      assert.equal(await page.locator('form,iframe').count(),0);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'published support overflow');
+      await page.screenshot({path:'review-shots/'+name+'-support.png',fullPage:true,animations:'disabled'});
+    }
+    if(motif==='pitch'&&!plan.live){
       const articleLink=page.locator('[data-article-id="offside-guide"] .editorial-action');
       await articleLink.focus();await page.keyboard.press('Enter');
       await page.waitForURL(/\/(artigos|articles)\//);
@@ -160,8 +191,9 @@ try{
       await page.screenshot({path:'review-shots/'+name+'-xg.png',fullPage:true,animations:'disabled'});
       await page.locator('[data-trust-link]').click();
       assert.equal(await page.locator('[data-trust-page]').count(),1);
-      assert.equal(await page.locator('[data-contact-pending]').count(),1);
-      assert.equal(await page.locator('form, a[href^="mailto:"],iframe,script[src*="googletagmanager"]').count(),0);
+      assert.equal(await page.locator('[data-contact-pending]').count(),profile.operator===null?1:0);
+      assert.equal(await page.locator('a[href^="mailto:"]').count(),profile.operator===null?0:1);
+      assert.equal(await page.locator('form,iframe,script[src*="googletagmanager"]').count(),0);
       assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),'noindex,nofollow');
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'trust overflow');
       await page.screenshot({path:'review-shots/'+name+'-trust.png',fullPage:true,animations:'disabled'});
@@ -173,4 +205,4 @@ try{
     await page.close();
     console.log('PASS browser '+name);
   }
-}finally{await browser?.close();server.kill();}
+}finally{await browser?.close();await server.stop();}

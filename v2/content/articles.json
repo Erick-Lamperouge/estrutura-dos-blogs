@@ -5,7 +5,7 @@
     "category": "regras",
     "format": "guia",
     "status": "draft",
-    "preparedAt": "2026-11-26",
+    "preparedAt": "2026-12-10",
     "reviewedAt": null,
     "previewCardIndex": 0,
     "media": {
@@ -24,13 +24,13 @@
         "id": "ifab-11",
         "title": "IFAB — Law 11: Offside (2026/27 edition consulted)",
         "url": "https://www.theifab.com/laws/latest/offside/",
-        "checkedAt": "2026-11-26"
+        "checkedAt": "2026-12-10"
       },
       {
         "id": "ifab-changes-2025",
         "title": "IFAB — Law changes 2025/26",
         "url": "https://www.theifab.com/law-changes/2025-26/",
-        "checkedAt": "2026-11-26"
+        "checkedAt": "2026-12-10"
       }
     ],
     "related": [
@@ -71,7 +71,7 @@
             "role": "rule",
             "heading": "O que diz a Regra 11?",
             "paragraphs": [
-              "Para estar em posição de impedimento, uma parte válida do corpo precisa estar na metade adversária, sem contar a linha central, e mais próxima da linha de gol do que a bola e o penúltimo adversário. A comparação inclui cabeça, tronco e pés, mas exclui mãos e braços; o limite do braço fica na altura da parte inferior da axila. Se o atacante estiver nivelado com o penúltimo adversário ou com os dois últimos, não estará em posição de impedimento.",
+              "Para estar em posição de impedimento, uma parte válida do corpo precisa estar na metade adversária, sem contar a linha central, e mais próxima da linha de gol adversária do que a bola e o penúltimo adversário. A comparação inclui cabeça, tronco e pés, mas exclui mãos e braços; o limite do braço fica na altura da parte inferior da axila. Se o atacante estiver nivelado com o penúltimo adversário ou com os dois últimos, não estará em posição de impedimento.",
               "Depois de identificar a posição, o árbitro avalia a participação. Ela pode ocorrer quando o jogador toca na bola, interfere na ação de um adversário ou aproveita determinados rebotes, desvios e defesas. Confirmada a infração, a equipe adversária recebe um tiro livre indireto no local em que ela ocorreu."
             ],
             "sourceIds": [
@@ -84,7 +84,7 @@
             "heading": "Quando a posição não conta toda a história",
             "paragraphs": [
               "Um atacante que não toca na bola ainda pode interferir claramente na visão do goleiro. Em contrapartida, outro jogador pode permanecer adiantado sem participar da jogada. Há também situações em que a própria origem da bola muda a análise, como o recebimento direto de um lateral, tema do próximo episódio.",
-              "Outra distinção importante aparece quando a bola passa por um defensor. Um simples desvio não elimina necessariamente o impedimento, enquanto uma ação deliberada de jogar a bola pode permitir que o atacante a receba legalmente. A exceção a essa última situação é uma defesa deliberada para evitar um gol. Por isso, não basta observar se houve contato com o adversário: é preciso interpretar a natureza da ação."
+              "Outra distinção importante aparece quando a bola passa por um defensor. Um simples desvio não elimina necessariamente o impedimento, enquanto uma ação deliberada de jogar a bola pode permitir que o atacante a receba legalmente. A exceção a essa última situação é uma defesa deliberada: a tentativa de impedir que uma bola entre no gol ou passe muito perto dele. Por isso, não basta observar se houve contato com o adversário: é preciso interpretar a natureza da ação."
             ],
             "sourceIds": [
               "ifab-11"
@@ -93,7 +93,7 @@
           {
             "id": "mudanca",
             "role": "history",
-            "heading": "O instante do passe também mudou",
+            "heading": "O instante usado para avaliar a posição",
             "paragraphs": [
               "A edição 2025/26 passou a indicar uma referência específica para lançamentos com as mãos do goleiro: o fim do contato com a bola. Nos demais toques e passes de companheiros, considera-se o início do contato. Essa diferença ajuda a entender por que o quadro usado para avaliar a posição depende da forma como a bola foi jogada."
             ],
@@ -137,7 +137,7 @@
             "role": "rule",
             "heading": "What does Law 11 say?",
             "paragraphs": [
-              "To be in an offside position, a relevant part of the player's body must be in the opponents' half, excluding the halfway line, and closer to the goal line than both the ball and the second-last opponent. The head, body and feet count, but hands and arms do not; the arm boundary is level with the bottom of the armpit. A player level with the second-last opponent or with the last two opponents is onside.",
+              "To be in an offside position, a relevant part of the player's body must be in the opponents' half, excluding the halfway line, and closer to the opponents' goal line than both the ball and the second-last opponent. The head, body and feet count, but hands and arms do not; the arm boundary is level with the bottom of the armpit. A player level with the second-last opponent or with the last two opponents is onside.",
               "The next question is involvement. A player may become involved by playing the ball, interfering with an opponent or benefiting from certain rebounds, deflections or saves. If an offside offence occurs, the opposing team receives an indirect free kick where it occurred."
             ],
             "sourceIds": [
@@ -150,7 +150,7 @@
             "heading": "When position is only part of the story",
             "paragraphs": [
               "A forward may clearly obstruct a goalkeeper's view without touching the ball. Another player may stand in an advanced position without affecting play. How the ball arrives can also matter: direct receipt from a throw-in is one of the exceptions explored in the next episode.",
-              "Another distinction arises when the ball reaches a defender. A mere deflection does not necessarily remove the offside restriction, whereas a deliberate play by an opponent can allow the forward to receive the ball legally. A deliberate save is an exception to the latter principle. The key is not simply whether a defender touched the ball, but what kind of action took place."
+              "Another distinction arises when the ball reaches a defender. A mere deflection does not necessarily remove the offside restriction, whereas a deliberate play by an opponent can allow the forward to receive the ball legally. A deliberate save is an exception: an attempt to stop a ball heading into or very close to the goal. The key is not simply whether a defender touched the ball, but what kind of action took place."
             ],
             "sourceIds": [
               "ifab-11"
@@ -159,7 +159,7 @@
           {
             "id": "change",
             "role": "history",
-            "heading": "The timing of the pass has changed too",
+            "heading": "The reference moment for assessing position",
             "paragraphs": [
               "The 2025/26 edition introduced a specific reference for a goalkeeper's throw: the end of contact with the ball. For other plays or touches by teammates, the beginning of contact is used. This helps explain why the reference frame depends on how the ball was played."
             ],
@@ -178,7 +178,7 @@
     "category": "regras",
     "format": "guia",
     "status": "draft",
-    "preparedAt": "2026-11-26",
+    "preparedAt": "2026-12-10",
     "reviewedAt": null,
     "previewCardIndex": null,
     "media": null,
@@ -187,7 +187,7 @@
         "id": "ifab-11",
         "title": "IFAB — Law 11: Offside (2026/27 edition consulted)",
         "url": "https://www.theifab.com/laws/latest/offside/",
-        "checkedAt": "2026-11-26"
+        "checkedAt": "2026-12-10"
       }
     ],
     "related": [
@@ -282,7 +282,7 @@
             "heading": "See it in practice",
             "paragraphs": [
               "Imagine a throw-in near the opponents' penalty area. A forward stands beyond the defenders and receives the ball directly from the thrower. That position would attract attention during an ordinary pass, but the source of the ball changes the situation.",
-              "The distinction is easy to miss. The player has not gained permission to remain offside for the rest of the move; this particular receipt is simply treated differently."
+              "The distinction is easy to miss. The exception does not cover the rest of the move; it applies to receiving the ball directly from that restart."
             ],
             "sourceIds": [
               "ifab-11"
@@ -333,7 +333,7 @@
     "category": "regras",
     "format": "guia",
     "status": "draft",
-    "preparedAt": "2026-11-26",
+    "preparedAt": "2026-12-10",
     "reviewedAt": null,
     "previewCardIndex": null,
     "media": {
@@ -352,7 +352,7 @@
         "id": "ifab-9",
         "title": "IFAB — Law 9: The Ball in and out of Play (2026/27 edition consulted)",
         "url": "https://www.theifab.com/laws/latest/the-ball-in-and-out-of-play/",
-        "checkedAt": "2026-11-26"
+        "checkedAt": "2026-12-10"
       }
     ],
     "related": [
@@ -406,7 +406,7 @@
             "heading": "E se a bola tocar no árbitro?",
             "paragraphs": [
               "O simples contato com um integrante da equipe de arbitragem, inclusive um assistente, não basta para interromper o lance. Se a bola permanece no campo, mas o toque muda a equipe que tem a posse, origina um ataque promissor ou manda a bola diretamente para o gol, o reinício é uma bola ao chão. Fora dessas situações, o toque por si só não determina a interrupção.",
-              "A edição 2026/27 também prevê um caso específico: se um membro da comissão técnica, suplente, jogador substituído ou expulso, ou atleta temporariamente fora do campo, toca na bola que está claramente saindo, ainda em jogo, sem intenção de interferir de maneira injusta, o reinício é um tiro livre indireto para a outra equipe. A regra não prevê cartão apenas por esse contato. É uma situação diferente de esperar a bola ultrapassar totalmente a linha."
+              "A Regra 9 também prevê um caso específico: se um membro da comissão técnica, suplente, jogador substituído ou expulso, ou atleta temporariamente fora do campo, toca na bola que está claramente saindo, ainda em jogo, sem intenção de interferir de maneira injusta, o reinício é um tiro livre indireto para a outra equipe. A regra não prevê cartão apenas por esse contato. É uma situação diferente de esperar a bola ultrapassar totalmente a linha."
             ],
             "sourceIds": [
               "ifab-9"
@@ -471,7 +471,7 @@
             "heading": "What if the ball strikes the referee?",
             "paragraphs": [
               "Contact with a match official, including an assistant referee, is not enough on its own to stop the move. If the ball remains on the field but possession changes, a promising attack begins or the ball goes straight into a goal, play resumes with a dropped ball. Outside those circumstances, contact itself does not require play to stop.",
-              "The 2026/27 edition also covers a specific situation: if a team official, substitute, substituted or sent-off player, or a player temporarily off the field, touches a ball that is clearly going out while it is still in play, without intending to interfere unfairly, the other team receives an indirect free kick. No disciplinary sanction is imposed for that contact alone. This differs from waiting for the ball to cross the boundary completely."
+              "Law 9 also covers a specific situation: if a team official, substitute, substituted or sent-off player, or a player temporarily off the field, touches a ball that is clearly going out while it is still in play, without intending to interfere unfairly, the other team receives an indirect free kick. No disciplinary sanction is imposed for that contact alone. This differs from waiting for the ball to cross the boundary completely."
             ],
             "sourceIds": [
               "ifab-9"
@@ -498,7 +498,7 @@
     "category": "regras",
     "format": "guia",
     "status": "draft",
-    "preparedAt": "2026-11-26",
+    "preparedAt": "2026-12-10",
     "reviewedAt": null,
     "previewCardIndex": null,
     "media": {
@@ -517,13 +517,13 @@
         "id": "ifab-12",
         "title": "IFAB — Law 12: Fouls and Misconduct (2026/27 edition consulted)",
         "url": "https://www.theifab.com/laws/latest/fouls-and-misconduct/",
-        "checkedAt": "2026-11-26"
+        "checkedAt": "2026-12-10"
       },
       {
         "id": "ifab-changes-2025",
         "title": "IFAB — Law changes 2025/26",
         "url": "https://www.theifab.com/law-changes/2025-26/",
-        "checkedAt": "2026-11-26"
+        "checkedAt": "2026-12-10"
       }
     ],
     "related": [
@@ -533,7 +533,7 @@
       "pt-BR": {
         "slug": "oito-segundos-goleiro",
         "title": "Os oito segundos do goleiro: por que a punição virou escanteio?",
-        "summary": "Demorar com a bola nas mãos deixou de provocar a antiga punição de tiro livre indireto. O novo limite e a cobrança de escanteio mudaram a forma de acompanhar essa situação.",
+        "summary": "Desde a mudança de 2025/26, controlar a bola com as mãos por mais de oito segundos resulta em escanteio para o adversário. Entenda a contagem e o que acontece se um atacante impedir a reposição.",
         "sections": [
           {
             "id": "rapido",
@@ -564,7 +564,7 @@
             "heading": "O que diz a Regra 12.3?",
             "paragraphs": [
               "Cabe ao árbitro determinar quando a bola passou ao controle do goleiro. Nos cinco segundos finais, ele utiliza a mão levantada para tornar a contagem visível. Se o limite for ultrapassado, o escanteio será cobrado do lado mais próximo da posição do goleiro no momento da punição.",
-              "O cartão amarelo não acompanha necessariamente a primeira infração. A repetição da conduta, entretanto, pode levar à advertência. A cobrança e a sanção disciplinar são decisões distintas."
+              "O excesso de tempo, por si só, não gera cartão na primeira ocorrência. A advertência cabe quando o goleiro comete essa infração repetidamente. Outras condutas ocorridas no mesmo lance são avaliadas separadamente."
             ],
             "sourceIds": [
               "ifab-12"
@@ -599,7 +599,7 @@
       "en": {
         "slug": "goalkeeper-eight-seconds",
         "title": "The goalkeeper's eight seconds: why the sanction became a corner",
-        "summary": "Holding the ball for too long no longer leads to the old indirect free kick sanction. A new time limit and a corner kick have changed how this situation is handled.",
+        "summary": "Since the 2025/26 change, controlling the ball with the hands for longer than eight seconds results in a corner for the opposition. Learn how the countdown works and what happens if an attacker prevents release.",
         "sections": [
           {
             "id": "quick",
@@ -630,7 +630,7 @@
             "heading": "What does Law 12.3 say?",
             "paragraphs": [
               "The referee decides when the goalkeeper has control of the ball. During the final five seconds, a raised hand makes the countdown visible. If the limit is exceeded, the corner is taken from the side nearest the goalkeeper's position when penalised.",
-              "A first offence does not automatically bring a yellow card. Repeated offences, however, can lead to a caution. The restart and the disciplinary decision are separate matters."
+              "The time-limit offence alone brings no disciplinary sanction on a first occurrence. A goalkeeper who repeatedly commits it is cautioned. Other misconduct in the same incident is assessed separately."
             ],
             "sourceIds": [
               "ifab-12"
@@ -670,7 +670,7 @@
     "category": "clubes",
     "format": "historia",
     "status": "draft",
-    "preparedAt": "2026-11-26",
+    "preparedAt": "2026-12-10",
     "reviewedAt": null,
     "previewCardIndex": null,
     "media": {
@@ -689,19 +689,19 @@
         "id": "rm-history",
         "title": "Real Madrid — 124 years of club history (6 March 2026)",
         "url": "https://www.realmadrid.com/en-US/news/club/latest-news/124-anos-de-leyenda-06-03-2026",
-        "checkedAt": "2026-11-26"
+        "checkedAt": "2026-12-10"
       },
       {
         "id": "uefa-record",
         "title": "UEFA — European Cup / Champions League honours, 30 May 2026",
         "url": "https://www.uefa.com/uefachampionsleague/news/0275-1541637ad1db-88aeeefefefd-1000--all-time-european-cup-honours-board/",
-        "checkedAt": "2026-11-26"
+        "checkedAt": "2026-12-10"
       },
       {
         "id": "rm-seventh",
         "title": "Real Madrid — 28 years since winning the seventh European Cup (20 May 2026)",
         "url": "https://www.realmadrid.com/en-US/news/club/latest-news/hace-28-anos-se-gano-la-septima-copa-de-europa-20-05-2026",
-        "checkedAt": "2026-11-26"
+        "checkedAt": "2026-12-10"
       }
     ],
     "related": [
@@ -719,7 +719,7 @@
             "role": "context",
             "heading": "O começo de uma identidade",
             "paragraphs": [
-              "Quando o Madrid Foot Ball Club organizou sua primeira diretoria, em 6 de março de 1902, a competição continental que hoje conhecemos como Champions League ainda não existia. Mais de meio século depois, o clube encontraria nela uma parte decisiva de sua identidade esportiva.",
+              "Quando o Madrid Foot Ball Club elegeu sua primeira diretoria, em 6 de março de 1902, a competição continental que hoje conhecemos como Champions League ainda não existia. Mais de meio século depois, o clube encontraria nela uma parte decisiva de sua identidade esportiva.",
               "A chegada da Copa dos Campeões Europeus na década de 1950 coincidiu com uma geração de jogadores liderada em campo por Alfredo Di Stéfano. O Real venceu as cinco primeiras edições, entre 1956 e 1960. A sequência ajuda a explicar por que seu nome se tornou tão associado ao torneio."
             ],
             "sourceIds": [
@@ -831,7 +831,7 @@
     "category": "competicoes",
     "format": "guia",
     "status": "draft",
-    "preparedAt": "2026-11-26",
+    "preparedAt": "2026-12-10",
     "reviewedAt": null,
     "previewCardIndex": 1,
     "media": {
@@ -850,19 +850,31 @@
         "id": "conmebol-2026",
         "title": "CONMEBOL — Manual de Clubes Libertadores 2026, versão atualizada de fevereiro, §§2.2–2.4, pp. 54–55",
         "url": "https://cdn.conmebol.com/wp-content/uploads/2025/12/CL-2026-Manual-de-Clubes-POR-2.pdf",
-        "checkedAt": "2026-11-26"
+        "checkedAt": "2026-12-10"
       },
       {
         "id": "conmebol-groups",
         "title": "CONMEBOL — Grupos da Libertadores 2026, 19 de março",
         "url": "https://gol.conmebol.com/libertadores/pt-br/news/rumo-gloria-eterna-este-sao-os-grupos-da-conmebol-libertadores-2026",
-        "checkedAt": "2026-11-26"
+        "checkedAt": "2026-12-10"
       },
       {
         "id": "conmebol-2025",
         "title": "CONMEBOL — Manual de Clubes Libertadores 2025, §2.4",
         "url": "https://cdn.conmebol.com/wp-content/uploads/2025/01/Manual-de-Clubes-CL-2025-POR-Digital.pdf",
-        "checkedAt": "2026-11-26"
+        "checkedAt": "2026-12-10"
+      },
+      {
+        "id": "afa-tiebreak-2026",
+        "title": "AFA — Los criterios de desempate para definir la fase de grupos (26 May 2026)",
+        "url": "https://www.afa.com.ar/home/posts/los-criterios-de-desempate-para-definir-la-fase-de-grupos",
+        "checkedAt": "2026-12-10"
+      },
+      {
+        "id": "conmebol-format-2026",
+        "title": "CONMEBOL — Libertadores 2026: participantes, formato e classificação à Sudamericana (15 de março)",
+        "url": "https://gol.conmebol.com/libertadores/pt-br/news/sorteio-da-fase-de-grupos-da-conmebol-libertadores-2026-data-horario-classificados-potes-e",
+        "checkedAt": "2026-12-10"
       }
     ],
     "related": [
@@ -872,19 +884,20 @@
     "editions": {
       "pt-BR": {
         "slug": "libertadores-formato",
-        "title": "Como funciona a Libertadores? O formato e os critérios de 2026",
-        "summary": "Da fase preliminar à decisão em jogo único, entenda o caminho até o título e a mudança no desempate dos grupos.",
+        "title": "Libertadores 2026: entenda o formato e os critérios de desempate",
+        "summary": "O regulamento de 2026 mudou o desempate da fase de grupos. Entenda a ordem dos critérios, o caminho até a final e por que a decisão tem uma regra própria.",
         "sections": [
           {
             "id": "caminho",
             "role": "context",
             "heading": "O caminho começa antes dos grupos",
             "paragraphs": [
-              "Para algumas equipes, a Libertadores começa com confrontos eliminatórios preliminares. Superada essa etapa, forma-se a fase de grupos com 32 clubes. A edição de 2026 distribuiu essas equipes em oito chaves de quatro, nas quais cada participante enfrenta os três adversários em casa e fora.",
+              "A Libertadores reúne clubes classificados diretamente para os grupos e outros que passam por fases preliminares. A edição de 2026 distribuiu 32 equipes em oito chaves de quatro, com jogos em casa e fora contra os três adversários do grupo.",
               "Ao fim das seis rodadas, os dois primeiros de cada grupo avançam às oitavas de final. O terceiro colocado ainda tem uma oportunidade continental, mas em outra competição: os playoffs das oitavas da Sul-Americana."
             ],
             "sourceIds": [
-              "conmebol-groups"
+              "conmebol-format-2026",
+              "conmebol-2026"
             ]
           },
           {
@@ -898,7 +911,8 @@
             ],
             "sourceIds": [
               "conmebol-2026",
-              "conmebol-2025"
+              "conmebol-2025",
+              "afa-tiebreak-2026"
             ]
           },
           {
@@ -907,7 +921,7 @@
             "heading": "Por que a final funciona de outra maneira",
             "paragraphs": [
               "Nas oitavas, quartas e semifinais, os clubes jogam em ida e volta. Em igualdade de pontos, o saldo do confronto decide; persistindo o empate, a vaga é resolvida por pênaltis, sem prorrogação. Não existe um critério adicional de gol fora de casa nesse desempate.",
-              "A final de 2026 é disputada em partida única. Se o placar terminar igual no tempo regulamentar, o manual prevê mais 30 minutos, divididos em dois períodos de 15. Se o empate persistir, o campeão será definido nos pênaltis."
+              "Para a final de 2026, o regulamento estabeleceu uma partida única. Em caso de empate no tempo regulamentar, previa mais 30 minutos, divididos em dois períodos de 15, e disputa de pênaltis se a igualdade persistisse."
             ],
             "sourceIds": [
               "conmebol-2026",
@@ -923,26 +937,28 @@
               "Antes de comparar classificações de temporadas diferentes, lembre-se de consultar a versão aplicável do regulamento. O formato geral pode parecer familiar mesmo quando um detalhe importante mudou."
             ],
             "sourceIds": [
-              "conmebol-2026"
+              "conmebol-2026",
+              "afa-tiebreak-2026"
             ]
           }
         ]
       },
       "en": {
         "slug": "libertadores-format",
-        "title": "How does the Libertadores work? The 2026 format and tie-breakers",
-        "summary": "From qualifying rounds to the single-match final, follow the route to the trophy and understand the change to group-stage tie-breakers.",
+        "title": "Libertadores 2026: the format and tie-breakers explained",
+        "summary": "The 2026 regulations changed the group-stage tie-breakers. Understand their order, the route to the final and why the deciding match has a different procedure.",
         "sections": [
           {
             "id": "route",
             "role": "context",
             "heading": "The route begins before the groups",
             "paragraphs": [
-              "For some teams, the Libertadores begins with preliminary knockout rounds. The group stage then brings together 32 clubs. In 2026, they were divided into eight groups of four, with each side meeting its three opponents at home and away.",
+              "The Libertadores brings together clubs that qualify directly for the group stage and others that progress through preliminary rounds. In 2026, the 32 teams were divided into eight groups of four, each playing its three opponents at home and away.",
               "After six matches, the top two teams in each group advance to the round of 16. Third-placed teams still have a continental opportunity, but in a different competition: the Sudamericana knockout round play-offs."
             ],
             "sourceIds": [
-              "conmebol-groups"
+              "conmebol-format-2026",
+              "conmebol-2026"
             ]
           },
           {
@@ -956,7 +972,8 @@
             ],
             "sourceIds": [
               "conmebol-2026",
-              "conmebol-2025"
+              "conmebol-2025",
+              "afa-tiebreak-2026"
             ]
           },
           {
@@ -965,7 +982,7 @@
             "heading": "Why the final works differently",
             "paragraphs": [
               "The round of 16, quarter-finals and semi-finals are played over two legs. With points level, aggregate goal difference decides the tie; if the teams are still level, a penalty shoot-out settles it without extra time. There is no additional away-goals tie-break.",
-              "The 2026 final is played as a single match. If the teams are level after normal time, the manual provides for another 30 minutes, split into two 15-minute periods. A shoot-out follows only if the scores remain level."
+              "For the 2026 final, the regulations specified a single match. A draw after normal time would lead to 30 minutes of extra time in two 15-minute periods, followed by a penalty shoot-out if the scores remained level."
             ],
             "sourceIds": [
               "conmebol-2026",
@@ -981,7 +998,8 @@
               "Check the applicable regulations before comparing standings from different seasons. The overall format may be familiar even when a significant detail has changed."
             ],
             "sourceIds": [
-              "conmebol-2026"
+              "conmebol-2026",
+              "afa-tiebreak-2026"
             ]
           }
         ]
@@ -994,7 +1012,7 @@
     "category": "analises",
     "format": "analise",
     "status": "draft",
-    "preparedAt": "2026-11-26",
+    "preparedAt": "2026-12-10",
     "reviewedAt": null,
     "previewCardIndex": 2,
     "media": {
@@ -1013,19 +1031,19 @@
         "id": "barca-dream",
         "title": "FC Barcelona — 1988–1996: the Dream Team",
         "url": "https://www.fcbarcelona.com/en/card/643913/1988-1996-the-era-of-the-dream-team",
-        "checkedAt": "2026-11-26"
+        "checkedAt": "2026-12-10"
       },
       {
         "id": "barca-pep",
         "title": "FC Barcelona — Pep Guardiola's Barça, 2008–2012",
         "url": "https://www.fcbarcelona.com/en/guardiolas-barcelona",
-        "checkedAt": "2026-11-26"
+        "checkedAt": "2026-12-10"
       },
       {
         "id": "fifa-practice",
         "title": "FIFA Training Centre — width, depth and third-player movement in practice",
         "url": "https://www.fifatrainingcentre.com/en/practice/training-perspectives/on-the-training-ground-with/gilberto-silva/on-the-training-ground-with-gilberto-silva-part-2.php",
-        "checkedAt": "2026-11-26"
+        "checkedAt": "2026-12-10"
       }
     ],
     "related": [
@@ -1043,7 +1061,7 @@
             "role": "history",
             "heading": "Uma ideia que atravessou gerações",
             "paragraphs": [
-              "Ao assumir o Barcelona em 1988, Johan Cruyff iniciou uma fase marcada pelo jogo ofensivo e pela circulação de bola. O chamado Dream Team venceu quatro campeonatos espanhóis consecutivos, de 1991 a 1994, e conquistou a primeira Copa dos Campeões Europeus do clube, em 1992.",
+              "Ao assumir o Barcelona em 1988, Johan Cruyff iniciou uma fase marcada pelo jogo ofensivo e pela circulação de bola. O chamado Dream Team venceu quatro campeonatos espanhóis consecutivos, nas temporadas de 1990/91 a 1993/94, e conquistou a primeira Copa dos Campeões Europeus do clube, em 1992.",
               "Guardiola, que havia sido jogador daquele time, voltou como treinador em 2008. Em sua primeira temporada, venceu a liga espanhola, a Copa do Rei e a Champions League. Ao fim de quatro temporadas, em 2012, somava 14 troféus, entre eles duas Champions. Os resultados dimensionam o ciclo; para entender a proposta tática, vale observar também como os jogadores se distribuíam no campo."
             ],
             "sourceIds": [
@@ -1082,7 +1100,7 @@
             "heading": "Posse de bola não é o objetivo final",
             "paragraphs": [
               "Ter a bola por mais tempo pode facilitar certas estratégias, mas a posse sozinha não mede a qualidade de um ataque. Uma equipe pode circular a bola sem criar perigo, enquanto outra progride rapidamente após recuperá-la. É por isso que a leitura tática ganha quando observa onde as ações acontecem, contra que adversário e que oportunidades elas produzem.",
-              "A série Futebol em números dará continuidade a essa questão ao explicar o xG, uma métrica que permite discutir a qualidade das finalizações sem confundir o número de chutes com o número de gols."
+              "A série Futebol em números aprofunda essa questão ao explicar o xG, uma métrica que permite discutir a qualidade das finalizações sem confundir o número de chutes com o número de gols."
             ],
             "sourceIds": [
               "fifa-practice"
@@ -1100,7 +1118,7 @@
             "role": "history",
             "heading": "An idea across generations",
             "paragraphs": [
-              "When Johan Cruyff took charge of Barcelona in 1988, the club entered a period associated with attacking football and ball circulation. His Dream Team won four consecutive Spanish league titles, from 1991 to 1994, and Barcelona's first European Cup in 1992.",
+              "When Johan Cruyff took charge of Barcelona in 1988, the club entered a period associated with attacking football and ball circulation. His Dream Team won four consecutive Spanish league titles, from 1990/91 to 1993/94, and Barcelona's first European Cup in 1992.",
               "Guardiola, who had played in that side, returned as head coach in 2008. His first season brought the Spanish league, Copa del Rey and Champions League. By the end of his four seasons in 2012, he had won 14 trophies, including two Champions League titles. Those results put the period in perspective; to understand its tactical ideas, look at how the players occupied the pitch."
             ],
             "sourceIds": [
@@ -1114,7 +1132,7 @@
             "heading": "Space before the ball",
             "paragraphs": [
               "One way to understand positional play is to watch how players spread out when their team has possession. Some provide width near the touchlines; others offer depth by occupying more advanced areas. Players may rotate, but passing options still need to be available.",
-              "The structure aims to give the ball carrier alternatives. If defenders gather on one side, for instance, circulating the ball can open a route on the other. A pass is then more than a transfer of possession between teammates: it can move the defence and prepare the next progression.",
+              "The structure aims to give the ball carrier alternatives. If defenders gather on one side, for instance, circulating the ball can open a route on the other. A pass is then more than a transfer of possession between teammates: it can move the defence and create a route forward.",
               "FIFA's training material illustrates general principles of width, depth, rotations and third-player combinations. It is not an analysis of historical Barcelona matches. The comparison here explains the concept without assigning a fixed formation or a single cause to the club's achievements."
             ],
             "sourceIds": [
@@ -1155,7 +1173,7 @@
     "category": "estatisticas",
     "format": "estatistica",
     "status": "draft",
-    "preparedAt": "2026-11-26",
+    "preparedAt": "2026-12-10",
     "reviewedAt": null,
     "previewCardIndex": null,
     "media": {
@@ -1174,13 +1192,13 @@
         "id": "statsbomb-model",
         "title": "StatsBomb — Understanding StatsBomb Radars (xG model and per-90 metrics)",
         "url": "https://blogarchive.statsbomb.com/articles/soccer/understanding-statsbomb-radars/",
-        "checkedAt": "2026-11-26"
+        "checkedAt": "2026-12-10"
       },
       {
         "id": "statsbomb-guide",
         "title": "StatsBomb — The beginner's guide to football analytics",
         "url": "https://blogarchive.statsbomb.com/articles/soccer/the-beginners-guide-to-reading-writing-and-pitching-about-football-analytics/",
-        "checkedAt": "2026-11-26"
+        "checkedAt": "2026-12-10"
       }
     ],
     "related": [
@@ -1278,7 +1296,7 @@
             "role": "method",
             "heading": "How to read the metric across a season",
             "paragraphs": [
-              "To analyse a team, add up the xG of its own shots and of shots allowed to opponents, known as xGA (expected goals against). When samples have different playing times, dividing by minutes played and multiplying by 90 puts the totals on a common scale. This adjustment does not, on its own, correct differences in opposition quality.",
+              "To analyse a team, add up the xG of its own shots and of shots allowed to opponents, known as xGA (expected goals against). When samples cover different amounts of playing time, divide each total by the minutes in its sample and multiply by 90 to put the figures on a common scale. This adjustment does not, on its own, correct differences in opposition quality.",
               "The quality of opposition, penalties, score state, competition, sample and data provider still matter. Different xG models may assign different values to the same shot. A coherent comparison starts by making those choices explicit."
             ],
             "sourceIds": [

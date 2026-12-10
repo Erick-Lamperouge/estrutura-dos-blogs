@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {validateSupport,supportPath} from '../src/lib/support.mjs';
+import {rssXml,rssPath,publicationPlan} from '../src/lib/publication-plan.mjs';
+const load=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'));
+const config=load('config/futebolando.json'),empty={version:1,blog:'futebolando',mode:'voluntary',methods:[]};
+const method={id:'pix',kind:'pix',label:'Pix',recipient:'Synthetic recipient',copyType:'key',copyValue:'ea995cf3-78b4-49db-b59c-bde0f9d654fe',confirmedAt:'2026-12-10',confirmationReference:'isolated fixture only'};
+test('sharing is usable with no invented payment destination',()=>{assert.equal(validateSupport(config,empty).methods.length,0);assert.equal(supportPath(config,'en'),'/futebolando/en/support/');});
+test('unconfirmed or future financial destination cannot render',()=>{for(const patch of [{confirmationReference:null},{confirmedAt:'2099-01-01'},{copyValue:'chave-pix-exemplo@e-mail.com'},{recipient:''}])assert.throws(()=>validateSupport(config,{...empty,methods:[{...method,...patch}]},{asOf:'2026-12-10'}));});
+test('confirmed key remains an exact copy and duplicate destinations are rejected',()=>{const input={...empty,methods:[method]};assert.equal(validateSupport(config,input,{asOf:'2026-12-10'}).methods[0].copyValue,method.copyValue);assert.throws(()=>validateSupport(config,{...empty,methods:[method,method]},{asOf:'2026-12-10'}));});
+test('external support uses HTTPS without embedded credentials or active URL schemes',()=>{for(const url of ['javascript:alert(1)','http://donations.example.org/','https://user:password@donations.example.org/'])assert.throws(()=>validateSupport(config,{...empty,methods:[{...method,kind:'external',url}]},{asOf:'2026-12-10'}));});
+test('RSS never exposes drafts or an unindexed publication',()=>{const plan=publicationPlan(config,load('content/articles.json'),load('content/series.json'),load('content/publication.json'),{asOf:new Date().toISOString().slice(0,10),readMedia:p=>readFileSync(new URL('../public'+p,import.meta.url))});assert.equal(rssXml(config,{...plan,indexable:false},'pt-BR'),null);assert.equal(rssPath(config,'en'),'/futebolando/en/feed.xml');});

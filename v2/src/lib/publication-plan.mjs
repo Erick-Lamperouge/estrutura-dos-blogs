@@ -64,6 +64,14 @@ export function sitemapXml(plan){
  if(!pages.length)return null;
  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+pages.map(p=>'  <url><loc>'+xml(p.canonical)+'</loc>'+p.alternates.filter(a=>pages.some(x=>x.canonical===a.href)).map(a=>'<xhtml:link rel="alternate" hreflang="'+xml(a.locale)+'" href="'+xml(a.href)+'"/>').join('')+(p.kind==='article'?'<lastmod>'+xml(plan.records[p.id].modifiedAt)+'</lastmod>':'')+'</url>').join('\n')+'\n</urlset>\n';
 }
+export function rssPath(config,locale){return '/'+config.slug+'/'+(locale===config.language?'':locale+'/')+'feed.xml';}
+export function rssXml(config,plan,locale){
+ if(!plan.indexable)return null;
+ const home='https://senhoritaminuto.com.br/'+config.slug+'/'+(locale===config.language?'':locale+'/');
+ const selected=plan.articles.filter(a=>a.editions[locale]).sort((a,b)=>plan.records[b.id].publishedAt.localeCompare(plan.records[a.id].publishedAt)||a.id.localeCompare(b.id));
+ const items=selected.slice(0,30).map(a=>{const e=a.editions[locale],url='https://senhoritaminuto.com.br'+articlePath(config,a,locale),r=plan.records[a.id];return '<item><title>'+xml(e.title)+'</title><link>'+xml(url)+'</link><guid isPermaLink="true">'+xml(url)+'</guid><description>'+xml(e.summary)+'</description><pubDate>'+new Date(r.publishedAt+'T12:00:00Z').toUTCString()+'</pubDate></item>';});
+ return '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>'+xml(config.name)+'</title><link>'+xml(home)+'</link><description>'+xml(config.description)+'</description><language>'+xml(locale)+'</language><atom:link href="'+xml('https://senhoritaminuto.com.br'+rssPath(config,locale))+'" rel="self" type="application/rss+xml"/>'+items.join('')+'</channel></rss>\n';
+}
 export function articleSchema(config,article,locale,record){
  need(record&&article.editions[locale],'Schema only for released articles');
  const e=article.editions[locale],url='https://senhoritaminuto.com.br'+articlePath(config,article,locale);

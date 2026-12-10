@@ -1,3 +1,5 @@
+> Atualização de 10/12/2026: a fonte editorial atual é `87c333e504d638fa06101192682920bd923f826e`. Os oito artigos foram novamente conferidos; consulte `Futebolando/editorial/REVIEW-2026-12-10.md` e os cadernos REVIEW-PT/EN atuais. As notas datadas abaixo preservam o histórico. A comprovação complementar da Libertadores está atualizada; não foi feita inspeção visual do PDF. Revisão humana/linguística e autorização final seguem sem registro. A infraestrutura agora aceita preview e publicação parcial legítima; sitemap e RSS só são gerados com indexação autorizada.
+
 # SEO e preparação editorial — 06A
 Escopo: Futebolando publicado como prévia técnica no domínio https://senhoritaminuto.com.br. O estado editorial permanece draft; noindex,nofollow obrigatório em todas as páginas até autorização e revisão. Nenhum acesso novo a Search Console ou GA4; sem coleta, anúncio ou pagamento.
 ## Implementação

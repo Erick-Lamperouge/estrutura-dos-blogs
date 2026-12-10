@@ -10,6 +10,7 @@ import {siteContext,publicationLabels} from '../lib/site-context.mjs';
 import {seriesList,seriesLabels} from '../lib/series.mjs';
 import {localizedView} from '../lib/international.mjs';
 import {designView,themeVariables} from '../lib/design.mjs';
+import {supportPath,supportLabels} from '../lib/support.mjs';
 const {config,locale=config.language}=Astro.props;
 const view=localizedView(config,locale);
 const d=designView(config,view);
@@ -90,7 +91,7 @@ const highlightLabel=reason=>locale==='en'?({recent:'New',popular:'Popular this 
           <h2>{t.method}</h2><p>{t.methodText}</p>
         </section>
         <section class="side-panel"><span class="side-index">02</span><h2>{t.about}</h2><p>{view.description}</p></section>
-        <section class="side-panel"><span class="side-index">03</span><h2>{t.guide}</h2><p>{t.guideText}</p></section>
+        {football?<section class="side-panel"><span class="side-index">03</span><h2>{supportLabels(locale).title}</h2><p>{locale==='en'?'Share a good read, suggest a source or help us improve an explanation.':'Compartilhe uma boa leitura, indique uma fonte ou ajude a melhorar uma explicação.'}</p><EditorialAction href={supportPath(config,locale)} label={supportLabels(locale).link}/></section>:<section class="side-panel"><span class="side-index">03</span><h2>{t.guide}</h2><p>{t.guideText}</p></section>}
       </aside>
     </div>
   </main>

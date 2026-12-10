@@ -5,10 +5,13 @@ import {resolve,join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {articleFingerprint,CHECKS} from '../src/lib/publication-plan.mjs';
 const root=process.cwd(),tmp=mkdtempSync(join(tmpdir(),'futebolando-publication-fixture-'));
+const realLedger=readFileSync(join(root,'content/publication.json'));
 const read=p=>readFileSync(join(tmp,p),'utf8');
 try{
  for(const p of ['src','config','content','public','scripts','astro.config.mjs','package.json'])cpSync(join(root,p),join(tmp,p),{recursive:true});
  symlinkSync(join(root,'node_modules'),join(tmp,'node_modules'),'junction');
+ // Preview growth is an isolated fixture, regardless of the real release state.
+ writeFileSync(join(tmp,'content/publication.json'),JSON.stringify({version:1,blog:'futebolando',mode:'preview',launchAuthorization:null,indexingAuthorization:null,records:[]}));
  const original=read('content/articles.json'),articles=JSON.parse(original),a=articles.find(a=>a.id==='offside-guide');
  const candidate=structuredClone(articles.find(a=>a.id==='offside-restarts'));candidate.id='fixture-growth';candidate.previewCardIndex=null;candidate.related=[];candidate.editions['pt-BR'].slug='fixture-growth';candidate.editions['pt-BR'].title='Matéria fictícia para teste de crescimento';delete candidate.editions.en;
  writeFileSync(join(tmp,'content/articles.json'),JSON.stringify([...articles,candidate]));
@@ -29,6 +32,6 @@ try{
  assert.ok(home.includes('data-article-id="offside-guide"'));assert.ok(!home.includes('data-article-id="libertadores-format"'));assert.ok(pt.includes('Synthetic fixture author'));assert.ok(en.includes('application/ld+json'));
  assert.ok(!existsSync(join(tmp,'dist/futebolando/artigos/libertadores-formato/index.html')));assert.ok(!existsSync(join(tmp,'dist/culinaria-demo')));assert.ok(!existsSync(join(tmp,'dist/futebolando/media/libertadores-format-2026.svg')));
  assert.ok(read('dist/futebolando/transparencia/index.html').includes('fixture@example.invalid'));assert.ok(read('dist/futebolando/en/transparency/index.html').includes('Synthetic operator'));assert.ok(xml.includes('/futebolando/en/articles/offside/'));assert.ok(!xml.includes('libertadores-formato'));
- assert.equal(JSON.parse(readFileSync(join(root,'content/publication.json'),'utf8')).mode,'preview');
+ assert.deepEqual(readFileSync(join(root,'content/publication.json')),realLedger,'Fixture must not modify the real publication ledger');
  console.log('PASS isolated publication fixture: actual Astro HTML, sitemap and draft isolation; real ledger unchanged');
 }finally{rmSync(tmp,{recursive:true,force:true});}

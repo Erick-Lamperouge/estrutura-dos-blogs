@@ -20,7 +20,7 @@ test('no sources rejected',()=>bad(x=>x[0].sources=[]));
 test('insecure source rejected',()=>bad(x=>x[0].sources[0].url='javascript:alert(1)'));
 test('missing section reference rejected',()=>bad(x=>x[0].editions.en.sections[0].sourceIds=['missing']));
 test('invalid date rejected',()=>bad(x=>x[0].preparedAt='2026-02-30'));
-test('future source relative to draft rejected',()=>bad(x=>x[0].sources[0].checkedAt='2026-11-27'));
+test('future source relative to draft rejected',()=>bad(x=>x[0].sources[0].checkedAt=new Date(Date.parse(x[0].preparedAt)+86400000).toISOString().slice(0,10)));
 test('duplicate route rejected',()=>bad(x=>x[1].editions.en.slug=x[0].editions.en.slug));
 test('unavailable related article rejected',()=>bad(x=>x[0].related=['unknown']));
 test('unsafe slug rejected',()=>bad(x=>x[0].editions.en.slug='../home'));

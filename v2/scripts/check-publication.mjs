@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync,writeFileSync,existsSync,rmSync} from 'node:fs';
 import path from 'node:path';
-import {publicationPlan,sitemapXml} from '../src/lib/publication-plan.mjs';
+import {publicationPlan,sitemapXml,rssXml,rssPath} from '../src/lib/publication-plan.mjs';
 const load=p=>JSON.parse(readFileSync(p,'utf8'));
-const plan=publicationPlan(load('config/futebolando.json'),load('content/articles.json'),load('content/series.json'),load('content/publication.json'),{asOf:new Date().toISOString().slice(0,10),readMedia:p=>readFileSync('public'+p)});
+const config=load('config/futebolando.json');
+const plan=publicationPlan(config,load('content/articles.json'),load('content/series.json'),load('content/publication.json'),{asOf:new Date().toISOString().slice(0,10),readMedia:p=>readFileSync('public'+p)});
 const walk=p=>readdirSync(p,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(p,e.name)):[path.join(p,e.name)]);
 const html=walk('dist/futebolando').filter(f=>f.endsWith('.html')).sort();
 assert.deepEqual(html,plan.pages.map(p=>path.join('dist',p.path,'index.html')).sort(),'Publication plan must match emitted routes');
@@ -17,6 +18,7 @@ for(const p of plan.pages){
 const xml=sitemapXml(plan),file='dist/futebolando/sitemap.xml';
 if(xml)writeFileSync(file,xml);
 else if(existsSync(file))throw Error('Unexpected sitemap in unindexed build');
+for(const edition of config.international.editions){const feed=rssXml(config,plan,edition.locale),file=path.join('dist',rssPath(config,edition.locale));if(feed)writeFileSync(file,feed);else assert.ok(!existsSync(file),'Unexpected RSS for unpublished content');}
 if(plan.live){
  assert.ok(!existsSync('dist/culinaria-demo'),'Fixture not in publication build');
  const allowedMedia=new Set(plan.articles.filter(a=>a.media).map(a=>path.normalize(path.join('dist',a.media.path))));

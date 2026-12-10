@@ -1,0 +1,85 @@
+---
+import BlogShell from './BlogShell.astro';
+import EditorialAction from './EditorialAction.astro';
+import {localizedView} from '../lib/international.mjs';
+import {supportPath,supportLabels} from '../lib/support.mjs';
+import {trustPath} from '../lib/trust.mjs';
+import {siteContext} from '../lib/site-context.mjs';
+const {config,locale=config.language}=Astro.props;
+const view=localizedView(config,locale),en=locale==='en',copy=supportLabels(locale);
+const methods=siteContext(config).support.methods;
+const editions=view.editions.map(e=>({...e,href:supportPath(config,e.locale)}));
+const shareUrl='https://senhoritaminuto.com.br'+view.home;
+---
+<BlogShell config={config} locale={locale} title={copy.title} description={copy.description} articleEditions={editions} isArticle={true}>
+  <main id="content" class="blog-wrap">
+    <div class="article-page support-page" data-support-page data-locale={locale}>
+      <EditorialAction href={view.home} label={view.ui.home}/>
+      <p class="eyebrow">{en?'INDEPENDENT FOOTBALL WRITING':'FUTEBOL COM INDEPENDÊNCIA'}</p>
+      <h1 class="article-title">{copy.title}</h1>
+      <p class="article-deck">{en?'Good football stories travel further when readers share them. Your support helps this project reach more people.':'Boas histórias sobre futebol chegam mais longe quando os leitores as compartilham. Seu apoio ajuda este projeto a alcançar mais pessoas.'}</p>
+      <div class="article-body">
+        <section>
+          <h2>{en?'Start by sharing a good read':'Comece compartilhando uma boa leitura'}</h2>
+          <p>{en?'Send an article to someone who enjoys football, discuss the ideas and point us to sources that make the story better. Reading remains free.':'Envie uma matéria para alguém que gosta de futebol, converse sobre as ideias e indique fontes que ajudem a melhorar o texto. A leitura continua gratuita.'}</p>
+          <div class="support-actions">
+            <button type="button" data-share-url={shareUrl} hidden>{en?'Share Futebolando':'Compartilhar o Futebolando'}</button>
+            <button type="button" data-copy-target="support-share-url" hidden>{en?'Copy link':'Copiar link'}</button>
+          </div>
+          <label for="support-share-url">{en?'Link to share':'Link para compartilhar'}</label>
+          <input id="support-share-url" class="support-value" type="text" value={shareUrl} readonly/>
+        </section>
+        {methods.length>0&&<section data-financial-support>
+          <h2>{en?'Make a voluntary contribution':'Contribua voluntariamente'}</h2>
+          <p>{en?'Contributions are optional and do not buy products, subscriptions, editorial influence or other benefits. There is no recurring charge from this site.':'As contribuições são opcionais e não compram produtos, assinaturas, influência editorial ou outros benefícios. O site não faz cobranças recorrentes.'}</p>
+          {methods.map(method=><div class="support-method" data-support-method={method.id}>
+            <h3>{method.label}</h3>
+            <p>{en?'Recipient':'Recebedor'}: <strong>{method.recipient}</strong></p>
+            {method.kind==='pix'?<>
+              <label for={'support-'+method.id}>{method.copyType==='payload'?'Pix Copia e Cola':en?'Pix key':'Chave Pix'}</label>
+              <textarea id={'support-'+method.id} class="support-value" rows={method.copyType==='payload'?4:2} readonly>{method.copyValue}</textarea>
+              <button type="button" data-copy-target={'support-'+method.id} hidden>{en?'Copy Pix details':'Copiar dados do Pix'}</button>
+              <p>{en?'Paste these details into your banking app and check the recipient before confirming.':'Cole esses dados no aplicativo do seu banco e confira o recebedor antes de confirmar.'}</p>
+            </>:<a class="support-external" href={method.url} target="_blank" rel="noopener noreferrer">{en?'Open contribution page':'Abrir página de contribuição'} ↗</a>}
+          </div>)}
+          <p>{en?'The transfer is processed by your bank or the linked service. Futebolando does not receive your banking credentials or process the payment on this page.':'A transferência é processada pelo banco ou pelo serviço indicado no link. O Futebolando não recebe suas credenciais bancárias nem processa o pagamento nesta página.'}</p>
+        </section>}
+        <p role="status" aria-live="polite" data-support-status></p>
+        <section>
+          <h2>{en?'Help us get things right':'Ajude a melhorar as matérias'}</h2>
+          <p>{en?'Spotted a mistake or an unclear explanation? Tell us which passage needs attention and include a source when possible.':'Encontrou um erro ou uma explicação confusa? Indique o trecho que merece atenção e inclua uma fonte quando possível.'}</p>
+          <EditorialAction href={trustPath(config,locale)+'#contact'} label={en?'Editorial standards and contact':'Política editorial e contato'}/>
+        </section>
+      </div>
+    </div>
+  </main>
+</BlogShell>
+<style>
+  .support-page{max-width:850px}.support-actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+  .support-page button,.support-external{min-height:44px;padding:12px 18px;border:1px solid var(--blog-border);border-radius:4px;background:var(--blog-surface);color:var(--blog-text);font:inherit;cursor:pointer}
+  .support-page button:focus-visible,.support-value:focus-visible{outline:3px solid var(--blog-primary);outline-offset:4px}
+  .support-value{display:block;box-sizing:border-box;width:100%;max-width:100%;padding:12px;margin:10px 0 18px;background:var(--blog-background);color:var(--blog-text);border:1px solid var(--blog-border);font:inherit;overflow-wrap:anywhere;resize:vertical}
+  .support-method{border-top:1px solid var(--blog-border);padding:18px 0;margin:18px 0}.support-page [role=status]{min-height:1.5em}.support-page [hidden]{display:none!important}
+</style>
+<script>
+  const page=document.querySelector<HTMLElement>('[data-support-page]');
+  const status=page?.querySelector<HTMLElement>('[data-support-status]');
+  const en=page?.dataset.locale==='en';
+  const announce=(message:string)=>{if(status)status.textContent=message;};
+  async function copy(input:HTMLInputElement|HTMLTextAreaElement){
+    try{await navigator.clipboard.writeText(input.value);announce(en?'Copied.':'Copiado.');}
+    catch{input.focus();input.select();announce(en?'The text is selected. Use your device’s copy command.':'O texto está selecionado. Use o comando de copiar do seu dispositivo.');}
+  }
+  for(const button of page?.querySelectorAll<HTMLButtonElement>('[data-copy-target]')??[]){
+    const input=document.getElementById(button.dataset.copyTarget??'');
+    if(!(input instanceof HTMLInputElement||input instanceof HTMLTextAreaElement))continue;
+    button.hidden=false;button.addEventListener('click',()=>copy(input));
+  }
+  const share=page?.querySelector<HTMLButtonElement>('[data-share-url]');
+  if(share&&typeof navigator.share==='function'){
+    share.hidden=false;share.addEventListener('click',async()=>{
+      try{await navigator.share({title:'Futebolando',url:share.dataset.shareUrl});}
+      catch(error){if(error instanceof Error&&error.name!=='AbortError')announce(en?'Use Copy link to share.':'Use Copiar link para compartilhar.');}
+    });
+  }
+</script>

@@ -10,8 +10,9 @@ import {localizedView} from '../lib/international.mjs';
 import {designView,themeVariables,categoryTone} from '../lib/design.mjs';
 import {previewSeo} from '../lib/seo.mjs';
 import {siteContext,publicationLabels} from '../lib/site-context.mjs';
-import {safeJson} from '../lib/publication-plan.mjs';
+import {safeJson,rssPath} from '../lib/publication-plan.mjs';
 import {TRUST_BLOG,trustPath,trustLabels} from '../lib/trust.mjs';
+import {supportPath,supportLabels} from '../lib/support.mjs';
 const {config,locale=config.language,title,description,articleEditions,isArticle=false,articleData}=Astro.props;
 const view=localizedView(config,locale);
 const d=designView(config,view);
@@ -35,8 +36,10 @@ const pageDescription=description??view.description;
   <meta name="robots" content={seo.robots}/>
   {seo.canonical&&<link rel="canonical" href={seo.canonical}/>}
   {seo.alternates.map(alt=><link rel="alternate" hreflang={alt.locale} href={alt.href}/>)}
+  {context.indexable&&<link rel="alternate" type="application/rss+xml" title={config.name+' · '+locale} href={rssPath(config,locale)}/>}
   <meta name="description" content={pageDescription}/>
   <meta name="theme-color" content={config.theme.background}/>
+  {config.slug==='futebolando'&&<meta name="google-adsense-account" content="ca-pub-8963434395358915"/>}
   <title>{pageTitle}</title>
   {seo.canonical&&<>
     <meta property="og:type" content={live&&articleData?"article":"website"}/>
@@ -91,7 +94,7 @@ const pageDescription=description??view.description;
   </header>
   <slot/>
   <footer class="blog-footer">
-    <div class="blog-wrap footer-inner"><div><a class="footer-brand" href={home}>{config.name}<span>.</span></a><p>{t.network}{!live&&" · "+u.preview}</p></div><nav class="footer-links" aria-label={locale==='en'?'Publication information':'Informações da publicação'}>{config.slug===TRUST_BLOG&&<a href={trustPath(config,locale)} data-trust-link>{trustLabels(locale).link}</a>}<a href="#top">{t.return} ↑</a></nav></div>
+    <div class="blog-wrap footer-inner"><div><a class="footer-brand" href={home}>{config.name}<span>.</span></a><p>{t.network}{!live&&" · "+u.preview}</p></div><nav class="footer-links" aria-label={locale==='en'?'Publication information':'Informações da publicação'}>{config.slug===TRUST_BLOG&&<><a href={trustPath(config,locale)} data-trust-link>{trustLabels(locale).link}</a><a href={supportPath(config,locale)} data-support-link>{supportLabels(locale).link}</a></>}<a href="#top">{t.return} ↑</a></nav></div>
   </footer>
   <script>
     const root=document.documentElement;
