@@ -18,10 +18,18 @@ if(approvalIndex>=0){
   if(args.includes('--write'))writeFileSync('content/publication.json',JSON.stringify(ledger,null,2)+'\n');
   console.log((args.includes('--write')?'APPLIED':'VALIDATED')+' real release ledger: '+Object.keys(plan.records).length+' articles. Commit it, run CI, then update portal pins and release policy.');
 }else{
-  const rows=articles.map(a=>({id:a.id,fingerprint:articleFingerprint(a,readMedia),titles:Object.fromEntries(Object.entries(a.editions).map(([locale,e])=>[locale,e.title])),urls:Object.fromEntries(Object.entries(a.editions).map(([locale,e])=>[locale,'https://senhoritaminuto.com.br/futebolando/'+(locale==='en'?'en/articles/':'artigos/')+e.slug+'/'])),humanReviewRecorded:false}));
-  const report={date:asOf,publicationState:read('content/publication.json').mode,operatorConfirmed:profile.operator!==null,voluntarySupportMethods:support.methods.map(x=>x.id),requiredChecks:CHECKS,articles:rows,remaining:[...(profile.operator===null?['Confirm public operator name, editorial email and disclosure.']:[]),'Record the real human review of each language and the release decision; never infer it from this generated file.'],optional:[...(support.methods.length?[]:['Send an owner-confirmed Pix destination or contribution link to enable monetary support.']),'AdSense account review is external and is not required for voluntary support.']};
+  const ledger=read('content/publication.json');
+  // A changed text or illustration needs a new review. Keep the preparation report usable in that case.
+  const fingerprints=new Map(articles.map(a=>[a.id,articleFingerprint(a,readMedia)]));
+  const current=ledger.records.filter(r=>fingerprints.get(r.articleId)===r.fingerprint);
+  const candidate=current.length===ledger.records.length ? ledger :
+    {...ledger,mode:'preview',records:current,launchAuthorization:null,indexingAuthorization:null};
+  const checked=publicationPlan(config,articles,series,candidate,{asOf,readMedia});
+  const statuses=new Map(checked.queue.map(row=>[row.id,row.state]));
+  const rows=articles.map(a=>({id:a.id,fingerprint:fingerprints.get(a.id),titles:Object.fromEntries(Object.entries(a.editions).map(([locale,e])=>[locale,e.title])),urls:Object.fromEntries(Object.entries(a.editions).map(([locale,e])=>[locale,'https://senhoritaminuto.com.br/futebolando/'+(locale==='en'?'en/articles/':'artigos/')+e.slug+'/'])),state:statuses.get(a.id),humanReviewRecorded:statuses.get(a.id)!=='draft'}));
+  const report={date:asOf,publicationState:ledger.mode,operatorConfirmed:profile.operator!==null,voluntarySupportMethods:support.methods.map(x=>x.id),requiredChecks:CHECKS,articles:rows,remaining:[...(profile.operator===null?['Confirm public operator name, editorial email and disclosure.']:[]),...(rows.some(row=>!row.humanReviewRecorded)?['Record the real human review of each language and the release decision.']:[]),...(ledger.mode!=='publication'||rows.some(row=>row.state==='approved')?['Record publication decisions for the selected articles.']:[])],optional:[...(support.methods.length?[]:['Send an owner-confirmed Pix destination or contribution link to enable monetary support.']),'AdSense account review is external and is not required for voluntary support.']};
   writeFileSync('review-shots/release-candidate.json',JSON.stringify(report,null,2)+'\n');
-  const md=['# Lote editorial para revisão',`Preparado em ${asOf}. Este arquivo não registra aprovação humana.`,...rows.map(r=>'## '+r.titles['pt-BR']+'\n'+Object.entries(r.urls).map(([locale,url])=>`- [${locale}](${url})`).join('\n')+'\nFingerprint: `'+r.fingerprint+'`'), '## Passos finais',...report.remaining.map(x=>'- '+x)].join('\n\n');
+  const md=['# Lote editorial para revisão',`Preparado em ${asOf}. Os estados refletem os registros existentes para a versão atual.`,...rows.map(r=>'## '+r.titles['pt-BR']+' · '+r.state+'\n'+Object.entries(r.urls).map(([locale,url])=>`- [${locale}](${url})`).join('\n')+'\nFingerprint: `'+r.fingerprint+'`'), '## Passos finais',...report.remaining.map(x=>'- '+x)].join('\n\n');
   writeFileSync('review-shots/release-candidate.md',md+'\n');
   console.log('PREPARED '+rows.length+' articles / '+rows.reduce((n,r)=>n+Object.keys(r.titles).length,0)+' editions. See review-shots/release-candidate.md and .json. No release state changed.');
 }

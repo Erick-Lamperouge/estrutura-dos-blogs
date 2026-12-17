@@ -1,5 +1,8 @@
 # Fluxo de aprovação e publicação
-A fonte editorial continua no repo Futebolando, artigos em draft; o ledger de autorização separado vive no núcleo em v2/content/publication.json. O modo padrão é preview, mantendo as rotas editoriais noindex,nofollow e sem sitemap/RSS de publicação. **Nenhum dos oito artigos está aprovado ou publicado definitivamente.**
+Em 17/12/2026, o responsável confirmou a revisão dos oito guias em português e inglês e autorizou a publicação e a indexação. As 16 edições correspondem às impressões digitais do lote revisado. A assinatura pública é Erick Lamperouge. Os rascunhos posteriores continuam fora da publicação até nova autorização.
+
+O catálogo original permanece no repositório Futebolando com os registros de origem preservados. O estado efetivo de cada guia é controlado por `v2/content/publication.json`. Use `npm run review:queue` em `v2` para conferir o estado atual. A prévia continua disponível para testar lotes sem publicação, feeds ou indexação. A liberação do conteúdo mantém os anúncios desativados até a etapa de monetização.
+
 ## Operação
 1. Corrigir o artigo na origem editorial, sincronizar os blobs, rodar testes e `npm run review:queue` em v2. O relatório informa ID, fingerprint, idiomas e estado. O fingerprint inclui todo o registro editorial e SHA-256 dos bytes da ilustração; aprovação não depende de mudanças em outros artigos. Os dados de autoria e revisão devem ser reais.
 2. Após decisão explícita do responsável, inserir registro no ledger com articleId, fingerprint, state=approved, review={by,date,reference}, checks (facts,sources,writing,media,rights,humanReview, todos true somente após conferência), localeReviews (cada edição com by,date,reference), author={type:Person ou Organization,name}, release=null, publishedAt=null, modifiedAt=null. Uma aprovação não publica nem indexa. Esta versão exige revisão conjunta das edições existentes de uma matéria; traduções independentes são evolução futura.
@@ -18,4 +21,4 @@ Em `v2`, execute `npm run release:prepare`. O comando gera `review-shots/release
 
 Depois da revisão e da decisão reais, um ledger preenchido pode ser validado com `npm run release:prepare -- --approval /caminho/ledger.json`. Acrescente `--write` somente para aplicar esse ledger validado. O comando também exige o perfil público do responsável para publicação. Testes de preview e publicação usam fixtures isoladas; são compatíveis com liberação parcial e não reescrevem os registros reais.
 
-O apoio voluntário é configurado em `v2/config/futebolando-support.json`. A lista permanece vazia até o responsável fornecer e confirmar o destino público e o recebedor. O compartilhamento do blog funciona sem um método financeiro. `ads.txt`/metatag de propriedade não são anúncios e não representam aprovação pelo Google.
+O apoio voluntário é configurado em `v2/config/futebolando-support.json`. O responsável confirmou os destinos de apoio por Pix, BTC, XRP e ETH. O site exibe somente as informações públicas. O compartilhamento do blog funciona sem um método financeiro. `ads.txt`/metatag de propriedade não são anúncios e não representam aprovação pelo Google.

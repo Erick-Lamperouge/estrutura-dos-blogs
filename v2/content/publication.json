@@ -1,8 +1,345 @@
 {
   "version": 1,
   "blog": "futebolando",
-  "mode": "preview",
-  "launchAuthorization": null,
-  "indexingAuthorization": null,
-  "records": []
+  "mode": "publication",
+  "launchAuthorization": {
+    "by": "Erick Lamperouge",
+    "date": "2026-12-17",
+    "reference": "O responsável confirmou a revisão dos oito guias e autorizou publicar as edições em português e inglês."
+  },
+  "indexingAuthorization": {
+    "by": "Erick Lamperouge",
+    "date": "2026-12-17",
+    "reference": "Autorização expressa de indexação do lote inicial de oito guias em português e inglês em 17/12/2026."
+  },
+  "records": [
+    {
+      "articleId": "offside-guide",
+      "fingerprint": "195d267cd0540baec76f72be3467e1d6c766acf6cbe73749847edb16c0cb7f61",
+      "state": "published",
+      "review": {
+        "by": "Erick Lamperouge",
+        "date": "2026-12-17",
+        "reference": "Revisão dos oito guias confirmada pelo responsável em 17/12/2026, incluindo texto, fontes e direitos de uso."
+      },
+      "checks": {
+        "facts": true,
+        "sources": true,
+        "writing": true,
+        "media": true,
+        "rights": true,
+        "humanReview": true
+      },
+      "localeReviews": {
+        "pt-BR": {
+          "by": "Erick Lamperouge",
+          "date": "2026-12-17",
+          "reference": "Edição em português do lote inicial de oito guias, revisão confirmada pelo responsável."
+        },
+        "en": {
+          "by": "Erick Lamperouge",
+          "date": "2026-12-17",
+          "reference": "Edição em inglês do lote inicial de oito guias, revisão confirmada pelo responsável."
+        }
+      },
+      "author": {
+        "type": "Person",
+        "name": "Erick Lamperouge"
+      },
+      "release": {
+        "by": "Erick Lamperouge",
+        "date": "2026-12-17",
+        "reference": "Publicação das duas edições autorizada em 17/12/2026 para o lote inicial de oito guias."
+      },
+      "publishedAt": "2026-12-17",
+      "modifiedAt": "2026-12-17"
+    },
+    {
+      "articleId": "offside-restarts",
+      "fingerprint": "dab6abfa5addc64bf57b2ab800b1542dd8a5009f3e886f4623c0f33e1bc10442",
+      "state": "published",
+      "review": {
+        "by": "Erick Lamperouge",
+        "date": "2026-12-17",
+        "reference": "Revisão dos oito guias confirmada pelo responsável em 17/12/2026, incluindo texto, fontes e direitos de uso."
+      },
+      "checks": {
+        "facts": true,
+        "sources": true,
+        "writing": true,
+        "media": true,
+        "rights": true,
+        "humanReview": true
+      },
+      "localeReviews": {
+        "pt-BR": {
+          "by": "Erick Lamperouge",
+          "date": "2026-12-17",
+          "reference": "Edição em português do lote inicial de oito guias, revisão confirmada pelo responsável."
+        },
+        "en": {
+          "by": "Erick Lamperouge",
+          "date": "2026-12-17",
+          "reference": "Edição em inglês do lote inicial de oito guias, revisão confirmada pelo responsável."
+        }
+      },
+      "author": {
+        "type": "Person",
+        "name": "Erick Lamperouge"
+      },
+      "release": {
+        "by": "Erick Lamperouge",
+        "date": "2026-12-17",
+        "reference": "Publicação das duas edições autorizada em 17/12/2026 para o lote inicial de oito guias."
+      },
+      "publishedAt": "2026-12-17",
+      "modifiedAt": "2026-12-17"
+    },
+    {
+      "articleId": "ball-in-play",
+      "fingerprint": "ca3215e39d12760e13d1af7c5aaef639a292ba62796ea2fd4c490f401d01f50d",
+      "state": "published",
+      "review": {
+        "by": "Erick Lamperouge",
+        "date": "2026-12-17",
+        "reference": "Revisão dos oito guias confirmada pelo responsável em 17/12/2026, incluindo texto, fontes e direitos de uso."
+      },
+      "checks": {
+        "facts": true,
+        "sources": true,
+        "writing": true,
+        "media": true,
+        "rights": true,
+        "humanReview": true
+      },
+      "localeReviews": {
+        "pt-BR": {
+          "by": "Erick Lamperouge",
+          "date": "2026-12-17",
+          "reference": "Edição em português do lote inicial de oito guias, revisão confirmada pelo responsável."
+        },
+        "en": {
+          "by": "Erick Lamperouge",
+          "date": "2026-12-17",
+          "reference": "Edição em inglês do lote inicial de oito guias, revisão confirmada pelo responsável."
+        }
+      },
+      "author": {
+        "type": "Person",
+        "name": "Erick Lamperouge"
+      },
+      "release": {
+        "by": "Erick Lamperouge",
+        "date": "2026-12-17",
+        "reference": "Publicação das duas edições autorizada em 17/12/2026 para o lote inicial de oito guias."
+      },
+      "publishedAt": "2026-12-17",
+      "modifiedAt": "2026-12-17"
+    },
+    {
+      "articleId": "goalkeeper-eight-seconds",
+      "fingerprint": "845f6ce657dcc88958bfa30de7d0917a3e000bb0836cb6824964996bf0270d27",
+      "state": "published",
+      "review": {
+        "by": "Erick Lamperouge",
+        "date": "2026-12-17",
+        "reference": "Revisão dos oito guias confirmada pelo responsável em 17/12/2026, incluindo texto, fontes e direitos de uso."
+      },
+      "checks": {
+        "facts": true,
+        "sources": true,
+        "writing": true,
+        "media": true,
+        "rights": true,
+        "humanReview": true
+      },
+      "localeReviews": {
+        "pt-BR": {
+          "by": "Erick Lamperouge",
+          "date": "2026-12-17",
+          "reference": "Edição em português do lote inicial de oito guias, revisão confirmada pelo responsável."
+        },
+        "en": {
+          "by": "Erick Lamperouge",
+          "date": "2026-12-17",
+          "reference": "Edição em inglês do lote inicial de oito guias, revisão confirmada pelo responsável."
+        }
+      },
+      "author": {
+        "type": "Person",
+        "name": "Erick Lamperouge"
+      },
+      "release": {
+        "by": "Erick Lamperouge",
+        "date": "2026-12-17",
+        "reference": "Publicação das duas edições autorizada em 17/12/2026 para o lote inicial de oito guias."
+      },
+      "publishedAt": "2026-12-17",
+      "modifiedAt": "2026-12-17"
+    },
+    {
+      "articleId": "real-madrid-history",
+      "fingerprint": "0c1e79a4183e4cee2030a34e2ef6c6ba42e228444175a2126abaef43346a5d82",
+      "state": "published",
+      "review": {
+        "by": "Erick Lamperouge",
+        "date": "2026-12-17",
+        "reference": "Revisão dos oito guias confirmada pelo responsável em 17/12/2026, incluindo texto, fontes e direitos de uso."
+      },
+      "checks": {
+        "facts": true,
+        "sources": true,
+        "writing": true,
+        "media": true,
+        "rights": true,
+        "humanReview": true
+      },
+      "localeReviews": {
+        "pt-BR": {
+          "by": "Erick Lamperouge",
+          "date": "2026-12-17",
+          "reference": "Edição em português do lote inicial de oito guias, revisão confirmada pelo responsável."
+        },
+        "en": {
+          "by": "Erick Lamperouge",
+          "date": "2026-12-17",
+          "reference": "Edição em inglês do lote inicial de oito guias, revisão confirmada pelo responsável."
+        }
+      },
+      "author": {
+        "type": "Person",
+        "name": "Erick Lamperouge"
+      },
+      "release": {
+        "by": "Erick Lamperouge",
+        "date": "2026-12-17",
+        "reference": "Publicação das duas edições autorizada em 17/12/2026 para o lote inicial de oito guias."
+      },
+      "publishedAt": "2026-12-17",
+      "modifiedAt": "2026-12-17"
+    },
+    {
+      "articleId": "libertadores-format",
+      "fingerprint": "96193950b7ff765f9f3bd11c0dd93eef0e353a5bdb3652121f83ecf18f48b8d0",
+      "state": "published",
+      "review": {
+        "by": "Erick Lamperouge",
+        "date": "2026-12-17",
+        "reference": "Revisão dos oito guias confirmada pelo responsável em 17/12/2026, incluindo texto, fontes e direitos de uso."
+      },
+      "checks": {
+        "facts": true,
+        "sources": true,
+        "writing": true,
+        "media": true,
+        "rights": true,
+        "humanReview": true
+      },
+      "localeReviews": {
+        "pt-BR": {
+          "by": "Erick Lamperouge",
+          "date": "2026-12-17",
+          "reference": "Edição em português do lote inicial de oito guias, revisão confirmada pelo responsável."
+        },
+        "en": {
+          "by": "Erick Lamperouge",
+          "date": "2026-12-17",
+          "reference": "Edição em inglês do lote inicial de oito guias, revisão confirmada pelo responsável."
+        }
+      },
+      "author": {
+        "type": "Person",
+        "name": "Erick Lamperouge"
+      },
+      "release": {
+        "by": "Erick Lamperouge",
+        "date": "2026-12-17",
+        "reference": "Publicação das duas edições autorizada em 17/12/2026 para o lote inicial de oito guias."
+      },
+      "publishedAt": "2026-12-17",
+      "modifiedAt": "2026-12-17"
+    },
+    {
+      "articleId": "barcelona-positional-play",
+      "fingerprint": "bd2dfcebf39cc6f6a32de47ced603e826626968889df1906da3128c14d05d9b4",
+      "state": "published",
+      "review": {
+        "by": "Erick Lamperouge",
+        "date": "2026-12-17",
+        "reference": "Revisão dos oito guias confirmada pelo responsável em 17/12/2026, incluindo texto, fontes e direitos de uso."
+      },
+      "checks": {
+        "facts": true,
+        "sources": true,
+        "writing": true,
+        "media": true,
+        "rights": true,
+        "humanReview": true
+      },
+      "localeReviews": {
+        "pt-BR": {
+          "by": "Erick Lamperouge",
+          "date": "2026-12-17",
+          "reference": "Edição em português do lote inicial de oito guias, revisão confirmada pelo responsável."
+        },
+        "en": {
+          "by": "Erick Lamperouge",
+          "date": "2026-12-17",
+          "reference": "Edição em inglês do lote inicial de oito guias, revisão confirmada pelo responsável."
+        }
+      },
+      "author": {
+        "type": "Person",
+        "name": "Erick Lamperouge"
+      },
+      "release": {
+        "by": "Erick Lamperouge",
+        "date": "2026-12-17",
+        "reference": "Publicação das duas edições autorizada em 17/12/2026 para o lote inicial de oito guias."
+      },
+      "publishedAt": "2026-12-17",
+      "modifiedAt": "2026-12-17"
+    },
+    {
+      "articleId": "expected-goals",
+      "fingerprint": "c2adea82a34f8692549fcb0a96f27707958c21384cc85eafaeed7d42e7245c04",
+      "state": "published",
+      "review": {
+        "by": "Erick Lamperouge",
+        "date": "2026-12-17",
+        "reference": "Revisão dos oito guias confirmada pelo responsável em 17/12/2026, incluindo texto, fontes e direitos de uso."
+      },
+      "checks": {
+        "facts": true,
+        "sources": true,
+        "writing": true,
+        "media": true,
+        "rights": true,
+        "humanReview": true
+      },
+      "localeReviews": {
+        "pt-BR": {
+          "by": "Erick Lamperouge",
+          "date": "2026-12-17",
+          "reference": "Edição em português do lote inicial de oito guias, revisão confirmada pelo responsável."
+        },
+        "en": {
+          "by": "Erick Lamperouge",
+          "date": "2026-12-17",
+          "reference": "Edição em inglês do lote inicial de oito guias, revisão confirmada pelo responsável."
+        }
+      },
+      "author": {
+        "type": "Person",
+        "name": "Erick Lamperouge"
+      },
+      "release": {
+        "by": "Erick Lamperouge",
+        "date": "2026-12-17",
+        "reference": "Publicação das duas edições autorizada em 17/12/2026 para o lote inicial de oito guias."
+      },
+      "publishedAt": "2026-12-17",
+      "modifiedAt": "2026-12-17"
+    }
+  ]
 }
