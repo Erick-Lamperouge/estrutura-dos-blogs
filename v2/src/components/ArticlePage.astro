@@ -1,4 +1,6 @@
 ---
+import {feedbackLinks} from '../lib/feedback.mjs';
+import {trustPath} from '../lib/trust.mjs';
 import BlogShell from './BlogShell.astro';
 import EditorialAction from './EditorialAction.astro';
 import {articleView} from '../lib/articles.mjs';
@@ -9,6 +11,7 @@ import {articleSchema} from '../lib/publication-plan.mjs';
 import {episodeView,seriesLabels} from '../lib/series.mjs';
 const {config,catalog,id,locale=config.language}=Astro.props;
 const context=siteContext(config),live=context.live,pub=publicationLabels(locale),record=context.records[id];
+const operator=context.trust?.operator, feedback=feedbackLinks(id,locale,operator?.contactEmail);
 const seriesCatalog=context.series;
 const a=articleView(config,catalog,id,locale);
 const schema=live?articleSchema(config,a,locale,record):null;
@@ -33,8 +36,26 @@ const formatted=new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeZone:'UTC
       <nav class="article-toc" aria-label={t.contents}><h2>{t.contents}</h2><ul>{a.sections.map(s=><li><a href={'#'+s.id}>{s.heading}</a></li>)}</ul></nav>
       <div class="article-body">{a.sections.map(s=><section id={s.id} data-section-role={s.role}><h2>{s.heading}</h2>{s.paragraphs.map(p=><p>{p}</p>)}<p class="article-citations">{s.sourceIds.map(id=><a href={'#source-'+id} aria-label={a.sources.find(x=>x.id===id).title}>[{a.sources.findIndex(x=>x.id===id)+1}]</a>)}</p></section>)}</div>
       <section class="article-references"><h2>{t.sources}</h2><ol>{a.sources.map(s=><li id={'source-'+s.id}><a href={s.url} rel="noopener noreferrer">{s.title}</a> · <time datetime={s.checkedAt}>{s.checkedAt}</time></li>)}</ol></section>
+      {feedback.length>0&&<section class="reader" data-feedback={id} aria-labelledby="reader-question">
+        <h2 id="reader-question">{locale==='en'?'Did this guide help?':'Este guia ajudou você?'}</h2>
+        <p>{locale==='en'?'An option opens a draft in your email app. Sending it shares your email address with the editors and lets us count this response. No sign-up.':'A opção abre um rascunho no seu aplicativo de e-mail. Ao enviar, você compartilha seu e-mail com a redação e autoriza a contagem da resposta. Sem cadastro.'}</p>
+        <div class="choices">{feedback.map(f=><a data-response={f.action} href={f.href}>{f.label}</a>)}</div>
+        <p class="detail">{locale==='en'?'Replies are private. You can also write to ':'A resposta é privada. Se preferir, escreva para '}<span translate="no">{operator.contactEmail}</span>. <a href={trustPath(config,locale)+'#privacy'}>{locale==='en'?'How we use feedback':'Uso das respostas e privacidade'}</a></p>
+      </section>}
       {episode&&<nav class="episode-nav" aria-label={sl.title}>{episode.previous&&<EditorialAction href={episode.previous.href} label={sl.previous}/>}<EditorialAction href={episode.href} label={sl.open}/>{episode.next&&<EditorialAction href={episode.next.href} label={sl.next}/>}</nav>}
       {a.relatedArticles.length>0&&<section class="article-related"><h2>{t.related}</h2>{a.relatedArticles.map(r=><EditorialAction href={r.href} label={r.title}/>)}</section>}
     </article>
   </main>
 </BlogShell>
+
+<style>
+  .reader{margin:2rem 0;border-block:1px solid var(--blog-border);padding:1.4rem 0;overflow-wrap:anywhere}
+  .reader h2{margin:0 0 .6rem;font:700 1.45rem/1.25 system-ui,sans-serif}
+  .reader p{margin:.65rem 0;font:400 1rem/1.55 system-ui,sans-serif}
+  .reader .detail{font-size:.875rem;color:var(--blog-muted)}
+  .reader .detail a{text-decoration:underline;text-underline-offset:.15em}
+  .choices{display:flex;flex-wrap:wrap;gap:10px;margin:1.2rem 0}
+  .choices a{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:10px 16px;border-radius:8px;border:1px solid var(--blog-border);background:var(--blog-surface);color:var(--blog-text);font:600 .95rem/1.4 system-ui,sans-serif}
+  .choices a:first-child,.choices a:hover{border-color:var(--blog-primary)}
+  @media(max-width:480px){.choices a{width:100%}}
+</style>

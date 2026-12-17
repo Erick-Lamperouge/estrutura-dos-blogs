@@ -2,12 +2,12 @@
 import BlogShell from './BlogShell.astro';
 import EditorialAction from './EditorialAction.astro';
 import {localizedView} from '../lib/international.mjs';
-import {supportPath,supportLabels} from '../lib/support.mjs';
+import {supportPath,supportLabels,checkedCode} from '../lib/support.mjs';
 import {trustPath} from '../lib/trust.mjs';
 import {siteContext} from '../lib/site-context.mjs';
 const {config,locale=config.language}=Astro.props;
 const view=localizedView(config,locale),en=locale==='en',copy=supportLabels(locale);
-const methods=siteContext(config).support.methods;
+const methods=siteContext(config).support.methods.map(m=>({...m,qr:m.kind==='crypto'?checkedCode(m):null}));
 const editions=view.editions.map(e=>({...e,href:supportPath(config,e.locale)}));
 const shareUrl='https://senhoritaminuto.com.br'+view.home;
 ---
@@ -32,17 +32,27 @@ const shareUrl='https://senhoritaminuto.com.br'+view.home;
         {methods.length>0&&<section data-financial-support>
           <h2>{en?'Make a voluntary contribution':'Contribua voluntariamente'}</h2>
           <p>{en?'Contributions are optional and do not buy products, subscriptions, editorial influence or other benefits. There is no recurring charge from this site.':'As contribuições são opcionais e não compram produtos, assinaturas, influência editorial ou outros benefícios. O site não faz cobranças recorrentes.'}</p>
-          {methods.map(method=><div class="support-method" data-support-method={method.id}>
-            <h3>{method.label}</h3>
-            <p>{en?'Recipient':'Recebedor'}: <strong>{method.recipient}</strong></p>
-            {method.kind==='pix'?<>
-              <label for={'support-'+method.id}>{method.copyType==='payload'?'Pix Copia e Cola':en?'Pix key':'Chave Pix'}</label>
-              <textarea id={'support-'+method.id} class="support-value" rows={method.copyType==='payload'?4:2} readonly>{method.copyValue}</textarea>
-              <button type="button" data-copy-target={'support-'+method.id} hidden>{en?'Copy Pix details':'Copiar dados do Pix'}</button>
-              <p>{en?'Paste these details into your banking app and check the recipient before confirming.':'Cole esses dados no aplicativo do seu banco e confira o recebedor antes de confirmar.'}</p>
-            </>:<a class="support-external" href={method.url} target="_blank" rel="noopener noreferrer">{en?'Open contribution page':'Abrir página de contribuição'} ↗</a>}
-          </div>)}
-          <p>{en?'The transfer is processed by your bank or the linked service. Futebolando does not receive your banking credentials or process the payment on this page.':'A transferência é processada pelo banco ou pelo serviço indicado no link. O Futebolando não recebe suas credenciais bancárias nem processa o pagamento nesta página.'}</p>
+          <p class="support-advice">{en?'Check the destination, network and amount before confirming. If anything differs, stop and contact us.':'Confira o destino, a rede e o valor antes de confirmar. Em caso de dúvida, interrompa o envio e fale conosco.'}</p>
+          {methods.map(method=><section class="support-method" data-support-method={method.id}>
+            <h3>{method.label} {method.kind==='crypto'&&<span class="network">{method.network}</span>}</h3>
+            <p>{en?'Project contact':'Responsável pelo projeto'} · <strong>{method.recipient}</strong></p>
+            {method.kind==='external'?<a class="support-external" href={method.url} rel="noopener noreferrer">{en?'Open contribution page':'Abrir página de contribuição'} ↗</a>:<>
+              {method.kind==='pix'?<p>{en?'In your Brazilian banking app choose Pix, then transfer by email. The bank will show the registered name. The project name above is a public signature. Check the recipient before proceeding.':'No seu banco, escolha Pix e a opção de transferir por e-mail. O nome acima é a assinatura pública do projeto. Confira o nome cadastrado que o banco mostrar antes de prosseguir.'}</p>:<>
+                <p>{en?'Only send ':'Envie somente '}{method.id.toUpperCase()}{en?' on ':' pela rede '}{method.network}. {en?'This QR contains only the public address. Select the network in your wallet.':'Este QR contém apenas o endereço público. Escolha a rede na carteira.'}</p>
+                {method.id==='xrp'&&<p class="support-advice" data-xrp-tag="none">{en?'No destination tag. If your wallet requires one, stop. An unfunded XRP account requires a first transfer that covers the current base reserve.':'Sem tag de destino. Se a carteira exigir uma, interrompa o envio. Uma conta XRP ainda inativa precisa de um primeiro envio que cubra a reserva básica vigente.'} <a href="https://xrpl.org/docs/concepts/accounts/reserves" rel="noopener noreferrer">{en?'XRPL reserves':'Reservas do XRPL'} ↗</a></p>}
+              </>}
+              <div class:list={['support-details',{'with-qr':method.qr}]}>
+                {method.qr&&<svg data-support-qr={method.id} class="support-qr" viewBox={'0 0 '+method.qr.size+' '+method.qr.size} role="img" aria-label={(en?'Address QR on ':'QR do endereço na rede ')+method.network} shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d={method.qr.path} fill="#000"/></svg>}
+                <div>
+                  <label for={'support-'+method.id}>{method.kind==='crypto'?(en?'Public address':'Endereço público'):method.copyType==='payload'?'Pix Copia e Cola':en?'Pix email key':'Chave Pix por e-mail'}</label>
+                  <textarea id={'support-'+method.id} class="support-value" spellcheck="false" translate="no" autocapitalize="none" dir="ltr" rows={method.kind==='crypto'?3:2} readonly>{method.copyValue}</textarea>
+                  <button type="button" data-copy-target={'support-'+method.id} hidden>{method.kind==='crypto'?(en?'Copy address':'Copiar endereço')+' '+method.id.toUpperCase():en?'Copy Pix key':'Copiar chave Pix'}</button>
+                  <span data-copy-result role="status" aria-live="polite"></span>
+                </div>
+              </div>
+            </>}
+          </section>)}
+          <p>{en?'Transfers take place in your bank or wallet. Blockchain transactions are public and cannot generally be undone. We never ask for passwords or private keys. No payment is processed or confirmed on this site.':'As transferências são feitas no banco ou na carteira. Transações em blockchain são públicas e normalmente irreversíveis. Nunca solicitamos senhas ou chaves privadas. O site não processa nem confirma pagamentos.'}</p>
         </section>}
         <p role="status" aria-live="polite" data-support-status></p>
         <section>
@@ -59,7 +69,18 @@ const shareUrl='https://senhoritaminuto.com.br'+view.home;
   .support-page button,.support-external{min-height:44px;padding:12px 18px;border:1px solid var(--blog-border);border-radius:4px;background:var(--blog-surface);color:var(--blog-text);font:inherit;cursor:pointer}
   .support-page button:focus-visible,.support-value:focus-visible{outline:3px solid var(--blog-primary);outline-offset:4px}
   .support-value{display:block;box-sizing:border-box;width:100%;max-width:100%;padding:12px;margin:10px 0 18px;background:var(--blog-background);color:var(--blog-text);border:1px solid var(--blog-border);font:inherit;overflow-wrap:anywhere;resize:vertical}
-  .support-method{border-top:1px solid var(--blog-border);padding:18px 0;margin:18px 0}.support-page [role=status]{min-height:1.5em}.support-page [hidden]{display:none!important}
+  .support-method{padding:clamp(14px,3vw,26px);border:1px solid var(--blog-border);border-radius:12px;margin:22px 0;overflow-wrap:anywhere}
+  .support-method h3{margin:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font:700 1.45rem/1.25 system-ui,sans-serif}
+  .network{display:inline-block;font:650 .84rem/1.35 system-ui,sans-serif;letter-spacing:.02em;color:var(--blog-text);background:var(--blog-surface);border:1px solid var(--blog-border);padding:5px 10px;border-radius:8px}
+  .support-details{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:center}
+  .support-method .support-value{font:500 1rem/1.45 ui-monospace,monospace;word-break:break-all;margin-bottom:10px}
+  .support-details label,.support-method [data-copy-result]{font:600 .92rem/1.4 system-ui,sans-serif}
+  .support-method [data-copy-result]{display:block;margin-top:6px}
+  .support-advice{border-inline-start:3px solid var(--blog-accent);padding-inline-start:16px}
+  .support-qr{display:block;width:min(100%,205px);aspect-ratio:1/1;height:auto;margin-inline:auto;forced-color-adjust:none}
+  @media(min-width:680px){.support-details.with-qr{grid-template-columns:205px minmax(0,1fr)}}
+  .support-page button:hover{border-color:var(--blog-primary)}
+  .support-page [role=status]{min-height:1.5em}.support-page [hidden]{display:none!important}
 </style>
 <script>
   const page=document.querySelector<HTMLElement>('[data-support-page]');
@@ -67,8 +88,10 @@ const shareUrl='https://senhoritaminuto.com.br'+view.home;
   const en=page?.dataset.locale==='en';
   const announce=(message:string)=>{if(status)status.textContent=message;};
   async function copy(input:HTMLInputElement|HTMLTextAreaElement){
-    try{await navigator.clipboard.writeText(input.value);announce(en?'Copied.':'Copiado.');}
-    catch{input.focus();input.select();announce(en?'The text is selected. Use your device’s copy command.':'O texto está selecionado. Use o comando de copiar do seu dispositivo.');}
+    const local=input.closest('.support-method')?.querySelector<HTMLElement>('[data-copy-result]');
+    const result=(s:string)=>{if(local)local.textContent=s;else announce(s);};
+    try{await navigator.clipboard.writeText(input.value);result(en?'Copied.':'Copiado.');}
+    catch{input.focus();input.select();result(en?'The text is selected. Use your device’s copy command.':'O texto está selecionado. Use o comando de copiar do seu dispositivo.');}
   }
   for(const button of page?.querySelectorAll<HTMLButtonElement>('[data-copy-target]')??[]){
     const input=document.getElementById(button.dataset.copyTarget??'');

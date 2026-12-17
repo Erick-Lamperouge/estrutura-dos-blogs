@@ -3,7 +3,7 @@
   "blog": "futebolando",
   "brand": "Futebolando",
   "network": "Rede de Blogs Senhorita Minuto",
-  "noticeVersion": "2026-11-26",
+  "noticeVersion": "2026-12-17",
   "hosting": "github-pages",
   "services": {
     "analytics": false,
@@ -13,5 +13,25 @@
     "forms": false,
     "payments": false
   },
-  "operator": null
+  "operator": {
+    "name": "Erick Lamperouge",
+    "contactEmail": "geymison.erick@ufpe.br",
+    "contactVerified": true,
+    "reviewedAt": "2026-12-17",
+    "approvalReference": "Identificação e uso público do canal para contato editorial e privacidade confirmados pelo responsável em 17/12/2026.",
+    "disclosure": {
+      "pt-BR": {
+        "purposes": "Ao enviar uma avaliação por e-mail, você compartilha seu endereço de remetente, o assunto e o texto que escolher incluir. Usamos esses dados para responder, apurar correções e contar avaliações por matéria, idioma e período. Selecionar uma opção abre um rascunho no seu aplicativo. A mensagem só sai se você a enviar.",
+        "legalBasis": "O envio de uma avaliação é opcional. Ao enviá-la, você consente no uso da mensagem para essas finalidades. Você pode retirar esse consentimento pelo contato abaixo. Pedidos de exercício de direitos também podem ser tratados para cumprir obrigações legais.",
+        "retention": "Mantemos a correspondência pelo período necessário para tratar o pedido e acompanhar a correção, ressalvadas obrigações de conservação. Os relatórios editoriais usam totais por categoria, sem nomes ou endereços de remetentes.",
+        "sharing": "Os serviços de e-mail fazem a entrega e o armazenamento das mensagens. Para a contagem assistida, a caixa editorial pode ser consultada por uma automação do ChatGPT conectada ao Gmail. As avaliações não são publicadas no site. Evite enviar documentos, dados sensíveis ou informações de terceiros."
+      },
+      "en": {
+        "purposes": "When you send feedback, we receive your sender address, subject and any text you include. We use these details to reply, check corrections and count responses by article, language and period. Selecting an option opens a draft in your email app. Only you can send it.",
+        "legalBasis": "Sending feedback is optional. By sending feedback you consent to this use of your message. You can withdraw consent using the contact below. We may also need to handle rights requests to comply with legal obligations.",
+        "retention": "We keep correspondence as long as needed to resolve the request and follow up on a correction, subject to retention obligations. Editorial reports use category totals without sender names or addresses.",
+        "sharing": "Email providers deliver and store messages. A ChatGPT automation connected to Gmail may access the editorial inbox to count responses. Individual responses do not appear on the site. Please avoid sending documents, sensitive information or other people’s details."
+      }
+    }
+  }
 }

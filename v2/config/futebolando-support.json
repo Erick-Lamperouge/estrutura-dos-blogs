@@ -2,5 +2,49 @@
   "version": 1,
   "blog": "futebolando",
   "mode": "voluntary",
-  "methods": []
+  "methods": [
+    {
+      "id": "pix",
+      "kind": "pix",
+      "label": "Pix",
+      "copyType": "key",
+      "copyValue": "geymison.erick@ufpe.br",
+      "recipient": "Erick Lamperouge",
+      "confirmedAt": "2026-12-17",
+      "confirmationReference": "Chave por e-mail confirmada pelo responsável em 17/12/2026."
+    },
+    {
+      "id": "btc",
+      "kind": "crypto",
+      "label": "Bitcoin",
+      "network": "Bitcoin Mainnet",
+      "copyValue": "bc1q2gkedzxeuuazt6hety0rgwt57w2gh4pvxp9slr",
+      "destinationTag": null,
+      "recipient": "Erick Lamperouge",
+      "confirmedAt": "2026-12-10",
+      "confirmationReference": "Endereço público da rede principal fornecido pelo responsável em 10/12/2026."
+    },
+    {
+      "id": "xrp",
+      "kind": "crypto",
+      "label": "XRP",
+      "network": "XRP Ledger Mainnet",
+      "copyValue": "rES6Yh4aYA7YrAykXG6di3MVnwSfQxWMt9",
+      "destinationTag": null,
+      "recipient": "Erick Lamperouge",
+      "confirmedAt": "2026-12-10",
+      "confirmationReference": "Endereço público da rede principal fornecido pelo responsável em 10/12/2026."
+    },
+    {
+      "id": "eth",
+      "kind": "crypto",
+      "label": "Ethereum",
+      "network": "Ethereum Mainnet",
+      "copyValue": "0x6E81a7Bf7A6584eb850AdF1639013eaD0b3B2608",
+      "destinationTag": null,
+      "recipient": "Erick Lamperouge",
+      "confirmedAt": "2026-12-10",
+      "confirmationReference": "Endereço público da rede principal fornecido pelo responsável em 10/12/2026."
+    }
+  ]
 }
