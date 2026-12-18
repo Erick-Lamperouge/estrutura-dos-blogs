@@ -1,0 +1,37 @@
+---
+import StreetSeal from './StreetSeal.astro';
+import {trustPath} from '../lib/trust.mjs';
+import {supportPath} from '../lib/support.mjs';
+import {seriesPath} from '../lib/series.mjs';
+const {config,locale,view,editions,t,series,homePage}=Astro.props;
+const en=locale==='en',home=view.home;
+const anchor=id=>(homePage?'':home)+'#'+id;
+const rules=series.find(s=>s.id==='rules'&&s.state!=='planned'&&s.copy?.[locale]);
+---
+<header class="street-header" id="top">
+  <div class="blog-wrap street-bar">
+    <a class="brand" href={home}><StreetSeal/>{config.name}</a>
+    <nav class="street-menu" aria-label={en?'Main navigation':'Navegação principal'}>
+      <a href={anchor('stories')} data-all-stories>{en?'Stories':'Histórias'}</a>
+      <a href={rules?seriesPath(config,rules,locale):anchor('sections')}>{en?'Rules':'Regras'}</a>
+      <a href={home+'series/'}>{en?'Series':'Séries'}</a>
+      <a href={trustPath(config,locale)}>{en?'About':'Sobre'}</a>
+    </nav>
+    <a class="search-link" href={anchor('pauta-search')} aria-label={t.search} title={t.search}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+    </a>
+    <div class="street-settings">
+      <div class="appearance-control" id="appearance-control" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18z"/></svg>
+        <select id="blog-theme" aria-label={t.appearance} title={t.appearance}><option value="system">{t.system}</option><option value="light">{t.light}</option><option value="dark">{t.dark}</option></select>
+      </div>
+      <nav class="blog-languages" aria-label={view.ui.language}>
+        {editions.map(edition=><a href={edition.href} hreflang={edition.locale} lang={edition.locale} aria-label={edition.label} title={edition.label} aria-current={edition.locale===locale?'page':undefined}>{edition.locale==='pt-BR'?'PT':'EN'}</a>)}
+      </nav>
+    </div>
+    <a href={supportPath(config,locale)} class="street-support">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3 12a5.75 5.75 0 0 1 8-8l1 1 1-1a5.75 5.75 0 0 1 8 8Z"/></svg>
+      {en?'Support':'Apoiar'}
+    </a>
+  </div>
+</header>

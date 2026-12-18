@@ -1,0 +1,39 @@
+---
+import StreetSeal from './StreetSeal.astro';
+import streetArt from '../assets/futebol-de-rua.webp?url';
+import {teaser} from '../lib/street.mjs';
+const {cover,locale,highlights}=Astro.props;
+const en=locale==='en';
+const {lead}=cover,keeper=lead.id==='goalkeeper-eight-seconds';
+const title=keeper?(en?'Eight seconds. Now what, keeper?':'Oito segundos. E agora, goleiro?'):lead.title;
+const deck=keeper?(en?'When a goalkeeper holds the ball too long, why does the other team get a corner?':'Quando o goleiro demora a soltar a bola, por que a punição é um escanteio?'):lead.summary;
+const category=keeper?(en?'Laws of the game':'Regras do jogo'):lead.category;
+const more=cover.more.map(card=>teaser(card,locale));
+const extras=cover.extras.map(card=>teaser(card,locale));
+---
+<div class="street-cover" data-highlight-mode={highlights.mode}>
+  <div class="street-opening">
+    <a class="street-feature" href={lead.href} data-cover-article={lead.id} aria-labelledby="feature-heading street-cta">
+      <img class="street-scene" src={streetArt} width="1020" height="759" fetchpriority="high" alt={en?'A football in a Brazilian street with colorful houses, bunting and a goal painted on the wall.':'Bola na rua, casas coloridas, bandeirinhas e uma trave pintada no muro.'}/>
+      <div class="street-poster">
+        <div class="street-kicker">{category}</div>
+        <h1 id="feature-heading" class:list={{'long-headline':title.length>46}}>{title}</h1>
+        <p>{deck}</p>
+        <div class="street-bottom">
+          <span class="street-cta" id="street-cta">{keeper?(en?'See the rule':'Entenda o lance'):(en?'Read the guide':'Ler o guia')}<span aria-hidden="true">→</span></span>
+          <StreetSeal/>
+        </div>
+      </div>
+    </a>
+    {more.length>0&&<aside class="street-more" aria-labelledby="more-heading">
+      <h2 id="more-heading">{en?'More to read':'Outras leituras'}</h2>
+      {more.map((item,i)=><a href={item.href} data-street-story={item.id} data-highlight-article={i<2?item.id:undefined}>
+        <span>{item.category}</span><strong>{item.title}</strong>
+      </a>)}
+    </aside>}
+  </div>
+  {extras.length>0&&<section class="street-round" aria-labelledby="street-round-title">
+    <h2 id="street-round-title">{en?'Around the pitch':'Na roda'}<small>{en?'More stories':'Mais histórias'}</small></h2>
+    {extras.map(item=><a href={item.href} data-street-story={item.id}><span>{item.category}</span><strong>{item.title}</strong></a>)}
+  </section>}
+</div>

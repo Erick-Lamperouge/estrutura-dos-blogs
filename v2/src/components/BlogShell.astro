@@ -2,6 +2,9 @@
 import '../styles/blog.css';
 import '../styles/editorial-colors.css';
 import '../styles/editorial-layout.css';
+import '../styles/street.css';
+import StreetHeader from './StreetHeader.astro';
+import {streetAppearance} from '../lib/street.mjs';
 import '@fontsource/barlow-condensed/800.css';
 import '@fontsource-variable/source-serif-4';
 import '@fontsource-variable/inter';
@@ -18,19 +21,22 @@ const {config,locale=config.language,title,description,articleEditions,isArticle
 const view=localizedView(config,locale);
 const d=designView(config,view);
 const u=view.ui, t=d.ui;
-const vars=themeVariables(config);
+
 const themeKey='sm-blog-theme:'+config.slug;
 const home=view.home;
 const ref=config.design.refinement;
 const editions=articleEditions??view.editions;
 const anchor=(name:string)=>isArticle?home+'#'+name:'#'+name;
 const context=siteContext(config),live=context.live,pub=publicationLabels(locale);
+const street=live && config.slug==='futebolando';
+const colors=street?streetAppearance(config):config;
+const vars=themeVariables(colors);
 const seo=live?context.seo(Astro.url.pathname):previewSeo(config,locale,editions,Astro.url.pathname);
 const pageTitle=title?title+' — '+config.name:config.name+' — '+(live?view.tagline:u.preview);
 const pageDescription=description??view.description;
 ---
 <!doctype html>
-<html lang={view.language} data-blog-theme-key={themeKey} data-blog-theme-default={d.appearance.default} data-blog-light-color={d.appearance.light.background} data-blog-dark-color={config.theme.background}>
+<html lang={view.language} data-blog-theme-key={themeKey} data-blog-theme-default={d.appearance.default} data-blog-light-color={colors.design.appearance.light.background} data-blog-dark-color={colors.theme.background}>
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
@@ -39,7 +45,7 @@ const pageDescription=description??view.description;
   {seo.alternates.map(alt=><link rel="alternate" hreflang={alt.locale} href={alt.href}/>)}
   {context.indexable&&<link rel="alternate" type="application/rss+xml" title={config.name+' · '+locale} href={rssPath(config,locale)}/>}
   <meta name="description" content={pageDescription}/>
-  <meta name="theme-color" content={config.theme.background}/>
+  <meta name="theme-color" content={colors.theme.background}/>
   {config.slug==='futebolando'&&<meta name="google-adsense-account" content="ca-pub-8963434395358915"/>}
   <title>{pageTitle}</title>
   {seo.canonical&&<>
@@ -62,8 +68,9 @@ const pageDescription=description??view.description;
     })();
   </script>
 </head>
-<body class="blog" style={vars} data-layout="editorial" data-color-system={config.design.colorSystem?"editorial":"classic"} data-publication-mode={live?"published":"preview"} data-motif={d.motif} data-density={d.density} data-typography={ref.typography} data-navigation={ref.navigation} data-action={ref.action} data-motion={ref.motion}>
+<body class="blog" style={vars} data-street={street?"football":undefined} data-layout="editorial" data-color-system={config.design.colorSystem?"editorial":"classic"} data-publication-mode={live?"published":"preview"} data-motif={d.motif} data-density={d.density} data-typography={ref.typography} data-navigation={ref.navigation} data-action={ref.action} data-motion={ref.motion}>
   <a class="skip" href="#content">{u.skip}</a>
+  {street?<StreetHeader {config} {locale} {view} {editions} {t} series={context.series} homePage={!isArticle}/>:<>
   <div class="blog-notice">{live?pub.notice:u.notice}</div>
   <header class="blog-header" id="top">
     <div class="blog-wrap masthead">
@@ -93,9 +100,10 @@ const pageDescription=description??view.description;
       </nav>
     </div>
   </header>
+  </>}
   <slot/>
   <footer class="blog-footer">
-    <div class="blog-wrap footer-inner"><div><a class="footer-brand" href={home}>{config.name}<span>.</span></a><p>{config.slug===TRUST_BLOG ? <NetworkLinks locale={locale}/> : t.network}{!live&&" · "+u.preview}</p></div><nav class="footer-links" aria-label={locale==='en'?'Publication information':'Informações da publicação'}>{config.slug===TRUST_BLOG&&<><a href={trustPath(config,locale)} data-trust-link>{trustLabels(locale).link}</a><a href={supportPath(config,locale)} data-support-link>{supportLabels(locale).link}</a></>}<a href="#top">{t.return} ↑</a></nav></div>
+    <div class="blog-wrap footer-inner"><div><a class="footer-brand" href={home}>{config.name}<span>.</span></a><p>{street&&<span class="street-note">{pub.notice}</span>}{config.slug===TRUST_BLOG ? <NetworkLinks locale={locale}/> : t.network}{!live&&" · "+u.preview}</p></div><nav class="footer-links" aria-label={locale==='en'?'Publication information':'Informações da publicação'}>{config.slug===TRUST_BLOG&&<><a href={trustPath(config,locale)} data-trust-link>{trustLabels(locale).link}</a><a href={supportPath(config,locale)} data-support-link>{supportLabels(locale).link}</a></>}<a href="#top">{t.return} ↑</a></nav></div>
   </footer>
   <script>
     const root=document.documentElement;

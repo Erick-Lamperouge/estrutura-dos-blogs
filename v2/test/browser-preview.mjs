@@ -45,7 +45,48 @@ try{
       return loaded.map(a=>a.length>0&&a.every(f=>f.status==='loaded'));
     });
     assert.deepEqual(fontReport,[true,true,true]);
-    const controls=await page.locator('.primary-nav a,.category-list button,.blog-languages a,#blog-theme,#pauta-search,#clear-filters,.search-link,.editorial-action').evaluateAll(nodes=>nodes.filter(n=>n.getClientRects().length).map(n=>{const r=n.getBoundingClientRect();return [n.textContent,r.width,r.height]}));
+    if(motif==='pitch'&&plan.live){
+      const image=page.locator('.street-scene');
+      await image.evaluate(el=>el.decode());
+      assert.equal(await image.evaluate(el=>el.naturalWidth),1020);
+      assert.equal(await page.locator('.street-more a').count(),Math.min(3,localized.length-1));
+      assert.equal(await page.locator('.street-more h2').textContent(),locale==='en'?'More to read':'Outras leituras');
+      const links=await page.locator('.street-cover a').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href')));
+      assert.equal(new Set(links).size,links.length);
+      for(const href of links)assert.equal(await page.locator('[data-pauta] a[href="'+href+'"]').count(),1,href);
+      const geometry=async at=>{
+        const results=await page.evaluate(()=>{
+          const pos=q=>document.querySelector(q).getBoundingClientRect();
+          const bar=pos('.street-bar'),img=pos('.street-scene'),body=pos('.street-poster'),side=pos('.street-more');
+          const items=[...document.querySelectorAll('.street-header a, .street-settings .appearance-control')].filter(n=>n.offsetWidth).map(n=>n.getBoundingClientRect());
+          return {over:document.documentElement.scrollWidth>innerWidth+1,
+            collide:items.some((a,i)=>items.slice(i+1).some(b=>Math.min(a.right,b.right)>Math.max(a.left,b.left)+1&&Math.min(a.bottom,b.bottom)>Math.max(a.top,b.top)+1)),
+            rule:parseFloat(getComputedStyle(document.querySelector('.street-bar')).borderBottomWidth)>=1&&bar.bottom<img.top,
+            row:img.right<=body.left+1,side:body.right<side.left,below:side.top>body.bottom};
+        });
+        assert.deepEqual(results,{over:false,collide:false,rule:true,row:at>700,side:at>=1024,below:at<1024},name+' '+at+JSON.stringify(results));
+      };
+      await page.evaluate(()=>document.fonts.load('700 34px "Fraunces Rua"','Futebolando'));
+      await geometry(width);
+      await page.screenshot({path:'review-shots/'+name+'-cover.png',animations:'disabled'});
+      if(name==='futebolando-desktop'||name==='futebolando-english'){
+        for(const w of [320,360,375,390,414,500,521,680,701,768,820,880,881,960,1023,1024,1100,1280]){
+          await page.setViewportSize({width:w,height:900});
+          await geometry(w);
+          if([390,768,1024].includes(w))await page.screenshot({path:'review-shots/street-'+locale+'-'+w+'.png',animations:'disabled'});
+        }
+        await page.setViewportSize({width,height});
+      }
+      // Confirm the live controls land on the matching article, then return.
+      for(const selector of ['.street-feature','.street-more a:first-of-type']){
+        const a=page.locator(selector),href=await a.getAttribute('href');
+        await a.click();
+        await page.waitForURL(origin+href);
+        assert.equal(await page.locator('article.article-page h1').count(),1);
+        await page.goBack({waitUntil:'networkidle'});
+      }
+    }
+    const controls=await page.locator('.street-menu a,.street-support,.street-more a,.primary-nav a,.category-list button,.blog-languages a,#blog-theme,#pauta-search,#clear-filters,.search-link,.editorial-action').evaluateAll(nodes=>nodes.filter(n=>n.getClientRects().length).map(n=>{const r=n.getBoundingClientRect();return [n.textContent,r.width,r.height]}));
     assert.ok(controls.every(c=>c[1]>=44&&c[2]>=44),JSON.stringify(controls.filter(c=>c[1]<44||c[2]<44)));
     const keyboard=page.locator('[data-category-filter]').nth(1);
     await keyboard.focus();await page.keyboard.press('Space');
@@ -58,14 +99,17 @@ try{
       await page.waitForFunction(()=>getComputedStyle(document.querySelector('[data-category-filter=all]')).backgroundColor===getComputedStyle(document.body).color,undefined,{timeout:3000});
       const got=await page.evaluate(()=>{
         const style=(q,p='color')=>{const el=document.querySelector(q);return el?getComputedStyle(el)[p]:null;};
-        const roles=[...document.querySelectorAll('.primary-nav [data-tone]:not([aria-current]) .nav-icon')].map(e=>getComputedStyle(e).color);
-        return {bg:style('body','backgroundColor'),ink:style('body'),heading:style('.section-kicker'),selected:style('[data-category-filter=all]','backgroundColor'),brand:style('.brand span'),club:style('[data-article-id=real-madrid-history] .eyebrow'),rules:style('[data-article-id=offside-guide] .eyebrow'),stats:style('[data-article-id=expected-goals] .eyebrow'),cup:style('[data-article-id=libertadores-format] .eyebrow'),draft:style('[data-article-id=real-madrid-history] .draft-label'),action:style('[data-pauta] .editorial-action'),roles:[...new Set(roles)]};
+        const street=document.body.hasAttribute('data-street');
+        const roles=[...document.querySelectorAll(street?'.pauta .eyebrow':'.primary-nav [data-tone]:not([aria-current]) .nav-icon')].map(e=>getComputedStyle(e).color);
+        return {bg:style('body','backgroundColor'),ink:style('body'),heading:style('.section-kicker'),selected:style('[data-category-filter=all]','backgroundColor'),brand:style(street?'.brand .street-seal':'.brand span'),club:style('[data-article-id=real-madrid-history] .eyebrow'),rules:style('[data-article-id=offside-guide] .eyebrow'),stats:style('[data-article-id=expected-goals] .eyebrow'),cup:style('[data-article-id=libertadores-format] .eyebrow'),draft:style('[data-article-id=real-madrid-history] .draft-label'),action:style('[data-pauta] .editorial-action'),roles:[...new Set(roles)]};
       });
       const expected=mode==='dark'?{bg:'rgb(17, 24, 32)',ink:'rgb(238, 240, 242)',brand:'rgb(135, 198, 160)',club:'rgb(226, 184, 120)',rules:'rgb(154, 189, 230)',stats:'rgb(199, 180, 223)',cup:'rgb(232, 165, 173)'}:{bg:'rgb(247, 245, 239)',ink:'rgb(38, 49, 58)',brand:'rgb(32, 103, 68)',club:'rgb(128, 85, 34)',rules:'rgb(40, 92, 128)',stats:'rgb(102, 82, 128)',cup:'rgb(142, 70, 84)'};
+      if(plan.live)Object.assign(expected,mode==='dark'?{bg:'rgb(12, 33, 30)',ink:'rgb(255, 247, 227)',brand:'rgb(255, 133, 93)'}:{bg:'rgb(255, 247, 227)',ink:'rgb(11, 60, 53)',brand:'rgb(215, 61, 34)'});
       for(const [k,v] of Object.entries(expected)){if(plan.live&&['club','rules','stats','cup'].includes(k)&&got[k]===null)continue;assert.equal(got[k],v,name+' '+mode+' '+k);}
       assert.equal(got.heading,got.ink,name+' '+mode+' section heading');assert.equal(got.selected,got.ink,name+' '+mode+' selected filter');assert.equal(got.action,got.ink,name+' '+mode+' editorial action');
       if(plan.live)assert.equal(await page.locator('.draft-label').count(),0);else assert.equal(got.draft,got.club,name+' '+mode+' review status');
-      assert.ok(got.roles.length>=3,'Navigation icons must not all have one color');
+      if(plan.live)assert.equal(got.roles.length,new Set(localized.map(a=>config.design.colorSystem.categories[a.category])).size,'Cover taxonomy retains per-section colors');
+      else assert.ok(got.roles.length>=3,'Navigation icons must not all have one color');
     };
     await verifyColors('light');
     const light=await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor);

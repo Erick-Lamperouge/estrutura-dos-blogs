@@ -1,0 +1,11 @@
+---
+const points=Array.from({length:32},(_,i)=>{
+  const angle=(i-8)*Math.PI/16, radius=i%2?19:24;
+  return [24+radius*Math.cos(angle),24+radius*Math.sin(angle)].map(n=>n.toFixed(1)).join(',');
+}).join(' ');
+---
+<svg class="street-seal" width="44" height="44" viewBox="0 0 48 48" aria-hidden="true">
+  <polygon fill="currentColor" points={points}/>
+  <circle cx="24" cy="24" r="12.5" fill="var(--seal-paper,var(--blog-background))"/>
+  <path fill="currentColor" d="M24 14.7 32 19.4V28.6L24 33.3 16 28.6V19.4Z"/>
+</svg>

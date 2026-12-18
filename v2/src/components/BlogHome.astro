@@ -1,5 +1,7 @@
 ---
 import BlogShell from './BlogShell.astro';
+import StreetCover from './StreetCover.astro';
+import {streetCover} from '../lib/street.mjs';
 import FootballCentre from './FootballCentre.astro';
 import {rankHighlights} from '../lib/highlights.mjs';
 import {categoryTone,seriesTone} from '../lib/design.mjs';
@@ -23,6 +25,7 @@ const cards=live||realCards.length?realCards:d.cards.map((card,i)=>({...card,id:
 const series=seriesList(config,articleCatalog,seriesCatalog,locale), sl=seriesLabels(locale);
 const football=config.slug==='futebolando',asOf=new Date().toISOString().slice(0,10);
 const highlights=football?rankHighlights(realCards,{blog:config.slug,locale,records:context.records,live,audience,asOf}):null;
+const cover=live&&football?streetCover(realCards,highlights,context.records):null;
 const first=highlights?.items[0]??realCards[0];
 const feature=live||football&&first?{...first,media:first.media??{source:'builtin',kind:'illustration'}}:d.featured;
 const highlightLabel=reason=>locale==='en'?({recent:'New',popular:'Popular this week',discover:'Discover',editorial:'Editorial preview'}[reason]??'Discover'):({recent:'Mais recente',popular:'Em alta na semana',discover:'Para descobrir',editorial:'Seleção de prévia'}[reason]??'Para descobrir');
@@ -31,6 +34,7 @@ const highlightLabel=reason=>locale==='en'?({recent:'New',popular:'Popular this 
   <main class="blog-wrap" id="content">
     <div class="blog-grid">
       <div class="editorial-main">
+        {cover?<StreetCover {cover} {locale} {highlights}/>:<>
         <div class="section-kicker"><span>{live?pub.featured:t.featured}</span><span class="rule"></span>{!live&&<span class="muted">{u.preview}</span>}</div>
         <section class="feature" data-tone={categoryTone(config,feature.slug??config.design.featureCategory)} aria-labelledby="feature-heading">
           <div class="feature-copy">
@@ -60,6 +64,7 @@ const highlightLabel=reason=>locale==='en'?({recent:'New',popular:'Popular this 
         </section>
         {football&&highlights&&<section class="highlight-secondary section-block" data-highlight-mode={highlights.mode}><div class="section-kicker"><h2>{locale==='en'?'More highlights':'Mais destaques'}</h2><span class="rule"></span></div><div class="highlight-grid">{highlights.items.slice(1).map(card=><article data-highlight-article={card.id} data-tone={categoryTone(config,card.slug)}><span class="eyebrow">{highlightLabel(card.reason)}</span><h3>{card.title}</h3>{card.publishedAt&&<time datetime={card.publishedAt}>{card.publishedAt}</time>}<EditorialAction href={card.href} label={live?pub.read:t.readDraft}/></article>)}</div></section>}
 
+        </>}
         <section id="sections" class="section-block">
           <div class="section-kicker"><h2>{t.topics}</h2><span class="rule"></span></div>
           <div class="category-list" aria-label={t.topics}>
@@ -114,6 +119,11 @@ const highlightLabel=reason=>locale==='en'?({recent:'New',popular:'Popular this 
       if(selected==='all')homeLink?.setAttribute('aria-current','page');else homeLink?.removeAttribute('aria-current');
       if(status)status.textContent=found===0?(status.dataset.empty??''):found+' '+(status.dataset.count??'');
     }
+    document.querySelector('[data-all-stories]')?.addEventListener('click',()=>{
+      selected='all';
+      if(input)input.value='';
+      apply();
+    });
     input?.addEventListener('input',apply);
     for(const button of buttons)button.addEventListener('click',()=>{selected=button.dataset.categoryFilter??'all';apply();});
     for(const link of document.querySelectorAll<HTMLElement>('[data-nav-category]'))link.addEventListener('click',()=>{selected=link.dataset.navCategory??'all';if(input)input.value='';apply();});

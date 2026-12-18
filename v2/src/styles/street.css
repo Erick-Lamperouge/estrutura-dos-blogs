@@ -1,0 +1,240 @@
+/* Futebol de Rua — independent of the portal, shared across both football editions. */
+@font-face {
+  font-family: "Fraunces Rua";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fraunces-bold.woff") format("woff");
+}
+.blog[data-street] {
+  --street-type: "Fraunces Rua", "Source Serif 4 Variable", Georgia, serif;
+  --street-ink: #0b3c35;
+  --street-gold: #ffca40;
+  --street-red: #d73d22;
+  --street-label: #a03720;
+  --street-rule: color-mix(in srgb, var(--blog-text) 34%, transparent);
+  --editorial-space: clamp(2.25rem,5vw,4rem);
+}
+html[data-blog-theme=dark] .blog[data-street] { --street-label:#ffa383; --street-red:#ff855d; }
+.blog[data-street] .street-seal { color:var(--street-red); flex-shrink:0; }
+.street-header { border-top:5px solid var(--blog-text); }
+.street-bar {
+  display:grid;
+  grid-template-columns:auto 1fr auto auto auto;
+  grid-template-areas:"brand menu search settings support";
+  align-items:center;
+  padding-block:1.3rem;
+  border-bottom:2px solid var(--blog-text);
+}
+.blog[data-street][data-layout=editorial] .brand {
+  grid-area:brand;
+  display:inline-flex;
+  align-items:center;
+  gap:.34rem;
+  min-height:44px;
+  font:700 clamp(1.72rem,3.1vw,2.7rem)/1 var(--street-type);
+  letter-spacing:-.052em;
+  text-transform:none;
+  white-space:nowrap;
+}
+.street-header .street-seal { width:1.07em; height:1.07em; }
+.street-menu { grid-area:menu; display:flex; gap:clamp(1rem,3.1vw,3.4rem); justify-content:center; }
+.street-menu a { display:flex; min-width:44px; min-height:44px; align-items:center; justify-content:center; font-weight:650; font-size:.98rem; }
+.street-menu a:is(:hover,:focus-visible) { text-decoration:underline; text-decoration-color:var(--street-red); text-underline-offset:.42em; text-decoration-thickness:2px; }
+.blog[data-street] .street-bar .search-link { grid-area:search; padding:0; border:none; width:44px; border-radius:50%; }
+.blog[data-street] .street-bar .search-link svg { color:var(--blog-text); width:22px; height:22px; }
+.street-settings { grid-area:settings; display:flex; align-items:center; }
+.street-settings .appearance-control { position:relative; width:44px; height:44px; justify-content:center; border-radius:50%; }
+.street-settings svg { width:21px; height:21px; }
+.street-settings #blog-theme { cursor:pointer; position:absolute; inset:0; width:100%; height:100%; opacity:0; }
+.street-settings .appearance-control:focus-within { outline:3px solid var(--blog-accent); outline-offset:-2px; }
+.blog[data-street] .street-settings .blog-languages a { font-size:.82rem; color:var(--blog-text); border-radius:50%; font-weight:750; }
+.blog[data-street] .street-settings a[aria-current] { display:none; }
+.blog[data-street] .street-bar :is(.appearance-control,.search-link,.blog-languages a):hover { background:color-mix(in srgb,var(--blog-text) 8%,transparent); }
+.blog[data-street] .street-support,.street-cta {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:.58em;
+  min-height:44px;
+  border-radius:999px;
+  background:var(--blog-text);
+  color:var(--blog-background);
+  padding:.6em 1.32em;
+  font-size:.96rem;
+  font-weight:700;
+  line-height:1.3;
+}
+.blog[data-street] .street-support { grid-area:support; margin-inline-start:.65rem; }
+.street-support svg { width:1.2em; height:1.2em; }
+.blog[data-street] .street-support:hover { color:var(--street-ink); background:var(--street-gold); }
+.blog[data-street] .blog-grid { padding-top:clamp(1rem,2.2vw,1.75rem); }
+.street-opening {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(248px,24%);
+  gap:clamp(1.3rem,2.25vw,2rem);
+}
+.street-opening:has(>:only-child) { grid-template-columns:1fr; }
+.blog[data-street] .street-feature {
+  display:grid;
+  grid-template-columns:55% minmax(0,1fr);
+  border-radius:1.12rem;
+  overflow:hidden;
+  isolation:isolate;
+  background:var(--street-gold);
+  color:var(--street-ink);
+}
+.street-scene { width:100%; height:100%; min-height:0; object-fit:cover; object-position:50% 62%; }
+.street-poster {
+  container-type:inline-size;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:clamp(1.65rem,2.6vw,2.3rem) clamp(1.4rem,2.45vw,2.25rem);
+  min-width:0;
+}
+.street-poster::before {
+  content:"";
+  position:absolute;
+  inset:0 auto 0 -9px;
+  width:18px;
+  background:radial-gradient(circle,var(--street-gold) 8.5px,transparent 9px) center top/18px 14px repeat-y;
+}
+.street-kicker,.street-more a span,.street-round small,.street-round a span {
+  display:block;
+  font-size:.74rem;
+  font-weight:720;
+  letter-spacing:.1em;
+  line-height:1.4;
+  text-transform:uppercase;
+}
+.street-kicker { border-bottom:1.5px solid currentColor; padding-bottom:.75rem; font-size:.8rem; }
+.street-poster h1 {
+  margin:1rem 0 1.15rem;
+  font:700 clamp(2.2rem,14.25cqi,4rem)/1.035 var(--street-type);
+  letter-spacing:-.045em;
+  overflow-wrap:anywhere;
+}
+.street-poster h1.long-headline { font-size:clamp(1.83rem,10.4cqi,3.2rem); line-height:1.09; }
+.street-poster p { font-size:clamp(1rem,5.05cqi,1.18rem); line-height:1.49; margin:0; max-width:41ch; }
+.street-bottom { margin-top:1.5rem; display:flex; gap:.75rem; align-items:center; justify-content:space-between; }
+.blog[data-street] .street-bottom .street-seal { color:#d73d22; --seal-paper:var(--street-gold); width:clamp(43px,17cqi,68px); height:auto; }
+.street-cta { min-height:48px; color:#fff8e7; background:var(--street-ink); font-size:.93rem; gap:1.1em; }
+.street-cta span { font:500 1.5em/1 "Inter Variable",sans-serif; }
+.street-feature:is(:hover,:focus-visible) .street-cta { background:#145e50; }
+@media(prefers-reduced-motion:no-preference) {
+  .street-cta span { transition:transform .18s ease; }
+  .street-feature:hover .street-cta span { transform:translateX(.22em); }
+}
+.street-more {
+  padding-inline-start:clamp(1.3rem,2vw,1.8rem);
+  border-inline-start:1px solid var(--street-rule);
+  display:grid;
+  grid-auto-rows:1fr;
+  grid-template-rows:auto;
+}
+.street-more h2 {
+  font:italic 700 clamp(1.53rem,2.1vw,1.88rem)/1.18 Georgia,serif;
+  letter-spacing:-.025em;
+  margin:0;
+  padding:0 0 .65rem;
+  border-bottom:2px solid;
+}
+.street-more a,.street-round a { display:flex; flex-direction:column; justify-content:center; min-height:44px; gap:.45rem; }
+.street-more a { padding:.8rem 0; }
+.street-more a+a { border-top:1px solid var(--street-rule); }
+.street-more a span,.street-round a span,.street-round small { color:var(--street-label); }
+.street-more strong,.street-round strong {
+  font:700 clamp(1.12rem,1.76vw,1.4rem)/1.16 var(--street-type);
+  letter-spacing:-.035em;
+  text-wrap:pretty;
+  overflow-wrap:anywhere;
+}
+.street-cover :is(.street-more,.street-round) a:is(:hover,:focus-visible) strong { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.18em; }
+.street-round { display:grid; grid-template-columns: .8fr repeat(3,minmax(0,1fr)); align-items:stretch; padding-top:2rem; }
+.street-round h2 { margin:0; align-self:center; font:700 clamp(1.85rem,2.85vw,2.5rem)/1 var(--street-type); letter-spacing:-.065em; }
+.street-round small { margin-top:.75rem; font-weight:600; }
+.street-round a { position:relative; border-inline-start:1px solid var(--street-rule); padding:.3rem 2.35rem .3rem clamp(.9rem,1.8vw,1.5rem); }
+.street-round a::after { position:absolute; content:"↗"; right:.8rem; font-size:1.22rem; bottom:.22rem; }
+.street-round strong { font-size:clamp(1.05rem,1.45vw,1.3rem); }
+.street-round a span { text-transform:none; letter-spacing:0; font-size:.9rem; font-weight:600; }
+.blog[data-street] #sections { margin-top:2rem; border-color:var(--blog-text); }
+.blog[data-street] .section-kicker h2,.blog[data-street] .article-title,.blog[data-street] .story-copy h3,.blog[data-street] .footer-brand {
+  font-family:var(--street-type); letter-spacing:-.04em; font-weight:700;
+}
+.blog[data-street] .footer-brand { text-transform:none; }
+.street-note { display:block; margin-block:.3rem; }
+.blog[data-street] .article-title { font-size:clamp(2rem,4.1vw,3.5rem); overflow-wrap:anywhere; }
+.blog[data-street] .article-page > header { border-bottom:2px solid var(--blog-text); }
+.blog[data-street] .category-list button { border-radius:999px; }
+.blog[data-street] :is(#stories,#sections,#pauta-search) { scroll-margin-top:1rem; }
+@media(max-width:1023px) {
+  .street-opening { grid-template-columns:1fr; gap:1.6rem; }
+  .street-more { border:0; padding:0; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem 0; }
+  .street-more h2 { grid-column:1/-1; }
+  .street-more a { justify-content:flex-start; padding:0 1rem 0 0; }
+  .street-more a+a { border:0; border-inline-start:1px solid var(--street-rule); padding-inline-start:1rem; }
+  .street-more a:last-child { padding-right:0; }
+  .street-round { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .street-round h2 { grid-column:1/-1; margin-bottom:1rem; font-size:1.8rem; }
+  .street-round small { display:none; }
+  .street-round a:first-of-type { border:0; padding-left:0; }
+  .street-round a { justify-content:flex-start; }
+  .street-menu { gap:1.5rem; }
+  .street-menu a { font-size:.88rem; }
+}
+@media(max-width:880px) {
+  .street-bar {
+    grid-template-columns:1fr auto auto;
+    grid-template-areas:"brand search support" "menu menu settings";
+    padding-block:.7rem .35rem;
+    row-gap:.4rem;
+  }
+  .street-settings { justify-content:flex-end; }
+  .street-menu { justify-content:flex-start; gap:clamp(.6rem,5vw,3rem); }
+  .street-poster { padding:1.6rem 1.3rem; }
+  .street-feature .street-cta { padding-inline:1.05em; font-size:.85rem; }
+  .street-round a { padding-right:1rem; }
+  .street-round a::after { content:none; }
+}
+@media(max-width:700px) {
+  .blog[data-street] .street-feature { grid-template-columns:1fr; border-radius:.94rem; }
+  .street-scene { display:block; height:auto; aspect-ratio:1.5; }
+  .street-poster { padding:1.35rem 1.3rem 1.55rem; }
+  .street-poster::before {
+    inset:-9px 0 auto; width:auto; height:18px;
+    background:radial-gradient(circle,var(--street-gold) 8.5px,transparent 9px) left center/14px 18px repeat-x;
+  }
+  .street-poster h1 { font-size:clamp(1.85rem,12cqi,3.15rem); margin:.9rem 0; text-wrap:balance; }
+  .street-poster h1.long-headline { font-size:clamp(1.7rem,9.1cqi,2.6rem); }
+  .street-kicker { font-size:.75rem; padding-bottom:.62rem; padding-right:3.4rem; }
+  .street-bottom { margin-top:1.25rem; }
+  .blog[data-street] .street-bottom .street-seal { position:absolute; right:1.2rem; top:1.05rem; width:39px; background:var(--street-gold); box-shadow:0 0 0 4px var(--street-gold); }
+  .street-feature .street-cta { font-size:.92rem; padding-inline:1.38em; }
+  .street-more,.street-round { display:block; }
+  .street-more h2 { font-size:1.69rem; }
+  .street-more a,.street-more a+a,.street-round a,.street-round a:first-of-type { border:0; padding:1rem 1.5rem 1rem 0; position:relative; gap:.36rem; }
+  .street-more a+a,.street-round a+a { border-top:1px solid var(--street-rule); }
+  .street-more strong,.street-round strong { font-size:1.21rem; }
+  .street-more a::after,.street-round a::after { content:"↗"; font-size:1.28rem; position:absolute; right:0; top:50%; transform:translateY(-50%); }
+  .street-round { padding-top:1rem; }
+  .street-round h2 { padding-bottom:.7rem; border-bottom:1px solid; margin:0; }
+  .blog[data-street] #sections { margin-top:.8rem; }
+  .blog[data-street] .street-support { margin-left:.35rem; font-size:.85rem; }
+  .street-menu { justify-content:space-between; gap:.25rem; }
+}
+@media(max-width:520px) {
+  .street-bar { grid-template-columns:1fr auto auto; grid-template-areas:"brand search support" "menu menu menu"; }
+  .street-menu { padding-right:96px; }
+  .street-settings { grid-area:menu; justify-self:end; }
+  .blog[data-street] .street-settings .blog-languages a { font-size:.77rem; }
+  .street-menu a { font-size:.83rem; }
+  .blog[data-street] .street-support { padding-inline:1em; }
+  .blog[data-street][data-layout=editorial] .brand { font-size:clamp(1.36rem,6.65vw,1.85rem); gap:.25rem; }
+}
+@media(max-width:360px) {
+  .street-menu { padding-right:88px; gap:.1rem; }
+  .street-menu a { font-size:.76rem; }
+  .blog[data-street] .street-support { margin-left:0; padding-inline:.75em; gap:.34em; }
+  .street-poster { padding-inline:1.05rem; }
+}
