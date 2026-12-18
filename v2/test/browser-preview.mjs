@@ -46,6 +46,7 @@ try{
     });
     assert.deepEqual(fontReport,[true,true,true]);
     if(motif==='pitch'&&plan.live){
+      assert.equal(await page.locator('[data-category-filter]').count(),new Set(localized.map(a=>a.category)).size+1);
       const image=page.locator('.street-scene');
       await image.evaluate(el=>el.decode());
       assert.equal(await image.evaluate(el=>el.naturalWidth),1020);

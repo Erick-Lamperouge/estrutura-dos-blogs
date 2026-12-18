@@ -26,6 +26,8 @@ const series=seriesList(config,articleCatalog,seriesCatalog,locale), sl=seriesLa
 const football=config.slug==='futebolando',asOf=new Date().toISOString().slice(0,10);
 const highlights=football?rankHighlights(realCards,{blog:config.slug,locale,records:context.records,live,audience,asOf}):null;
 const cover=live&&football?streetCover(realCards,highlights,context.records):null;
+const activeSections=new Set(realCards.map(card=>card.slug));
+const categories=cover?view.categories.filter(category=>activeSections.has(category.slug)):view.categories;
 const first=highlights?.items[0]??realCards[0];
 const feature=live||football&&first?{...first,media:first.media??{source:'builtin',kind:'illustration'}}:d.featured;
 const highlightLabel=reason=>locale==='en'?({recent:'New',popular:'Popular this week',discover:'Discover',editorial:'Editorial preview'}[reason]??'Discover'):({recent:'Mais recente',popular:'Em alta na semana',discover:'Para descobrir',editorial:'Seleção de prévia'}[reason]??'Para descobrir');
@@ -69,7 +71,7 @@ const highlightLabel=reason=>locale==='en'?({recent:'New',popular:'Popular this 
           <div class="section-kicker"><h2>{t.topics}</h2><span class="rule"></span></div>
           <div class="category-list" aria-label={t.topics}>
             <button type="button" data-category-filter="all" aria-pressed="true">{t.all}</button>
-            {view.categories.map(category=><button type="button" data-category-filter={category.slug} aria-pressed="false">{category.label}</button>)}
+            {categories.map(category=><button type="button" data-category-filter={category.slug} aria-pressed="false">{category.label}</button>)}
           </div>
         </section>
         <section id="stories" class="section-block">
