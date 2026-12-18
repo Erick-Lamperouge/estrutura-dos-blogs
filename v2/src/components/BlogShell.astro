@@ -6,6 +6,7 @@ import '@fontsource/barlow-condensed/800.css';
 import '@fontsource-variable/source-serif-4';
 import '@fontsource-variable/inter';
 import BlogIcon from './BlogIcon.astro';
+import NetworkLinks from './NetworkLinks.astro';
 import {localizedView} from '../lib/international.mjs';
 import {designView,themeVariables,categoryTone} from '../lib/design.mjs';
 import {previewSeo} from '../lib/seo.mjs';
@@ -94,7 +95,7 @@ const pageDescription=description??view.description;
   </header>
   <slot/>
   <footer class="blog-footer">
-    <div class="blog-wrap footer-inner"><div><a class="footer-brand" href={home}>{config.name}<span>.</span></a><p>{t.network}{!live&&" · "+u.preview}</p></div><nav class="footer-links" aria-label={locale==='en'?'Publication information':'Informações da publicação'}>{config.slug===TRUST_BLOG&&<><a href={trustPath(config,locale)} data-trust-link>{trustLabels(locale).link}</a><a href={supportPath(config,locale)} data-support-link>{supportLabels(locale).link}</a></>}<a href="#top">{t.return} ↑</a></nav></div>
+    <div class="blog-wrap footer-inner"><div><a class="footer-brand" href={home}>{config.name}<span>.</span></a><p>{config.slug===TRUST_BLOG ? <NetworkLinks locale={locale}/> : t.network}{!live&&" · "+u.preview}</p></div><nav class="footer-links" aria-label={locale==='en'?'Publication information':'Informações da publicação'}>{config.slug===TRUST_BLOG&&<><a href={trustPath(config,locale)} data-trust-link>{trustLabels(locale).link}</a><a href={supportPath(config,locale)} data-support-link>{supportLabels(locale).link}</a></>}<a href="#top">{t.return} ↑</a></nav></div>
   </footer>
   <script>
     const root=document.documentElement;

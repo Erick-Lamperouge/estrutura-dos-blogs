@@ -1,5 +1,6 @@
 ---
 import BlogShell from './BlogShell.astro';
+import NetworkLinks from './NetworkLinks.astro';
 import EditorialAction from './EditorialAction.astro';
 import {localizedView} from '../lib/international.mjs';
 import {trustPath,trustLabels,TRUST_LINKS} from '../lib/trust.mjs';
@@ -21,7 +22,7 @@ const support=siteContext(config).support;
 <div class="article-body">
 <section id="about"><h2>{en?'Who we are':'Quem somos'}</h2>
 <p>{en?'Futebolando is a football publication in the Senhorita Minuto blog network. Our aim is to make the rules, history, tactics and statistics of the game understandable, in Brazilian Portuguese and English. We are not an official channel of any club, federation or competition.':'O Futebolando é uma publicação sobre futebol da Rede de Blogs Senhorita Minuto. Nosso objetivo é explicar regras, história, tática e estatísticas do jogo em português brasileiro e inglês. Não somos um canal oficial de clubes, federações ou competições.'}</p>
-<a href="/projetos/blogs/">{en?'Visit the blog network':'Conheça a Rede de Blogs'}</a></section>
+<NetworkLinks locale={locale} expanded/></section>
 <section id="editorial"><h2>{en?'Editorial standards':'Política editorial'}</h2>
 <p>{en?'We prioritise traceable sources, clear dates and the applicable edition of rules. Facts, interpretation and opinions must be distinguished. Illustrative data and diagrams are identified as examples, not real match observations.':'Priorizamos fontes rastreáveis, datas claras e a edição aplicável das regras. Fatos, interpretações e opiniões devem ser distinguidos. Dados e diagramas ilustrativos são identificados como exemplos, não observações de partidas reais.'}</p>
 <p>{en?'AI may assist research, writing, translation and software development. It is not a substitute for checking evidence or human editorial approval. Drafts are labelled; corrections require a new review of the affected article. We do not provide betting tips, odds or gambling promotions.':'A inteligência artificial pode auxiliar pesquisa, redação, tradução e desenvolvimento. Ela não substitui a conferência das evidências nem a aprovação editorial humana. Rascunhos são identificados; correções exigem nova revisão da matéria afetada. Não oferecemos palpites de apostas, cotações ou promoção de jogos de azar.'}</p>

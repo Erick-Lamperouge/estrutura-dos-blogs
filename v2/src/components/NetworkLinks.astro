@@ -1,0 +1,18 @@
+---
+const {locale,expanded=false}=Astro.props;
+const en=locale==='en';
+const network=expanded?(en?'Visit the blog network':'Conheça a Rede de Blogs'):(en?'Blog Network':'Rede de Blogs');
+const portal=expanded?(en?'View all Senhorita Minuto projects':'Ver todos os projetos da Senhorita Minuto'):'Senhorita Minuto';
+---
+<span class="network-path" data-network-path>
+  <a href="/projetos/blogs/" data-network-catalog>{network}</a>
+  <a href="/" data-network-home>{portal}</a>
+</span>
+<style>
+.network-path{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 1.35rem;max-width:100%}
+.network-path a{position:relative;display:inline-flex;align-items:center;min-height:44px;line-height:1.45;max-width:100%;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+.network-path a:hover{text-decoration-thickness:2px}
+.network-path a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.network-path a+a::before{content:"";position:absolute;left:-.73rem;width:.21rem;height:.21rem;border-radius:50%;background:currentColor}
+@media(max-width:44rem){.network-path a+a::before{display:none}}
+</style>
