@@ -831,7 +831,7 @@
     "category": "competicoes",
     "format": "guia",
     "status": "draft",
-    "preparedAt": "2026-12-10",
+    "preparedAt": "2026-12-21",
     "reviewedAt": null,
     "previewCardIndex": 1,
     "media": {
@@ -875,6 +875,18 @@
         "title": "CONMEBOL — Libertadores 2026: participantes, formato e classificação à Sudamericana (15 de março)",
         "url": "https://gol.conmebol.com/libertadores/pt-br/news/sorteio-da-fase-de-grupos-da-conmebol-libertadores-2026-data-horario-classificados-potes-e",
         "checkedAt": "2026-12-10"
+      },
+      {
+        "id": "conmebol-draw-2027",
+        "title": "CONMEBOL — Libertadores 2027: confrontos das Fases 1 e 2 definidos (18 de dezembro de 2026)",
+        "url": "https://gol.conmebol.com/libertadores/pt-br/noticias/conmebol-libertadores-2027-confrontos-fases-1-e-2",
+        "checkedAt": "2026-12-21"
+      },
+      {
+        "id": "conmebol-calendar-2027",
+        "title": "CONMEBOL — Libertadores 2027: calendário das fases preliminares (19 de dezembro de 2026)",
+        "url": "https://gol.conmebol.com/libertadores/pt-br/noticias/conmebol-libertadores-2027-calendario-fases-1-e-2",
+        "checkedAt": "2026-12-21"
       }
     ],
     "related": [
@@ -885,7 +897,7 @@
       "pt-BR": {
         "slug": "libertadores-formato",
         "title": "Libertadores 2026: entenda o formato e os critérios de desempate",
-        "summary": "O regulamento de 2026 mudou o desempate da fase de grupos. Entenda a ordem dos critérios, o caminho até a final e por que a decisão tem uma regra própria.",
+        "summary": "O regulamento de 2026 mudou o desempate da fase de grupos. Entenda a ordem dos critérios, o caminho até a final e por que a decisão tem uma regra própria. Atualizado com o calendário das fases preliminares de 2027.",
         "sections": [
           {
             "id": "caminho",
@@ -940,13 +952,28 @@
               "conmebol-2026",
               "afa-tiebreak-2026"
             ]
+          },
+          {
+            "id": "preliminares-2027",
+            "role": "context",
+            "heading": "O que já sabemos sobre a Libertadores 2027?",
+            "paragraphs": [
+              "Antes de chegar aos grupos, a edição de 2027 da Libertadores terá 19 equipes disputando quatro vagas nas fases preliminares. O sorteio realizado em 17 de dezembro de 2026 definiu os confrontos iniciais: a Fase 1 está prevista para 2 a 11 de fevereiro, enquanto a Fase 2 ocorrerá entre 16 e 25 de fevereiro.",
+              "Na primeira etapa, seis clubes disputarão três vagas. Os classificados se juntarão a outros 13 na Fase 2; em seguida, os oito vencedores dos confrontos avançarão à Fase 3, da qual sairão as quatro últimas equipes da fase de grupos.",
+              "Entre os brasileiros, o Santos estreia na segunda fase contra o Everton, do Chile, com jogos de ida e volta previstos para 16 e 23 de fevereiro, respectivamente. Nas mesmas datas, o Athletico-PR enfrentará o vencedor de Real Potosí e Melgar.",
+              "Essas informações correspondem ao calendário anunciado pela CONMEBOL em 19 de dezembro de 2026. Assim, vale distinguir o que já foi confirmado para a próxima edição dos critérios de desempate de 2026, explicados neste guia."
+            ],
+            "sourceIds": [
+              "conmebol-draw-2027",
+              "conmebol-calendar-2027"
+            ]
           }
         ]
       },
       "en": {
         "slug": "libertadores-format",
         "title": "Libertadores 2026: the format and tie-breakers explained",
-        "summary": "The 2026 regulations changed the group-stage tie-breakers. Understand their order, the route to the final and why the deciding match has a different procedure.",
+        "summary": "The 2026 regulations changed the group-stage tie-breakers. Understand their order, the route to the final and why the deciding match has a different procedure. Updated with the schedule for the 2027 preliminary rounds.",
         "sections": [
           {
             "id": "route",
@@ -1000,6 +1027,21 @@
             "sourceIds": [
               "conmebol-2026",
               "afa-tiebreak-2026"
+            ]
+          },
+          {
+            "id": "preliminary-rounds-2027",
+            "role": "context",
+            "heading": "What do we already know about the 2027 Libertadores?",
+            "paragraphs": [
+              "Before the group stage, 19 clubs will compete for four places in the preliminary rounds of the 2027 Libertadores. The draw on 17 December 2026 determined the opening ties: Phase 1 is scheduled for 2–11 February, followed by Phase 2 on 16–25 February.",
+              "Six clubs will compete for three places in the first phase. The winners join 13 other teams in Phase 2; the eight winners of those two-legged ties then advance to Phase 3, which determines the last four group-stage qualifiers.",
+              "Among the Brazilian clubs, Santos begin in Phase 2 against Chile's Everton, with the two legs scheduled for 16 and 23 February respectively. On the same dates, Athletico Paranaense will face the winners of Real Potosí versus Melgar.",
+              "These details reflect the schedule announced by CONMEBOL on 19 December 2026. It is therefore worth distinguishing the information confirmed for the upcoming edition from the 2026 tie-breaking criteria explained in this guide."
+            ],
+            "sourceIds": [
+              "conmebol-draw-2027",
+              "conmebol-calendar-2027"
             ]
           }
         ]
@@ -1349,6 +1391,188 @@
           ]
         }
       ]
+    }
+  },
+  {
+    "blog": "futebolando",
+    "id": "brasileirao-transferencias-2027",
+    "category": "futebol-brasileiro",
+    "format": "guia",
+    "status": "draft",
+    "preparedAt": "2026-12-21",
+    "reviewedAt": null,
+    "previewCardIndex": null,
+    "media": null,
+    "sources": [
+      {
+        "id": "cbf-conselho-2027",
+        "title": "CBF — Conselho Técnico: novidades do Brasileirão de 2027 (18 de dezembro de 2026)",
+        "url": "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro-serie-a/a/conselho-tecnico-cbf-apresenta-novidades-do-brasileirao-de-2027",
+        "checkedAt": "2026-12-21"
+      },
+      {
+        "id": "cbf-rec-2027",
+        "title": "CBF — Regulamento Específico da Competição, Série A 2027, arts. 9–12",
+        "url": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/REC_Brasileiro_Serie_A_2027_bf53ea2cb5.pdf",
+        "checkedAt": "2026-12-21"
+      },
+      {
+        "id": "cbf-calendario-2027",
+        "title": "CBF — Calendário do futebol profissional masculino de 2027",
+        "url": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/campeonato-brasileiro/cbf-oficializa-calendario-do-futebol-profissional-masculino-de-2027",
+        "checkedAt": "2026-12-21"
+      }
+    ],
+    "related": [
+      "libertadores-format"
+    ],
+    "editions": {
+      "pt-BR": {
+        "slug": "brasileirao-2027-transferencias-regra-12-jogos",
+        "title": "O fim da regra dos 12 jogos: como funcionam as transferências no Brasileirão 2027?",
+        "summary": "Um jogador poderá trocar de clube mesmo depois de disputar boa parte do campeonato. Entenda o que muda na Série A de 2027 e quais restrições continuam existindo.",
+        "sections": [
+          {
+            "id": "o-que-muda",
+            "role": "context",
+            "heading": "O que muda a partir de 2027?",
+            "paragraphs": [
+              "A partir do Brasileirão de 2027, a quantidade de partidas disputadas por um jogador deixa de ser uma barreira específica para sua transferência entre equipes da Série A. Até então, o número de jogos limitava a possibilidade de defender outro clube na mesma edição do campeonato.",
+              "Isso não significa, entretanto, que o mercado estará livre de restrições. As normas de registro, os períodos de inscrição e as demais exigências da competição continuam valendo."
+            ],
+            "sourceIds": [
+              "cbf-conselho-2027",
+              "cbf-rec-2027"
+            ]
+          },
+          {
+            "id": "por-que-importa",
+            "role": "analysis",
+            "heading": "Por que essa mudança importa?",
+            "paragraphs": [
+              "Durante um campeonato longo, as necessidades de um clube podem mudar. Uma lesão, a saída de um titular ou uma alteração no modelo de jogo, por exemplo, pode levar a equipe a procurar um jogador que já atua na mesma divisão.",
+              "Nesse contexto, a retirada da barreira dos 12 jogos amplia as possibilidades de contratação durante a temporada. Além disso, a CBF eliminou a restrição que permitia a cada clube inscrever somente cinco atletas que já haviam defendido outras equipes naquela edição do Brasileirão.",
+              "Por outro lado, permanece uma limitação importante: um mesmo jogador só poderá atuar por dois clubes na Série A de 2027."
+            ],
+            "sourceIds": [
+              "cbf-conselho-2027",
+              "cbf-rec-2027"
+            ]
+          },
+          {
+            "id": "janelas",
+            "role": "rule",
+            "heading": "Quando acontecem as janelas de 2027?",
+            "paragraphs": [
+              "A primeira janela de transferências ocorrerá de 4 de janeiro a 2 de março; a segunda, de 19 de julho a 10 de setembro.",
+              "Entre elas, a CBF prevê um período de exceção para movimentações nacionais, de 3 de março a 2 de abril, destinado aos atletas que comprovarem participação nos campeonatos estaduais. Trata-se, portanto, de uma possibilidade condicionada, e não de uma terceira janela geral."
+            ],
+            "sourceIds": [
+              "cbf-conselho-2027",
+              "cbf-calendario-2027"
+            ]
+          },
+          {
+            "id": "exemplo",
+            "role": "example",
+            "heading": "Como isso funciona na prática?",
+            "paragraphs": [
+              "Imagine que um atacante tenha disputado 18 partidas pelo Clube A e que o Clube B queira contratá-lo na segunda janela. No Brasileirão de 2027, o número de jogos, por si só, não impedirá que ele defenda o novo clube, desde que a transferência e as inscrições atendam às demais regras.",
+              "Caso entre em campo pelo Clube B, porém, não poderá disputar a mesma edição da Série A por um terceiro clube. Para essa finalidade, o regulamento considera atuação tanto a participação desde o início da partida quanto a entrada como substituto."
+            ],
+            "sourceIds": [
+              "cbf-rec-2027",
+              "cbf-conselho-2027"
+            ]
+          },
+          {
+            "id": "limites",
+            "role": "limitations",
+            "heading": "O que ainda precisa ser observado?",
+            "paragraphs": [
+              "A contratação de um jogador não equivale automaticamente à sua habilitação para uma partida. O registro deve constar no Boletim Informativo Diário (BID), e a inscrição no campeonato precisa atender aos prazos e à regulamentação aplicável.",
+              "Em outras palavras, o fim da regra dos 12 jogos amplia a liberdade de negociação entre clubes, mas não elimina o controle sobre registros e inscrições. Ao analisar uma transferência concreta, consulte a versão vigente do regulamento e os comunicados da CBF."
+            ],
+            "sourceIds": [
+              "cbf-rec-2027",
+              "cbf-conselho-2027"
+            ]
+          }
+        ]
+      },
+      "en": {
+        "slug": "brasileirao-2027-transfer-rules",
+        "title": "The end of the 12-match rule: how will transfers work in the 2027 Brasileirão?",
+        "summary": "A player will be able to change clubs even after playing a substantial part of the season. Understand what changes in the 2027 Série A and which restrictions remain.",
+        "sections": [
+          {
+            "id": "what-changes",
+            "role": "context",
+            "heading": "What changes in 2027?",
+            "paragraphs": [
+              "From the 2027 Brasileirão onwards, the number of matches a player has appeared in will no longer act as a specific barrier to a move between Série A clubs. Previously, that number limited the player's ability to represent another club in the same edition of the competition.",
+              "This does not, however, mean that the transfer market will be free of restrictions. Registration rules, registration periods and the competition's other requirements still apply."
+            ],
+            "sourceIds": [
+              "cbf-conselho-2027",
+              "cbf-rec-2027"
+            ]
+          },
+          {
+            "id": "why-it-matters",
+            "role": "analysis",
+            "heading": "Why does it matter?",
+            "paragraphs": [
+              "Over a long season, a club's needs can change. An injury, the departure of a first-team player or a change in the style of play, for example, may lead a club to look for a player already competing in the same division.",
+              "In that context, removing the 12-match barrier widens the range of possible signings during the season. The CBF has also lifted the restriction that allowed each club to register only five players who had already represented other teams in that edition of the Brasileirão.",
+              "One important restriction remains, however: a player may appear for no more than two clubs in the 2027 Série A."
+            ],
+            "sourceIds": [
+              "cbf-conselho-2027",
+              "cbf-rec-2027"
+            ]
+          },
+          {
+            "id": "windows",
+            "role": "rule",
+            "heading": "When are the 2027 transfer windows?",
+            "paragraphs": [
+              "The first transfer window runs from 4 January to 2 March; the second runs from 19 July to 10 September.",
+              "Between them, the CBF has announced an exceptional domestic period from 3 March to 2 April for players who can demonstrate participation in state championships. It is therefore a conditional opportunity rather than a third general window."
+            ],
+            "sourceIds": [
+              "cbf-conselho-2027",
+              "cbf-calendario-2027"
+            ]
+          },
+          {
+            "id": "example",
+            "role": "example",
+            "heading": "How does it work in practice?",
+            "paragraphs": [
+              "Imagine a striker has played 18 matches for Club A and Club B wishes to sign him in the second window. In the 2027 Brasileirão, the number of appearances alone will not prevent him from representing his new team, provided that the transfer and registrations meet the other requirements.",
+              "If he then takes the field for Club B, however, he cannot play in the same Série A season for a third club. For this purpose, an appearance includes both starting a match and coming on as a substitute."
+            ],
+            "sourceIds": [
+              "cbf-rec-2027",
+              "cbf-conselho-2027"
+            ]
+          },
+          {
+            "id": "limits",
+            "role": "limitations",
+            "heading": "What else needs to be considered?",
+            "paragraphs": [
+              "Signing a player does not automatically make him eligible to play. His registration must appear in the CBF's Daily Information Bulletin (BID), and his entry into the competition must comply with the applicable rules and deadlines.",
+              "In other words, removing the 12-match rule gives clubs more flexibility in negotiations, but does not remove registration controls. When assessing a particular transfer, consult the current regulations and the CBF's latest announcements."
+            ],
+            "sourceIds": [
+              "cbf-rec-2027",
+              "cbf-conselho-2027"
+            ]
+          }
+        ]
+      }
     }
   }
 ]

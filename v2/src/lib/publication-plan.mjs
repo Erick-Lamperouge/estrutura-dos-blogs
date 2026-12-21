@@ -36,7 +36,13 @@ export function publicationPlan(config,catalog,seriesCatalog,ledger,{readMedia,a
   if(r.state==='approved')need(r.release===null&&r.publishedAt===null&&r.modifiedAt===null,'Approved is not published');
   else {
    need(authorization(r.release,asOf)&&r.release.date>=r.review.date,'Publication authorization required');
-   need(date(r.publishedAt)&&date(r.modifiedAt)&&r.publishedAt>=article.preparedAt&&r.modifiedAt>=r.publishedAt&&r.modifiedAt>=r.review.date&&r.modifiedAt>=r.release.date&&r.modifiedAt<=asOf,'Invalid real publication dates');
+   need(date(r.publishedAt)&&date(r.modifiedAt)&&r.modifiedAt>=article.preparedAt&&r.modifiedAt>=r.publishedAt&&r.modifiedAt>=r.review.date&&r.modifiedAt>=r.release.date&&r.modifiedAt<=asOf,'Invalid real publication dates');
+   // A new preparation date is required for sources checked after an earlier release.
+   // Preserve the original publication date only with the actual prior ledger record.
+   if(r.publishedAt<article.preparedAt){
+    const prior=r.previousPublication;
+    need(prior&&/^[a-f0-9]{40}$/.test(prior.ledgerCommit??'')&&/^[a-f0-9]{64}$/.test(prior.fingerprint??'')&&prior.fingerprint!==r.fingerprint&&prior.publishedAt===r.publishedAt&&date(prior.modifiedAt)&&prior.modifiedAt>=prior.publishedAt&&prior.modifiedAt<article.preparedAt&&prior.modifiedAt<r.modifiedAt,'Historical publication date requires previous release reference');
+   }
    // Initial publication cannot predate approval. A later revision may retain the historical publication date.
    need(r.publishedAt>=r.review.date||r.modifiedAt>r.publishedAt,'Earlier publication date requires later modification');
   }

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "repository": "Erick-Lamperouge/futebolando",
-  "commit": "4f1c40c0850dc7357eed7485977f66a38409bbc3",
+  "commit": "024869ab30a3091c3a087b527575971c2e692031",
   "files": [
     {
       "source": "editorial/config.json",
@@ -11,7 +11,7 @@
     {
       "source": "editorial/articles.json",
       "target": "v2/content/articles.json",
-      "blob": "286e16413912da8b9260a8e7900f04748756030d"
+      "blob": "bc5a8079f8e1931e4712692cfd2aaa9dda6959c8"
     },
     {
       "source": "editorial/series.json",

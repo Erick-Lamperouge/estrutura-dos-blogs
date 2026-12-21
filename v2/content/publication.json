@@ -220,12 +220,12 @@
     },
     {
       "articleId": "libertadores-format",
-      "fingerprint": "96193950b7ff765f9f3bd11c0dd93eef0e353a5bdb3652121f83ecf18f48b8d0",
+      "fingerprint": "87f65aa6e7c76e6cf24ab681283efbbdcdd468c48c952af3a610e7bfbdf0fc8d",
       "state": "published",
       "review": {
         "by": "Erick Lamperouge",
-        "date": "2026-12-17",
-        "reference": "Revisão dos oito guias confirmada pelo responsável em 17/12/2026, incluindo texto, fontes e direitos de uso."
+        "date": "2026-12-21",
+        "reference": "Material em português e inglês apresentado para revisão no boletim de 21/12/2026; autorização efetiva do responsável para prosseguir e publicar, com adequação editorial da linguagem solicitada na mesma decisão."
       },
       "checks": {
         "facts": true,
@@ -238,13 +238,13 @@
       "localeReviews": {
         "pt-BR": {
           "by": "Erick Lamperouge",
-          "date": "2026-12-17",
-          "reference": "Edição em português do lote inicial de oito guias, revisão confirmada pelo responsável."
+          "date": "2026-12-21",
+          "reference": "Material em português incluído no lote bilíngue autorizado em 21/12/2026, com revisão final de linguagem delegada."
         },
         "en": {
           "by": "Erick Lamperouge",
-          "date": "2026-12-17",
-          "reference": "Edição em inglês do lote inicial de oito guias, revisão confirmada pelo responsável."
+          "date": "2026-12-21",
+          "reference": "Material em inglês incluído no lote bilíngue autorizado em 21/12/2026, com revisão final de linguagem delegada."
         }
       },
       "author": {
@@ -253,11 +253,17 @@
       },
       "release": {
         "by": "Erick Lamperouge",
-        "date": "2026-12-17",
-        "reference": "Publicação das duas edições autorizada em 17/12/2026 para o lote inicial de oito guias."
+        "date": "2026-12-21",
+        "reference": "O responsável autorizou em 21/12/2026 a publicação do material bilíngue apresentado no Boletim Futebolando — Edição 01, solicitando adequação final da linguagem ao seu estilo de escrita."
       },
       "publishedAt": "2026-12-17",
-      "modifiedAt": "2026-12-17"
+      "modifiedAt": "2026-12-21",
+      "previousPublication": {
+        "ledgerCommit": "0a1832e78236cf58790f03465faf6f7d7bd4a724",
+        "fingerprint": "96193950b7ff765f9f3bd11c0dd93eef0e353a5bdb3652121f83ecf18f48b8d0",
+        "publishedAt": "2026-12-17",
+        "modifiedAt": "2026-12-17"
+      }
     },
     {
       "articleId": "barcelona-positional-play",
@@ -340,6 +346,47 @@
       },
       "publishedAt": "2026-12-17",
       "modifiedAt": "2026-12-17"
+    },
+    {
+      "articleId": "brasileirao-transferencias-2027",
+      "fingerprint": "6ab2153c47b25dfde63d944b1680fc70b6325a64a2faf5232de4df2ea769128b",
+      "state": "published",
+      "review": {
+        "by": "Erick Lamperouge",
+        "date": "2026-12-21",
+        "reference": "Material em português e inglês apresentado para revisão no boletim de 21/12/2026; autorização efetiva do responsável para prosseguir e publicar, com adequação editorial da linguagem solicitada na mesma decisão."
+      },
+      "checks": {
+        "facts": true,
+        "sources": true,
+        "writing": true,
+        "media": true,
+        "rights": true,
+        "humanReview": true
+      },
+      "localeReviews": {
+        "pt-BR": {
+          "by": "Erick Lamperouge",
+          "date": "2026-12-21",
+          "reference": "Material em português incluído no lote bilíngue autorizado em 21/12/2026, com revisão final de linguagem delegada."
+        },
+        "en": {
+          "by": "Erick Lamperouge",
+          "date": "2026-12-21",
+          "reference": "Material em inglês incluído no lote bilíngue autorizado em 21/12/2026, com revisão final de linguagem delegada."
+        }
+      },
+      "author": {
+        "type": "Person",
+        "name": "Erick Lamperouge"
+      },
+      "release": {
+        "by": "Erick Lamperouge",
+        "date": "2026-12-21",
+        "reference": "O responsável autorizou em 21/12/2026 a publicação do material bilíngue apresentado no Boletim Futebolando — Edição 01, solicitando adequação final da linguagem ao seu estilo de escrita."
+      },
+      "publishedAt": "2026-12-21",
+      "modifiedAt": "2026-12-21"
     }
   ]
 }
