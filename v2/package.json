@@ -13,9 +13,12 @@
     "release:prepare": "node scripts/release-candidate.mjs"
   },
   "dependencies": {
-    "astro": "7.2.6",
-    "@fontsource/barlow-condensed": "5.2.8",
+    "@fontsource-variable/inter": "5.2.8",
     "@fontsource-variable/source-serif-4": "5.2.9",
-    "@fontsource-variable/inter": "5.2.8"
+    "@fontsource/barlow-condensed": "5.2.8",
+    "astro": "7.5.3"
+  },
+  "overrides": {
+    "css-what": "8.1.0"
   }
 }
