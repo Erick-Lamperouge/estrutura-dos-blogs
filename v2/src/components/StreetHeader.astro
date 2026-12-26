@@ -13,6 +13,7 @@ const rules=series.find(s=>s.id==='rules'&&s.state!=='planned'&&s.copy?.[locale]
     <a class="brand" href={home}><StreetSeal/>{config.name}</a>
     <nav class="street-menu" aria-label={en?'Main navigation':'Navegação principal'}>
       <a href={anchor('stories')} data-all-stories>{en?'Stories':'Histórias'}</a>
+      <a href={anchor('agenda')}>{en?'Calendar':'Agenda'}</a>
       <a href={rules?seriesPath(config,rules,locale):anchor('sections')}>{en?'Rules':'Regras'}</a>
       <a href={home+'series/'}>{en?'Series':'Séries'}</a>
       <a href={trustPath(config,locale)}>{en?'About':'Sobre'}</a>

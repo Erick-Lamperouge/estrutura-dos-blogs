@@ -1,0 +1,114 @@
+---
+import {calendar,checkedOn,competitions} from '../lib/calendar-2027.mjs';
+const {locale}=Astro.props;
+const en=locale==='en';
+const items=calendar(locale);
+const t=en?{
+  heading:'Football calendar',months:'Jan – Feb 2027',all:'All competitions',label:'Competition',
+  more:'Show full schedule',less:'Show fewer',past:'These dates have passed. View the original schedule below.',
+  link:'2026 standings',source:'Source',edition:'Selected dates as of',updated:'26 Dec 2026',
+  note:'Local times. Check the official source for changes.'
+}:{
+  heading:'Agenda do futebol',months:'Jan – Fev 2027',all:'Todas as competições',label:'Competição',
+  more:'Ver agenda completa',less:'Ver menos',past:'Essas datas já passaram. Consulte a programação original abaixo.',
+  link:'Classificações de 2026',source:'Fonte',edition:'Seleção de datas conferida em',updated:'26 dez 2026',
+  note:'Horários locais. Confira possíveis mudanças na fonte oficial.'
+};
+---
+<section id="agenda" class="season-agenda" aria-labelledby="agenda-title" data-football-agenda>
+  <div class="mast">
+    <div>
+      <span class="edition">{t.months}</span>
+      <h2 id="agenda-title">{t.heading}</h2>
+    </div>
+    <select aria-label={t.label} aria-controls="agenda-list" hidden>
+      <option value="">{t.all}</option>
+      {Object.entries(competitions).map(([key,c])=><option value={key}>{c[en?1:0]}</option>)}
+    </select>
+  </div>
+  <p class="intro">{t.edition} <time datetime={checkedOn}>{t.updated}</time>. {t.note}</p>
+  <p class="past" hidden>{t.past}</p>
+  <ol id="agenda-list" aria-live="polite">
+    {items.map(item=><li data-league={item.key} data-through={item.end}>
+      <div class="ticket">
+        <span>{item.days}</span>
+        <span>{item.month}</span>
+      </div>
+      <div class="detail">
+        <span class="flag">{item.name}</span>
+        <h3>{item.title}</h3>
+        <p>{item.summary}</p>
+      </div>
+      <a class="citation" href={item.url} target="_blank" rel="noopener noreferrer"
+        aria-label={t.source+' · '+item.source+' · '+item.title}>{item.source} <span aria-hidden="true">↗︎</span></a>
+    </li>)}
+  </ol>
+  <div class="actions">
+    <button type="button" aria-controls="agenda-list" aria-expanded="false" data-more={t.more} data-less={t.less} hidden>{t.more}</button>
+    <a href="#football-centre">{t.link} <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+<script>
+  const root=document.querySelector<HTMLElement>('[data-football-agenda]');
+  if(root){
+    const filter=root.querySelector('select')!;
+    const button=root.querySelector('button')!;
+    const past=root.querySelector<HTMLElement>('.past')!;
+    const rows=Array.from(root.querySelectorAll<HTMLElement>('[data-league]'));
+    const clock=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'});
+    const render=(expanded:boolean)=>{
+      const today=clock.format(new Date());
+      const selected=rows.filter(el=>!filter.value||el.dataset.league===filter.value);
+      const remaining=selected.filter(el=>(el.dataset.through??'')>=today);
+      const compact=remaining.slice(0,3);
+      const visible=expanded?selected:compact;
+      rows.forEach(el=>{el.hidden=!visible.includes(el)});
+      past.hidden=remaining.length>0;
+      button.hidden=compact.length===selected.length;
+      button.textContent=expanded?button.dataset.less!:button.dataset.more!+' ('+selected.length+')';
+      button.setAttribute('aria-expanded',String(expanded));
+    };
+    filter.hidden=false;
+    render(false);
+    filter.addEventListener('change',()=>render(false));
+    button.addEventListener('click',()=>{
+      const collapse=button.getAttribute('aria-expanded')==='true';
+      render(!collapse);
+      if(collapse&&root.getBoundingClientRect().top<0)root.scrollIntoView({block:'start'});
+    });
+    document.addEventListener('visibilitychange',()=>{
+      if(!document.hidden)render(button.getAttribute('aria-expanded')==='true');
+    });
+  }
+</script>
+<style>
+  .season-agenda {margin:var(--editorial-space,2.25rem) 0; border-block-end:2px solid var(--blog-text);scroll-margin-top:1rem}
+  .season-agenda [hidden] {display:none}
+  .mast,.actions {display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+  .mast {padding:1rem clamp(1rem,3vw,1.65rem);color:#fff9ec;background:var(--street-ink,#0b3c35);border-top:5px solid var(--street-gold,#ffca40)}
+  .mast h2,.detail h3 {font:700 clamp(1.55rem,3.3vw,2.25rem)/1.12 var(--street-type,Georgia);margin:.19rem 0;color:inherit;letter-spacing:-.02em}
+  .edition,.flag,.ticket span:last-child {font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.11em}
+  .edition {color:var(--street-gold,#ffca40)}
+  select,button {font:inherit;font-weight:700;font-size:.92rem;border:1px solid currentColor;border-radius:2rem;cursor:pointer;min-height:44px;padding:.5rem .95rem;max-width:100%;background:#fff9ec;color:#0b3c35}
+  .mast select:focus-visible {outline:3px solid #ffca40;outline-offset:3px}
+  .intro,.past {margin:.85rem 0;line-height:1.5;font-size:.88rem}
+  ol {padding:0;margin:0;list-style:none}
+  li {display:grid;align-items:center;grid-template-columns:5.8rem 1fr auto;gap:.45rem 1.25rem;border-top:1px solid var(--street-rule,currentColor);padding:1.15rem 0}
+  .ticket {align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:1px dashed var(--street-rule,currentColor);padding-right:.85rem}
+  .ticket span:first-child {font:700 1.6rem/1.2 var(--street-type,Georgia);letter-spacing:-.04em}
+  .ticket span:last-child,.flag {color:var(--street-label,#a03720)}
+  .detail h3 {font-size:clamp(1.17rem,2vw,1.38rem)}
+  .detail p {line-height:1.48;font-size:.96rem;margin:.32rem 0 0}
+  a {font-size:.87rem;font-weight:700;display:inline-flex;align-items:center;gap:.3rem;min-height:44px;text-underline-offset:.25rem;text-decoration:underline}
+  .actions {padding:.9rem 0;border-top:1px solid var(--street-rule,currentColor)}
+  button {background:#ffca40;border-color:#ffca40;padding-inline:1.2rem}
+  button:hover {background:#ffd96e}
+  @media(max-width:680px){
+    li {grid-template-columns:4.9rem 1fr;gap:0 .8rem;padding:.95rem 0 .5rem}
+    .citation {grid-column:2;justify-self:start}
+    .ticket {grid-row:1/3;padding-right:.65rem;justify-content:flex-start;padding-top:.42rem}
+    .ticket span:first-child {font-size:1.34rem}
+    .actions {justify-content:center;gap:.25rem .9rem}
+  }
+  @media(max-width:520px){select {width:100%}}
+</style>

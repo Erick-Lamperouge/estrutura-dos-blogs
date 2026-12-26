@@ -42,7 +42,11 @@ const kick=m=>m.kickoffAt?new Intl.DateTimeFormat(locale,{timeStyle:'short',time
    </details>)}
    {c.seasonResult?<p class="sports-meta muted">{result.note}</p>:<p class="sports-meta muted">{t.method} <a href={c.source.url} target="_blank" rel="noopener noreferrer">{t.source}: {c.source.provider}</a> · <a href={c.source.licenseUrl} target="_blank" rel="noopener noreferrer">{c.source.license}</a></p>}
   </div>
-  {!c.seasonResult&&<>
+  {c.id==='world-cup'&&c.season==='2026'&&c.mode==='archive'&&<div class="sports-actions">
+    <strong>{en?'Final · Spain 1–0 Argentina after extra time':'Final · Espanha 1 × 0 Argentina na prorrogação'}</strong>
+    <a href="https://www.fifa.com/pt/tournaments/mens/worldcup/canadamexicousa2026/articles/espanha-argentina-resumo-melhores-momentos-final" target="_blank" rel="noopener noreferrer">{en?'Match report · FIFA':'Resumo da final · FIFA'}</a>
+  </div>}
+  {!c.seasonResult&&c.mode==='current'&&<>
   <p data-sports-expired hidden class="sports-status">{t.stale}</p>
   <h4>{t.games}</h4>
   {c.upcoming.length>0?<><ul class="sports-fixtures" data-sports-expiry={c.agendaExpiresAt}>{c.upcoming.map(m=><li data-fixture-date={m.date}><time datetime={m.kickoffAt??m.date}>{fmt(m.date)}</time><strong>{m.home} × {m.away}</strong><span>{kick(m)}</span></li>)}</ul><p data-sports-expired hidden class="sports-status">{t.stale}</p></>:<p class="muted">{t.missing}</p>}

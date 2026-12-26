@@ -37,7 +37,7 @@ html[data-blog-theme=dark] .blog[data-street] { --street-label:#ffa383; --street
   white-space:nowrap;
 }
 .street-header .street-seal { width:1.07em; height:1.07em; }
-.street-menu { grid-area:menu; display:flex; gap:clamp(1rem,3.1vw,3.4rem); justify-content:center; }
+.street-menu { grid-area:menu; display:flex; gap:clamp(.8rem,2.35vw,2.8rem); justify-content:center; }
 .street-menu a { display:flex; min-width:44px; min-height:44px; align-items:center; justify-content:center; font-weight:650; font-size:.98rem; }
 .street-menu a:is(:hover,:focus-visible) { text-decoration:underline; text-decoration-color:var(--street-red); text-underline-offset:.42em; text-decoration-thickness:2px; }
 .blog[data-street] .street-bar .search-link { grid-area:search; padding:0; border:none; width:44px; border-radius:50%; }
@@ -180,7 +180,7 @@ html[data-blog-theme=dark] .blog[data-street] { --street-label:#ffa383; --street
   .street-round small { display:none; }
   .street-round a:first-of-type { border:0; padding-left:0; }
   .street-round a { justify-content:flex-start; }
-  .street-menu { gap:1.5rem; }
+  .street-menu { gap:.9rem; }
   .street-menu a { font-size:.88rem; }
 }
 @media(max-width:880px) {
@@ -234,8 +234,17 @@ html[data-blog-theme=dark] .blog[data-street] { --street-label:#ffa383; --street
   .blog[data-street] .street-support { padding-inline:1em; }
   .blog[data-street][data-layout=editorial] .brand { font-size:clamp(1.36rem,6.65vw,1.85rem); gap:.25rem; }
 }
+@media(min-width:365px) and (max-width:415px) {
+  .street-menu { padding-right:92px; gap:.1rem; }
+  .street-menu a { font-size:.78rem; }
+}
+@media(max-width:364px) {
+  .street-bar { grid-template-areas:"brand search support" "menu menu menu" "settings settings settings"; row-gap:0; }
+  .street-menu { padding-right:0; }
+  .street-settings { grid-area:settings; }
+}
 @media(max-width:360px) {
-  .street-menu { padding-right:88px; gap:.1rem; }
+  .street-menu { gap:.1rem; }
   .street-menu a { font-size:.76rem; }
   .blog[data-street] .street-support { margin-left:0; padding-inline:.75em; gap:.34em; }
   .street-poster { padding-inline:1.05rem; }
