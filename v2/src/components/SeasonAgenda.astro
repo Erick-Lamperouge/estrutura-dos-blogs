@@ -4,12 +4,12 @@ const {locale}=Astro.props;
 const en=locale==='en';
 const items=calendar(locale);
 const t=en?{
-  heading:'Football calendar',months:'Jan – Feb 2027',all:'All competitions',label:'Competition',
+  heading:'Football calendar',months:'Jan – Jul 2027',all:'All competitions',label:'Competition',
   more:'Show full schedule',less:'Show fewer',past:'These dates have passed. View the original schedule below.',
   link:'2026 standings',source:'Source',edition:'Selected dates as of',updated:'26 Dec 2026',
   note:'Local times. Check the official source for changes.'
 }:{
-  heading:'Agenda do futebol',months:'Jan – Fev 2027',all:'Todas as competições',label:'Competição',
+  heading:'Agenda do futebol',months:'Jan – Jul 2027',all:'Todas as competições',label:'Competição',
   more:'Ver agenda completa',less:'Ver menos',past:'Essas datas já passaram. Consulte a programação original abaixo.',
   link:'Classificações de 2026',source:'Fonte',edition:'Seleção de datas conferida em',updated:'26 dez 2026',
   note:'Horários locais. Confira possíveis mudanças na fonte oficial.'
@@ -26,10 +26,15 @@ const t=en?{
       {Object.entries(competitions).map(([key,c])=><option value={key}>{c[en?1:0]}</option>)}
     </select>
   </div>
+  <div class="quick" hidden>
+    {['','ucl','wwc'].map(key=><button type="button" data-pick={key} aria-controls="agenda-list" aria-pressed={key?'false':'true'}>
+      {key?competitions[key][en?1:0]:(en?'All':'Todas')}
+    </button>)}
+  </div>
   <p class="intro">{t.edition} <time datetime={checkedOn}>{t.updated}</time>. {t.note}</p>
   <p class="past" hidden>{t.past}</p>
   <ol id="agenda-list" aria-live="polite">
-    {items.map(item=><li data-league={item.key} data-through={item.end}>
+    {items.map(item=><li data-league={item.key} data-through={item.end} data-zone={item.zone}>
       <div class="ticket">
         <span>{item.days}</span>
         <span>{item.month}</span>
@@ -40,7 +45,7 @@ const t=en?{
         <p>{item.summary}</p>
       </div>
       <a class="citation" href={item.url} target="_blank" rel="noopener noreferrer"
-        aria-label={t.source+' · '+item.source+' · '+item.title}>{item.source} <span aria-hidden="true">↗︎</span></a>
+        aria-label={t.source+' · '+item.source+' · '+item.title}>{item.source} <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 14 14 2M3 2H14V13"/></svg></a>
     </li>)}
   </ol>
   <div class="actions">
@@ -52,14 +57,18 @@ const t=en?{
   const root=document.querySelector<HTMLElement>('[data-football-agenda]');
   if(root){
     const filter=root.querySelector('select')!;
-    const button=root.querySelector('button')!;
+    const button=root.querySelector<HTMLButtonElement>('.actions button')!;
+    const quick=root.querySelector<HTMLElement>('.quick')!;
+    const picks=quick.querySelectorAll<HTMLButtonElement>('button');
     const past=root.querySelector<HTMLElement>('.past')!;
     const rows=Array.from(root.querySelectorAll<HTMLElement>('[data-league]'));
-    const clock=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'});
+    const clocks=new Map([...new Set(rows.map(el=>el.dataset.zone))].map(timeZone=>
+      [timeZone,new Intl.DateTimeFormat('sv-SE',{timeZone})] as const));
     const render=(expanded:boolean)=>{
-      const today=clock.format(new Date());
+      const now=new Date();
+      picks.forEach(pick=>pick.setAttribute('aria-pressed',String(pick.dataset.pick===filter.value)));
       const selected=rows.filter(el=>!filter.value||el.dataset.league===filter.value);
-      const remaining=selected.filter(el=>(el.dataset.through??'')>=today);
+      const remaining=selected.filter(el=>(el.dataset.through??'')>=clocks.get(el.dataset.zone)!.format(now));
       const compact=remaining.slice(0,3);
       const visible=expanded?selected:compact;
       rows.forEach(el=>{el.hidden=!visible.includes(el)});
@@ -68,6 +77,11 @@ const t=en?{
       button.textContent=expanded?button.dataset.less!:button.dataset.more!+' ('+selected.length+')';
       button.setAttribute('aria-expanded',String(expanded));
     };
+    quick.hidden=false;
+    picks.forEach(pick=>pick.addEventListener('click',()=>{
+      filter.value=pick.dataset.pick??'';
+      render(false);
+    }));
     filter.hidden=false;
     render(false);
     filter.addEventListener('change',()=>render(false));
@@ -91,6 +105,9 @@ const t=en?{
   .edition {color:var(--street-gold,#ffca40)}
   select,button {font:inherit;font-weight:700;font-size:.92rem;border:1px solid currentColor;border-radius:2rem;cursor:pointer;min-height:44px;padding:.5rem .95rem;max-width:100%;background:#fff9ec;color:#0b3c35}
   .mast select:focus-visible {outline:3px solid #ffca40;outline-offset:3px}
+  .quick {display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+  .quick button {font-size:.85rem;padding:.5rem .85rem;background:transparent;color:var(--blog-text);border-color:var(--street-rule)}
+  .quick button[aria-pressed=true],.quick button:hover {background:var(--blog-text);color:var(--blog-background)}
   .intro,.past {margin:.85rem 0;line-height:1.5;font-size:.88rem}
   ol {padding:0;margin:0;list-style:none}
   li {display:grid;align-items:center;grid-template-columns:5.8rem 1fr auto;gap:.45rem 1.25rem;border-top:1px solid var(--street-rule,currentColor);padding:1.15rem 0}

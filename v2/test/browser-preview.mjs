@@ -78,6 +78,33 @@ try{
         }
         await page.setViewportSize({width,height});
       }
+      // The stadium invites readers in both editions to the same six plays.
+      await page.locator('.terrace img').evaluate(el=>el.decode());
+      const invite=page.locator('.terrace-invite');
+      assert.equal(await invite.getAttribute('href'),'#lances');
+      assert.ok(await invite.evaluate(el=>getComputedStyle(el).color!==getComputedStyle(el).backgroundColor));
+      const quiz=page.locator('#lances');
+      const answers=[1,0,0,1,1,0];
+      assert.equal(await quiz.locator('.move').count(),answers.length);
+      for(const [i,answer] of answers.entries()){
+        const current=quiz.locator('.move:visible');
+        assert.equal(await current.locator('.choices button').count(),2);
+        await current.locator('.choices button').nth(i?answer:1-answer).click();
+        assert.equal(await current.locator('.choices button:disabled').count(),2);
+        assert.equal(await quiz.locator('[data-score]').innerText(),String(i));
+        assert.ok(await current.locator('.decision').isVisible());
+        await current.locator('.advance').click();
+      }
+      assert.equal(await quiz.locator('[data-score]').innerText(),'0');
+      assert.ok(await quiz.locator('.choices button').first().isEnabled());
+      const agenda=page.locator('#agenda');
+      for(const key of ['wwc','ucl']){
+        await agenda.locator('[data-pick='+key+']').click();
+        assert.equal(await agenda.locator('select').inputValue(),key);
+        const more=agenda.locator('.actions button');
+        if(await more.isVisible())await more.click();
+        assert.equal(await agenda.locator('li:visible').count(),key==='wwc'?9:11);
+      }
       // Confirm the live controls land on the matching article, then return.
       for(const selector of ['.street-feature','.street-more a:first-of-type']){
         const a=page.locator(selector),href=await a.getAttribute('href');

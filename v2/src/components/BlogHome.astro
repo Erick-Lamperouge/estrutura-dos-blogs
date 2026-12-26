@@ -3,6 +3,7 @@ import BlogShell from './BlogShell.astro';
 import StreetCover from './StreetCover.astro';
 import {streetCover} from '../lib/street.mjs';
 import SeasonAgenda from './SeasonAgenda.astro';
+import MatchReader from "./MatchReader.astro";
 import FootballCentre from './FootballCentre.astro';
 import {rankHighlights} from '../lib/highlights.mjs';
 import {categoryTone,seriesTone} from '../lib/design.mjs';
@@ -68,6 +69,7 @@ const highlightLabel=reason=>locale==='en'?({recent:'New',popular:'Popular this 
         {football&&highlights&&<section class="highlight-secondary section-block" data-highlight-mode={highlights.mode}><div class="section-kicker"><h2>{locale==='en'?'More highlights':'Mais destaques'}</h2><span class="rule"></span></div><div class="highlight-grid">{highlights.items.slice(1).map(card=><article data-highlight-article={card.id} data-tone={categoryTone(config,card.slug)}><span class="eyebrow">{highlightLabel(card.reason)}</span><h3>{card.title}</h3>{card.publishedAt&&<time datetime={card.publishedAt}>{card.publishedAt}</time>}<EditorialAction href={card.href} label={live?pub.read:t.readDraft}/></article>)}</div></section>}
 
         </>}
+        {cover&&<MatchReader {locale} cards={realCards}/>}
         {cover&&<SeasonAgenda {locale}/>}
         <section id="sections" class="section-block">
           <div class="section-kicker"><h2>{t.topics}</h2><span class="rule"></span></div>

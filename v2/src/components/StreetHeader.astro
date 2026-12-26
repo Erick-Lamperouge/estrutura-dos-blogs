@@ -1,4 +1,6 @@
 ---
+import stands from '../assets/arquibancada.webp?url';
+import smallStands from '../assets/arquibancada-960.webp?url';
 import StreetSeal from './StreetSeal.astro';
 import {trustPath} from '../lib/trust.mjs';
 import {supportPath} from '../lib/support.mjs';
@@ -36,3 +38,17 @@ const rules=series.find(s=>s.id==='rules'&&s.state!=='planned'&&s.copy?.[locale]
     </a>
   </div>
 </header>
+<div class:list={['terrace',{'terrace-inner':!homePage}]}>
+  <picture aria-hidden="true">
+    <source media="(max-width: 840px)" srcset={smallStands}/>
+    <img alt="" src={stands} width="2000" height="714" decoding="async"/>
+  </picture>
+  {homePage&&<a class="terrace-invite" href="#lances">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+      <circle cx="6" cy="23" r="3.2"/><circle cx="21" cy="8" r="3.2"/>
+      <path d="M4 6l6 6m0-6-6 6m9 12q9 2 14-6m-7-1 8-1-1 8"/>
+    </svg>
+    {en?'Test your football IQ':'Teste sua visão de jogo'}
+    <span aria-hidden="true">↓</span>
+  </a>}
+</div>

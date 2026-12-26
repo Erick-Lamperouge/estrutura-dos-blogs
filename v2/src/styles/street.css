@@ -155,7 +155,7 @@ html[data-blog-theme=dark] .blog[data-street] { --street-label:#ffa383; --street
 .street-round h2 { margin:0; align-self:center; font:700 clamp(1.85rem,2.85vw,2.5rem)/1 var(--street-type); letter-spacing:-.065em; }
 .street-round small { margin-top:.75rem; font-weight:600; }
 .street-round a { position:relative; border-inline-start:1px solid var(--street-rule); padding:.3rem 2.35rem .3rem clamp(.9rem,1.8vw,1.5rem); }
-.street-round a::after { position:absolute; content:"↗"; right:.8rem; font-size:1.22rem; bottom:.22rem; }
+.street-round a::after { position:absolute; content:""; background:linear-gradient(currentColor,currentColor) top right/100% 2px no-repeat,linear-gradient(currentColor,currentColor) top right/2px 100% no-repeat,linear-gradient(-45deg,transparent 43%,currentColor 44% 56%,transparent 57%); width:.6em; height:.6em; right:.8rem; font-size:1.22rem; bottom:.22rem; }
 .street-round strong { font-size:clamp(1.05rem,1.45vw,1.3rem); }
 .street-round a span { text-transform:none; letter-spacing:0; font-size:.9rem; font-weight:600; }
 .blog[data-street] #sections { margin-top:2rem; border-color:var(--blog-text); }
@@ -218,7 +218,7 @@ html[data-blog-theme=dark] .blog[data-street] { --street-label:#ffa383; --street
   .street-more a,.street-more a+a,.street-round a,.street-round a:first-of-type { border:0; padding:1rem 1.5rem 1rem 0; position:relative; gap:.36rem; }
   .street-more a+a,.street-round a+a { border-top:1px solid var(--street-rule); }
   .street-more strong,.street-round strong { font-size:1.21rem; }
-  .street-more a::after,.street-round a::after { content:"↗"; font-size:1.28rem; position:absolute; right:0; top:50%; transform:translateY(-50%); }
+  .street-more a::after,.street-round a::after { content:""; background:linear-gradient(currentColor,currentColor) top right/100% 2px no-repeat,linear-gradient(currentColor,currentColor) top right/2px 100% no-repeat,linear-gradient(-45deg,transparent 43%,currentColor 44% 56%,transparent 57%); width:.6em; height:.6em; font-size:1.28rem; position:absolute; right:0; top:50%; transform:translateY(-50%); }
   .street-round { padding-top:1rem; }
   .street-round h2 { padding-bottom:.7rem; border-bottom:1px solid; margin:0; }
   .blog[data-street] #sections { margin-top:.8rem; }
@@ -248,4 +248,63 @@ html[data-blog-theme=dark] .blog[data-street] { --street-label:#ffa383; --street
   .street-menu a { font-size:.76rem; }
   .blog[data-street] .street-support { margin-left:0; padding-inline:.75em; gap:.34em; }
   .street-poster { padding-inline:1.05rem; }
+}
+
+/* A full-width panorama frames the paper, with a shorter strip on reading pages. */
+.terrace {
+  position:relative;
+  height:clamp(7rem,14.5vw,16.5rem);
+  display:grid;
+  place-items:end center;
+}
+.terrace picture {
+  position:absolute;
+  inset:0 0 auto;
+  height:clamp(13.5rem,35.7vw,40rem);
+  pointer-events:none;
+  mask-image:linear-gradient(black 75%,transparent);
+}
+.terrace img {display:block;width:100%;height:100%;object-fit:cover;object-position:50% top}
+html[data-blog-theme=dark] .terrace img {filter:brightness(.67) saturate(.87)}
+.terrace-inner {height:clamp(4rem,8vw,9rem)}
+.terrace-inner picture {height:100%;mask-image:none}
+.terrace-inner img {object-position:50% 13%}
+.blog .terrace-invite {
+  z-index:1;
+  display:inline-flex;
+  gap:.6rem;
+  align-items:center;
+  justify-content:center;
+  background:var(--street-ink);
+  color:#fff7e3;
+  border:3px solid var(--blog-background);
+  border-radius:3rem;
+  min-height:48px;
+  margin-bottom:-1.15rem;
+  padding:.4rem 1.1rem;
+  font:750 clamp(.87rem,1.4vw,1rem)/1.2 'Inter Variable',sans-serif;
+  box-shadow:0 3px 0 #05291e30;
+}
+.terrace-invite svg,.terrace-invite span {color:var(--street-gold)}
+.terrace-invite span {font-size:1.2em}
+.blog .terrace-invite:is(:hover,:focus-visible) {background:#14594b;color:white}
+.terrace-invite:focus-visible {outline:3px solid var(--street-gold);outline-offset:1px}
+.terrace:not(.terrace-inner) + main.blog-wrap {
+  position:relative;
+  isolation:isolate;
+  padding-top:.75rem;
+}
+.terrace:not(.terrace-inner) + main.blog-wrap::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0 max(-1.65vw,-1.75rem) auto;
+  height:clamp(11rem,24vw,28rem);
+  border-radius:1.4rem 1.4rem 0 0;
+  background:var(--blog-background);
+}
+@media (max-width:700px) {
+  .terrace:not(.terrace-inner) {height:clamp(5.5rem,21vw,7rem)}
+  .terrace:not(.terrace-inner) picture {height:clamp(13.5rem,51vw,17.2rem);mask-image:linear-gradient(black 42%,transparent 62%)}
+  .terrace:not(.terrace-inner) + main.blog-wrap {padding-top:1.25rem}
 }
