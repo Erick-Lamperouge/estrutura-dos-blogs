@@ -1,21 +1,22 @@
 ---
 import {rounds} from '../lib/referee-rounds.mjs';
-import {plays} from '../lib/match-reader.mjs';
+import {dailyPlays as plays} from '../lib/daily-plays.mjs';
+import {dailySize} from '../lib/week-index.mjs';
 const {locale,cards}=Astro.props;
 const en=locale==='en';
 const t=en?{
   label:'Interactive guide',title:'Before the Ball Arrives',intro:'Six plays. Pick a move or make the call, then see what to look for.',
   play:'Play',result:'Score',win:'You spotted it!',miss:'Take another look',next:'Next play',read:'Read the guide',
-  restart:'Play again',reveal:'See the answer',team:'Your team',defence:'Opponents',attack:'Attack',inside:'Pitch',outside:'Outside',
-  end:'Full time',tactics:'Reading the game',rules:'Laws of the game'
+  tomorrow:'Come back tomorrow for six different plays.',review:'See my answers',close:'Hide my answers',choice:'Your answer',correct:'Correct answer',reveal:'See the answer',team:'Your team',defence:'Opponents',attack:'Attack',inside:'Pitch',outside:'Outside',
+  end:'Congratulations! You finished all six plays.',tactics:'Reading the game',rules:'Laws of the game'
 }:{
   label:'Guia interativo',title:'Antes de a bola chegar',intro:'Escolha o passe ou apite o lance. Depois, veja no desenho o detalhe que faz a diferença.',
   play:'Lance',result:'Acertos',win:'Na mosca!',miss:'Olha de novo',next:'Próximo lance',read:'Ler o guia',
-  restart:'Jogar de novo',reveal:'Conferir a resposta',team:'Seu time',defence:'Adversários',attack:'Ataque',inside:'Campo',outside:'Fora',
-  end:'Fim de jogo',tactics:'Visão de jogo',rules:'Regras do jogo'
+  tomorrow:'Amanhã tem mais! Volta pra jogar outros seis lances.',review:'Ver minhas respostas',close:'Fechar minhas respostas',choice:'Sua resposta',correct:'Resposta certa',reveal:'Conferir a resposta',team:'Seu time',defence:'Adversários',attack:'Ataque',inside:'Campo',outside:'Fora',
+  end:'Parabéns! Você completou os seis lances.',tactics:'Visão de jogo',rules:'Regras do jogo'
 };
 ---
-<section id="lances" class="reader" aria-labelledby="match-title" data-win={t.win} data-miss={t.miss} data-end={t.end}>
+<section id="lances" class="reader" aria-labelledby="match-title" data-win={t.win} data-miss={t.miss} data-choice={t.choice} data-correct={t.correct}>
   <span id="lance-da-semana" aria-hidden="true"></span>
   <div class="reader-top">
     <div>
@@ -25,11 +26,11 @@ const t=en?{
     </div>
     <div class="score" role="status" hidden>
       <span class="label">{t.result}</span>
-      <strong><span data-score>0</span> / {plays.length}</strong>
+      <strong><span data-score>0</span> / {dailySize}</strong>
     </div>
   </div>
   <nav class="modes" hidden aria-label={en?'Choose a challenge':'Escolha um desafio'}>
-    <a href="#lances">{en?'Six plays':'Seis lances'}</a>
+    <a href="#lances">{en?'Daily six':'Seis do dia'}</a>
     <a href="#lance-da-semana">
       <svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="1.9" fill="none" aria-hidden="true">
         <path d="M12 7H3v5h5a6.5 6.5 0 1 0 6-5H12Zm1-3-1-3m5 3 2-3m0 6 4-1"/>
@@ -37,13 +38,38 @@ const t=en?{
       </svg>
       {en?'Play of the week':'Lance da semana'}
     </a>
-    <span>{en?'Changes on Mondays':'Muda às segundas'}</span>
+    <span data-timing>{en?'New round at midnight, Brasília time':'Nova rodada à meia-noite, no horário de Brasília'}</span>
+    <span data-timing hidden>{en?'Changes on Mondays':'Muda às segundas'}</span>
   </nav>
+  <div class="final-card" hidden>
+    <svg viewBox="0 0 120 112" fill="none" aria-hidden="true">
+      <g stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M35 25H15q0 30 28 33m42-33h20q0 30-28 33M60 67v15M42 93h36m-30-8h24"/>
+        <path d="M33 16h54c0 36-12 51-27 51S33 52 33 16Z" fill="currentColor"/>
+        <path d="M9 65l-5 3m102 6 6 4M14 8l5 4m79 1 6-6M27 76l-4 7m66-20 7 4"/>
+      </g>
+      <path d="m60 25 4 9 10 1-8 7 2 10-8-5-9 5 2-10-7-7 10-1Z" fill="#0b4639"/>
+    </svg>
+    <div class="final-copy">
+      <h3 tabindex="-1">{t.end}</h3>
+      <p class="total">{t.result} <strong data-total></strong></p>
+      <p>{t.tomorrow}</p>
+      <div class="play-tools">
+        <button type="button" class="review" aria-controls="reader-plays" aria-expanded="false" data-open={t.review} data-close={t.close}>{t.review}</button>
+        <a href="#lance-da-semana">{en?'Play of the week':'Lance da semana'} →</a>
+      </div>
+    </div>
+  </div>
+  <div class="last-note" hidden>
+    <strong>{en?'Play 6':'Lance 6'} · <span></span></strong>
+    <p></p>
+  </div>
+  <div id="reader-plays">
   {[...plays,...rounds].map((play,i)=>{
     const weekly=i>=plays.length;
     const copy=en?play.en:play.pt;
     const article=cards.find(card=>card.id===play.article);
-    return <div class="move" hidden={weekly} data-weekly={weekly?"true":undefined} data-answer={play.answer} aria-labelledby={'play-title-'+i}>
+    return <div class="move" hidden={i>=dailySize} data-weekly={weekly?"true":undefined} data-answer={play.answer} aria-labelledby={'play-title-'+i}>
       <div class="tactics">
         <svg aria-hidden="true" viewBox="0 0 400 244" class="pitch">
           <defs>
@@ -85,7 +111,7 @@ const t=en?{
         </div>}
       </div>
       <div class="play-copy">
-        <span class="label">{weekly?(en?'You make the call':'Apita você'):t.play+' '+(i+1)+'/'+plays.length} · {play.source==='FIFA'?t.tactics:t.rules}</span>
+        <span class="label">{weekly?(en?'You make the call':'Apita você'):t.play+' '+(i%dailySize+1)+'/'+dailySize} · {play.source==='FIFA'?t.tactics:t.rules}</span>
         <h3 id={'play-title-'+i} tabindex="-1">{copy.title}</h3>
         <p>{copy.scene}</p>
         <p class="prompt" id={'prompt-'+i}>{copy.question}</p>
@@ -97,100 +123,23 @@ const t=en?{
         </details>
         <div class="decision" tabindex="-1" hidden>
           <strong></strong>
+          <div class="choice-note"></div>
           <p>{copy.tip}</p>
         </div>
         <div class="play-tools">
-          <button class="advance" type="button" hidden>{weekly?(en?'Back to six plays':'Voltar aos seis lances'):i+1===plays.length?t.restart:t.next} <span aria-hidden="true">→</span></button>
+          <button class="advance" type="button" hidden>{weekly?(en?'Back to six plays':'Voltar aos seis lances'):t.next} <span aria-hidden="true">→</span></button>
           {article?.href&&<a href={article.href}>{t.read}</a>}
           <a href={play.url} target="_blank" rel="noopener noreferrer">{play.source} <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 14 14 2M3 2H14V13"/></svg></a>
         </div>
       </div>
     </div>
   })}
+  </div>
 </section>
 <script>
-  import {roundOfWeek} from '../lib/week-index.mjs';
+  import {initReader} from '../lib/reader-client';
   const reader=document.querySelector<HTMLElement>('#lances');
-  if(reader){
-    const moves=Array.from(reader.querySelectorAll<HTMLElement>('.move:not([data-weekly])'));
-    const weekly=Array.from(reader.querySelectorAll<HTMLElement>('[data-weekly]'));
-    const menu=reader.querySelector<HTMLElement>('.modes')!;
-    const modeLinks=menu.querySelectorAll('a');
-    const board=reader.querySelector<HTMLElement>('.score')!;
-    let active=0;
-    function selectMode(){
-      const useWeek=location.hash==='#lance-da-semana';
-      const index=roundOfWeek(new Date(),weekly.length);
-      moves.forEach((el,i)=>el.hidden=useWeek||i!==active);
-      weekly.forEach((el,i)=>el.hidden=!useWeek||i!==index);
-      board.hidden=useWeek;
-      modeLinks.forEach((link,i)=>link.setAttribute('aria-current',String(i===Number(useWeek))));
-    }
-    const score=reader.querySelector<HTMLElement>('[data-score]')!;
-    let hits=0;
-    function show(index:number,initial=false){
-      active=index;
-      selectMode();
-      const current=moves[index];
-      current.classList.remove('answered');
-      current.querySelector<HTMLElement>('.decision')!.hidden=true;
-      current.querySelector<HTMLElement>('.advance')!.hidden=true;
-      current.querySelectorAll<HTMLButtonElement>('.choices button').forEach(btn=>{
-        btn.disabled=false;
-        btn.classList.remove('correct','wrong');
-        btn.querySelector('b')!.textContent=btn.dataset.letter!;
-      });
-      if(!index){hits=0;score.textContent='0';}
-      if(!initial){
-        current.querySelector('h3')!.focus({preventScroll:true});
-        (index?current:reader!).scrollIntoView({block:'start'});
-      }
-    }
-    [...moves,...weekly].forEach((move,i)=>{
-      const isWeek=move.hasAttribute('data-weekly');
-      const choices=move.querySelector<HTMLElement>('.choices')!;
-      const buttons=choices.querySelectorAll('button');
-      const note=move.querySelector<HTMLElement>('.decision')!;
-      const next=move.querySelector<HTMLButtonElement>('.advance')!;
-      const answer=Number(move.dataset.answer);
-      buttons.forEach((btn,j)=>{
-        btn.dataset.letter=btn.querySelector('b')!.textContent!;
-        btn.addEventListener('click',()=>{
-          if(move.classList.contains('answered'))return;
-          move.classList.add('answered');
-          const won=j===answer;
-          if(won&&!isWeek)hits++;
-          score.textContent=String(hits);
-          buttons.forEach(el=>el.disabled=true);
-          buttons[answer].classList.add('correct');
-          buttons[answer].querySelector('b')!.textContent='✓';
-          if(!won){
-            btn.classList.add('wrong');
-            btn.querySelector('b')!.textContent='×';
-          }
-          const verdict=won?reader.dataset.win:reader.dataset.miss+' · '+buttons[answer].textContent!.slice(1);
-          const final=i===moves.length-1?' · '+reader.dataset.end+' '+hits+'/'+moves.length:'';
-          note.querySelector('strong')!.textContent=verdict+final;
-          note.hidden=next.hidden=false;
-          note.focus({preventScroll:true});
-          if(next.getBoundingClientRect().bottom>window.innerHeight)next.scrollIntoView({block:'nearest'});
-        });
-      });
-      next.addEventListener('click',()=>{
-        if(isWeek){
-          location.hash='lances';
-          modeLinks[0].focus({preventScroll:true});
-        }else show((i+1)%moves.length);
-      });
-      move.querySelector<HTMLElement>('.fallback')!.hidden=true;
-      choices.hidden=false;
-    });
-    menu.hidden=false;
-    window.addEventListener('hashchange',selectMode);
-    window.addEventListener('pageshow',selectMode);
-    document.addEventListener('visibilitychange',()=>{if(!document.hidden)selectMode()});
-    show(0,true);
-  }
+  if(reader)initReader(reader);
 </script>
 <style>
   .reader {margin:var(--editorial-space) 0;scroll-margin-top:1rem;border-block:2px solid var(--blog-text)}
@@ -241,7 +190,21 @@ const t=en?{
   .decision:focus,h3:focus {outline:none}
   .decision:focus-visible,h3:focus-visible {outline:2px solid var(--blog-text);outline-offset:.25rem}
   .play-tools {margin-top:.8rem}
-  .advance {border:none;padding:.5rem 1.15rem;border-radius:8rem;color:var(--street-ink);background:var(--street-gold)}
+  .choice-note {margin-top:.42rem;font-weight:650;font-size:.95rem;line-height:1.52}
+  .final-card {scroll-margin-top:1rem;display:flex;align-items:center;gap:clamp(1rem,3vw,2.5rem);margin:1.4rem 0;padding:clamp(1.35rem,3.3vw,2.8rem);border-radius:.85rem;background:repeating-linear-gradient(112deg,#0d4d41 0 4.7rem,#0b483b 4.7rem 9.4rem);color:#fff9e8;box-shadow:0 .28rem 0 var(--street-gold)}
+  .final-card svg {color:#ffd663;width:clamp(5rem,13vw,9rem);flex:none}
+  .final-card h3,.final-card a {color:inherit}
+  .final-card h3:focus-visible {outline-color:currentColor}
+  .final-card .total {font-weight:700;color:#ffdb79;font-size:1.19rem}
+  .final-card .play-tools {margin-top:1.12rem;gap:.3rem 1.3rem}
+  .last-note {padding:.45rem 0 1.6rem;max-width:74ch}
+  .last-note strong {font:700 1.28rem/1.22 var(--street-type)}
+  @media(max-width:600px) {
+    .final-card {display:block;padding:1.2rem}
+    .final-card svg {width:4.25rem}
+    .final-card .play-tools>* {width:100%;justify-content:center}
+  }
+  .review,.advance {border:none;padding:.5rem 1.15rem;border-radius:8rem;color:var(--street-ink);background:var(--street-gold)}
   .play-tools a {display:inline-flex;align-items:center;gap:.24rem;min-height:44px;font-size:.87rem;font-weight:750;text-decoration:underline;text-underline-offset:.24rem}
   @media(max-width:800px) {
     .move {grid-template-columns:1fr;padding:1.1rem 0;gap:1rem}

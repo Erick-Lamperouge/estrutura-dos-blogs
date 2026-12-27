@@ -28,6 +28,7 @@ try{
     const expectedStories=motif==='pitch'?localized.length:fixture.preview.cards.length;
     const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1,colorScheme:'light'});
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
+    if(name==='futebolando-english')await page.clock.setFixedTime(new Date('2026-12-29T12:00:00Z'));
     await page.goto(origin+route,{waitUntil:'networkidle'});
     assert.equal(await page.locator('html').getAttribute('lang'),locale);
     assert.equal(await page.locator('body').getAttribute('data-motif'),motif);
@@ -84,29 +85,47 @@ try{
       assert.equal(await invite.getAttribute('href'),'#lances');
       assert.ok(await invite.evaluate(el=>getComputedStyle(el).color!==getComputedStyle(el).backgroundColor));
       const quiz=page.locator('#lances');
-      const answers=[1,0,0,1,1,0];
-      assert.equal(await quiz.locator('.move:not([data-weekly])').count(),answers.length);
       assert.equal(await quiz.locator('[data-weekly]').count(),8);
-      for(const [i,answer] of answers.entries()){
+      const chosen=[];
+      for(let i=0;i<6;i++){
         const current=quiz.locator('.move:visible');
         assert.equal(await current.locator('.choices button').count(),2);
-        await current.locator('.choices button').nth(i?answer:1-answer).click();
-        assert.equal(await current.locator('.choices button:disabled').count(),2);
-        assert.equal(await quiz.locator('[data-score]').innerText(),String(i));
-        assert.ok(await current.locator('.decision').isVisible());
-        await current.locator('.advance').click();
+        const answer=Number(await current.getAttribute('data-answer'));
+        const button=current.locator('.choices button').nth(i?answer:1-answer);
+        chosen.push((await button.textContent()).slice(1).trim());
+        await button.click();
+        assert.equal(await quiz.locator('[data-score]').textContent(),String(i));
+        if(i<5){
+          assert.equal(await current.locator('.choices button:disabled').count(),2);
+          assert.ok(await current.locator('.decision').isVisible());
+          await current.locator('.advance').click();
+        }
       }
-      assert.equal(await quiz.locator('[data-score]').innerText(),'0');
-      assert.ok(await quiz.locator('.choices button').first().isEnabled());
+      const result=quiz.locator('.final-card');
+      assert.ok(await result.isVisible());
+      assert.match(await result.innerText(),locale==='en'?/tomorrow/:/Amanhã/);
+      assert.equal(await result.locator('[data-total]').textContent(),'5 / 6');
+      assert.equal(await quiz.locator('.move:visible').count(),0);
+      assert.ok(await quiz.locator('.last-note').isVisible());
+      await result.locator('.review').click();
+      assert.equal(await quiz.locator('.move:visible').count(),6);
+      assert.equal(await quiz.locator('.choices:visible button:disabled').count(),12);
+      assert.equal(await quiz.locator('.advance:visible').count(),0);
+      for(const [i,el] of (await quiz.locator('.move:visible .choice-note').all()).entries()){
+        assert.ok((await el.textContent()).includes(chosen[i]));
+      }
+      await result.locator('.review').click();
+      await page.reload({waitUntil:'networkidle'});
+      assert.ok(await result.isVisible());
       await quiz.locator('.modes a').last().click();
       const weekly=quiz.locator('[data-weekly]:visible');
       await weekly.locator('.choices button').first().click();
       assert.ok(await weekly.locator('.decision').isVisible());
-      assert.ok(await quiz.locator('.score').isHidden());
+      assert.ok(await result.isHidden());
       await weekly.locator('.advance').click();
-      await quiz.locator('.score').waitFor({state:'visible'});
-      assert.equal(await quiz.locator('[data-score]').innerText(),'0');
-      assert.equal(await quiz.locator('.move:visible').count(),1);
+      await result.waitFor({state:'visible'});
+      assert.equal(await result.locator('[data-total]').textContent(),'5 / 6');
+      assert.equal(await quiz.locator('.move:visible').count(),0);
       const agenda=page.locator('#agenda');
       for(const key of ['wwc','ucl']){
         await agenda.locator('[data-pick='+key+']').click();
