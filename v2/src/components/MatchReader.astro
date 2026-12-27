@@ -1,4 +1,5 @@
 ---
+import {rounds} from '../lib/referee-rounds.mjs';
 import {plays} from '../lib/match-reader.mjs';
 const {locale,cards}=Astro.props;
 const en=locale==='en';
@@ -15,6 +16,7 @@ const t=en?{
 };
 ---
 <section id="lances" class="reader" aria-labelledby="match-title" data-win={t.win} data-miss={t.miss} data-end={t.end}>
+  <span id="lance-da-semana" aria-hidden="true"></span>
   <div class="reader-top">
     <div>
       <span class="label">{t.label}</span>
@@ -26,10 +28,22 @@ const t=en?{
       <strong><span data-score>0</span> / {plays.length}</strong>
     </div>
   </div>
-  {plays.map((play,i)=>{
+  <nav class="modes" hidden aria-label={en?'Choose a challenge':'Escolha um desafio'}>
+    <a href="#lances">{en?'Six plays':'Seis lances'}</a>
+    <a href="#lance-da-semana">
+      <svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="1.9" fill="none" aria-hidden="true">
+        <path d="M12 7H3v5h5a6.5 6.5 0 1 0 6-5H12Zm1-3-1-3m5 3 2-3m0 6 4-1"/>
+        <circle cx="14.5" cy="13.5" r="2.7"/>
+      </svg>
+      {en?'Play of the week':'Lance da semana'}
+    </a>
+    <span>{en?'Changes on Mondays':'Muda às segundas'}</span>
+  </nav>
+  {[...plays,...rounds].map((play,i)=>{
+    const weekly=i>=plays.length;
     const copy=en?play.en:play.pt;
     const article=cards.find(card=>card.id===play.article);
-    return <div class="move" data-answer={play.answer} aria-labelledby={'play-title-'+i}>
+    return <div class="move" hidden={weekly} data-weekly={weekly?"true":undefined} data-answer={play.answer} aria-labelledby={'play-title-'+i}>
       <div class="tactics">
         <svg aria-hidden="true" viewBox="0 0 400 244" class="pitch">
           <defs>
@@ -71,7 +85,7 @@ const t=en?{
         </div>}
       </div>
       <div class="play-copy">
-        <span class="label">{t.play} {i+1}/{plays.length} · {play.source==='FIFA'?t.tactics:t.rules}</span>
+        <span class="label">{weekly?(en?'You make the call':'Apita você'):t.play+' '+(i+1)+'/'+plays.length} · {play.source==='FIFA'?t.tactics:t.rules}</span>
         <h3 id={'play-title-'+i} tabindex="-1">{copy.title}</h3>
         <p>{copy.scene}</p>
         <p class="prompt" id={'prompt-'+i}>{copy.question}</p>
@@ -86,7 +100,7 @@ const t=en?{
           <p>{copy.tip}</p>
         </div>
         <div class="play-tools">
-          <button class="advance" type="button" hidden>{i+1===plays.length?t.restart:t.next} <span aria-hidden="true">→</span></button>
+          <button class="advance" type="button" hidden>{weekly?(en?'Back to six plays':'Voltar aos seis lances'):i+1===plays.length?t.restart:t.next} <span aria-hidden="true">→</span></button>
           {article?.href&&<a href={article.href}>{t.read}</a>}
           <a href={play.url} target="_blank" rel="noopener noreferrer">{play.source} <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 14 14 2M3 2H14V13"/></svg></a>
         </div>
@@ -95,13 +109,28 @@ const t=en?{
   })}
 </section>
 <script>
+  import {roundOfWeek} from '../lib/week-index.mjs';
   const reader=document.querySelector<HTMLElement>('#lances');
   if(reader){
-    const moves=Array.from(reader.querySelectorAll<HTMLElement>('.move'));
+    const moves=Array.from(reader.querySelectorAll<HTMLElement>('.move:not([data-weekly])'));
+    const weekly=Array.from(reader.querySelectorAll<HTMLElement>('[data-weekly]'));
+    const menu=reader.querySelector<HTMLElement>('.modes')!;
+    const modeLinks=menu.querySelectorAll('a');
+    const board=reader.querySelector<HTMLElement>('.score')!;
+    let active=0;
+    function selectMode(){
+      const useWeek=location.hash==='#lance-da-semana';
+      const index=roundOfWeek(new Date(),weekly.length);
+      moves.forEach((el,i)=>el.hidden=useWeek||i!==active);
+      weekly.forEach((el,i)=>el.hidden=!useWeek||i!==index);
+      board.hidden=useWeek;
+      modeLinks.forEach((link,i)=>link.setAttribute('aria-current',String(i===Number(useWeek))));
+    }
     const score=reader.querySelector<HTMLElement>('[data-score]')!;
     let hits=0;
     function show(index:number,initial=false){
-      moves.forEach((move,i)=>move.hidden=i!==index);
+      active=index;
+      selectMode();
       const current=moves[index];
       current.classList.remove('answered');
       current.querySelector<HTMLElement>('.decision')!.hidden=true;
@@ -117,7 +146,8 @@ const t=en?{
         (index?current:reader!).scrollIntoView({block:'start'});
       }
     }
-    moves.forEach((move,i)=>{
+    [...moves,...weekly].forEach((move,i)=>{
+      const isWeek=move.hasAttribute('data-weekly');
       const choices=move.querySelector<HTMLElement>('.choices')!;
       const buttons=choices.querySelectorAll('button');
       const note=move.querySelector<HTMLElement>('.decision')!;
@@ -129,7 +159,7 @@ const t=en?{
           if(move.classList.contains('answered'))return;
           move.classList.add('answered');
           const won=j===answer;
-          if(won)hits++;
+          if(won&&!isWeek)hits++;
           score.textContent=String(hits);
           buttons.forEach(el=>el.disabled=true);
           buttons[answer].classList.add('correct');
@@ -146,17 +176,39 @@ const t=en?{
           if(next.getBoundingClientRect().bottom>window.innerHeight)next.scrollIntoView({block:'nearest'});
         });
       });
-      next.addEventListener('click',()=>show((i+1)%moves.length));
+      next.addEventListener('click',()=>{
+        if(isWeek){
+          location.hash='lances';
+          modeLinks[0].focus({preventScroll:true});
+        }else show((i+1)%moves.length);
+      });
       move.querySelector<HTMLElement>('.fallback')!.hidden=true;
       choices.hidden=false;
     });
-    reader.querySelector<HTMLElement>('.score')!.hidden=false;
+    menu.hidden=false;
+    window.addEventListener('hashchange',selectMode);
+    window.addEventListener('pageshow',selectMode);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)selectMode()});
     show(0,true);
   }
 </script>
 <style>
   .reader {margin:var(--editorial-space) 0;scroll-margin-top:1rem;border-block:2px solid var(--blog-text)}
   .reader [hidden] {display:none}
+  .reader {position:relative}
+  #lance-da-semana {position:absolute;top:0;scroll-margin-top:1rem}
+  .modes {display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;padding:1.15rem 0 .1rem}
+  .modes a {min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;padding:.45rem 1.15rem;border:1px solid var(--street-rule);border-radius:2rem;font-size:.94rem;font-weight:750}
+  .modes a[aria-current=true] {background:var(--blog-text);color:var(--blog-background)}
+  .modes a:is(:focus-visible,:hover) {background:var(--street-gold);color:var(--street-ink)}
+  .modes span {font-size:.8rem;margin-left:.28rem;font-weight:600}
+  .move[data-weekly] .label {color:var(--street-label)}
+  @media(max-width:540px){
+    .modes {gap:.4rem}
+    .modes a {font-size:.84rem;padding:.43rem .71rem}
+    .modes span {flex-basis:100%}
+  }
+  @media(max-width:360px){.modes a svg {display:none}}
   .reader-top,.play-tools,.key {display:flex;align-items:center;gap:.5rem 1rem;flex-wrap:wrap}
   .reader-top {justify-content:space-between;padding:1.25rem 0;border-bottom:1px dashed var(--street-rule)}
   .reader-top>div:first-child {flex:1;min-width:min(18rem,100%)}
@@ -168,7 +220,7 @@ const t=en?{
   p {margin:.55rem 0 0;font-size:1rem;line-height:1.5}
   .prompt {font-weight:700}
   .move {scroll-margin-top:1rem;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(1.25rem,4vw,3.5rem);padding:1.7rem 0;align-items:center}
-  .move+.move {border-top:1px dashed var(--street-rule)}
+  .move:not([hidden])+.move {border-top:1px dashed var(--street-rule)}
   .pitch {display:block;width:100%;background:#116252;border-radius:.7rem;box-shadow:0 .3rem 0 var(--street-ink)}
   .pitch text {text-anchor:middle;fill:#102421;font:800 16px/1 "Inter Variable",sans-serif}
   .pitch .zoom-label text {fill:#fff7e3;font-size:18px}

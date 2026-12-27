@@ -85,7 +85,8 @@ try{
       assert.ok(await invite.evaluate(el=>getComputedStyle(el).color!==getComputedStyle(el).backgroundColor));
       const quiz=page.locator('#lances');
       const answers=[1,0,0,1,1,0];
-      assert.equal(await quiz.locator('.move').count(),answers.length);
+      assert.equal(await quiz.locator('.move:not([data-weekly])').count(),answers.length);
+      assert.equal(await quiz.locator('[data-weekly]').count(),8);
       for(const [i,answer] of answers.entries()){
         const current=quiz.locator('.move:visible');
         assert.equal(await current.locator('.choices button').count(),2);
@@ -97,6 +98,15 @@ try{
       }
       assert.equal(await quiz.locator('[data-score]').innerText(),'0');
       assert.ok(await quiz.locator('.choices button').first().isEnabled());
+      await quiz.locator('.modes a').last().click();
+      const weekly=quiz.locator('[data-weekly]:visible');
+      await weekly.locator('.choices button').first().click();
+      assert.ok(await weekly.locator('.decision').isVisible());
+      assert.ok(await quiz.locator('.score').isHidden());
+      await weekly.locator('.advance').click();
+      await quiz.locator('.score').waitFor({state:'visible'});
+      assert.equal(await quiz.locator('[data-score]').innerText(),'0');
+      assert.equal(await quiz.locator('.move:visible').count(),1);
       const agenda=page.locator('#agenda');
       for(const key of ['wwc','ucl']){
         await agenda.locator('[data-pick='+key+']').click();
