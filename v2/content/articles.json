@@ -1399,7 +1399,7 @@
     "category": "futebol-brasileiro",
     "format": "guia",
     "status": "draft",
-    "preparedAt": "2026-12-21",
+    "preparedAt": "2026-12-29",
     "reviewedAt": null,
     "previewCardIndex": null,
     "media": null,
@@ -1408,7 +1408,7 @@
         "id": "cbf-conselho-2027",
         "title": "CBF — Conselho Técnico: novidades do Brasileirão de 2027 (18 de dezembro de 2026)",
         "url": "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro-serie-a/a/conselho-tecnico-cbf-apresenta-novidades-do-brasileirao-de-2027",
-        "checkedAt": "2026-12-21"
+        "checkedAt": "2026-12-29"
       },
       {
         "id": "cbf-rec-2027",
@@ -1424,7 +1424,8 @@
       }
     ],
     "related": [
-      "libertadores-format"
+      "libertadores-format",
+      "brasileirao-financial-sustainability-2027"
     ],
     "editions": {
       "pt-BR": {
@@ -1483,6 +1484,20 @@
             "sourceIds": [
               "cbf-rec-2027",
               "cbf-conselho-2027"
+            ]
+          },
+          {
+            "id": "listas",
+            "role": "rule",
+            "heading": "Como funcionarão as listas de inscrição?",
+            "paragraphs": [
+              "Contratar não é o mesmo que poder escalar. De acordo com a atualização apresentada pela CBF em 18 de dezembro, cada clube poderá inscrever até 30 atletas sem restrição de idade na Lista A e até 20 jogadores sub-23, nascidos a partir de 2004, na Lista B. São, portanto, até 50 atletas, observadas as condições de cada lista.",
+              "Além disso, as inscrições poderão ser realizadas até 7 de outubro, antes da 30ª rodada, e as alterações até 17 de outubro, antes da 32ª rodada. A Lista A admite até oito substituições; na Lista B, não há limite de substituições. A movimentação entre as listas não é contabilizada como substituição.",
+              "Vale ressaltar que o comunicado de 18 de dezembro esclarece o critério etário da Lista B em relação à redação anterior do regulamento. Assim, além da negociação, é necessário observar a disponibilidade de vagas, a elegibilidade dos atletas e os prazos previstos pela CBF."
+            ],
+            "sourceIds": [
+              "cbf-conselho-2027",
+              "cbf-rec-2027"
             ]
           },
           {
@@ -1559,6 +1574,20 @@
             ]
           },
           {
+            "id": "squad-lists",
+            "role": "rule",
+            "heading": "How will the registration lists work?",
+            "paragraphs": [
+              "Signing a player is not the same as being able to field him. According to the CBF's update of 18 December, each club may register up to 30 players without an age restriction on List A and up to 20 under-23 players born in 2004 or later on List B. That means a maximum of 50 players, subject to the conditions of each list.",
+              "Registrations may be made until 7 October, before round 30, and changes until 17 October, before round 32. List A permits up to eight replacements, while List B has no replacement limit. Moving a player between the lists does not count as a replacement.",
+              "It is worth noting that the 18 December announcement clarifies List B's age requirement relative to the earlier wording of the regulations. In addition to negotiating a transfer, clubs must therefore consider the available places, player eligibility and the CBF's deadlines."
+            ],
+            "sourceIds": [
+              "cbf-conselho-2027",
+              "cbf-rec-2027"
+            ]
+          },
+          {
             "id": "limits",
             "role": "limitations",
             "heading": "What else needs to be considered?",
@@ -1568,6 +1597,174 @@
             ],
             "sourceIds": [
               "cbf-rec-2027",
+              "cbf-conselho-2027"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "blog": "futebolando",
+    "id": "brasileirao-financial-sustainability-2027",
+    "category": "gestao",
+    "format": "guia",
+    "status": "draft",
+    "preparedAt": "2026-12-29",
+    "reviewedAt": null,
+    "previewCardIndex": null,
+    "media": null,
+    "sources": [
+      {
+        "id": "cbf-ssf",
+        "title": "CBF — Apresentação do Sistema de Sustentabilidade Financeira do Futebol Brasileiro (26 de novembro de 2025)",
+        "url": "https://www.cbf.com.br/a-cbf/noticias/informes-cbf/a/cbf-apresenta-sistema-de-sustentabilidade-financeira-do-futebol-brasileiro",
+        "checkedAt": "2026-12-29"
+      },
+      {
+        "id": "cbf-conselho-2027",
+        "title": "CBF — Conselho Técnico: novidades do Brasileirão de 2027 (18 de dezembro de 2026)",
+        "url": "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro-serie-a/a/conselho-tecnico-cbf-apresenta-novidades-do-brasileirao-de-2027",
+        "checkedAt": "2026-12-29"
+      }
+    ],
+    "related": [
+      "brasileirao-transferencias-2027"
+    ],
+    "editions": {
+      "pt-BR": {
+        "slug": "brasileirao-2027-fair-play-financeiro",
+        "title": "Fair play financeiro no Brasileirão 2027: quando as dívidas podem custar pontos?",
+        "summary": "A situação financeira de um clube poderá repercutir diretamente na classificação da Série A. Entenda em quais circunstâncias a CBF prevê a perda de pontos em 2027.",
+        "sections": [
+          {
+            "id": "contexto",
+            "role": "context",
+            "heading": "O que as finanças têm a ver com a classificação?",
+            "paragraphs": [
+              "Uma equipe pode vencer dentro de campo e, ainda assim, enfrentar dificuldades para manter seus resultados na classificação. A partir de 2027, determinadas situações financeiras poderão comprometer a pontuação de um clube no Brasileirão.",
+              "Nesse contexto, a CBF apresentou, em novembro de 2025, o Sistema de Sustentabilidade Financeira (SSF), que prevê a implementação gradual de medidas relacionadas às dívidas, aos gastos com o futebol e ao equilíbrio das contas dos clubes."
+            ],
+            "sourceIds": [
+              "cbf-ssf",
+              "cbf-conselho-2027"
+            ]
+          },
+          {
+            "id": "regra",
+            "role": "rule",
+            "heading": "Em quais situações um clube poderá perder pontos?",
+            "paragraphs": [
+              "No Conselho Técnico de 18 de dezembro de 2026, a CBF anunciou que, em 2027, atrasos superiores a 60 dias no pagamento de parcelas de um plano de recuperação ou reestruturação devidas a credores do futebol, como outros clubes, jogadores e integrantes da comissão técnica, poderão resultar na retirada de seis pontos.",
+              "Não se trata, portanto, de uma punição automática por qualquer dívida. Antes da decisão, o clube terá dez dias para demonstrar a inexistência do atraso. A dedução será aplicada uma única vez na temporada, e o pagamento posterior não restituirá os pontos."
+            ],
+            "sourceIds": [
+              "cbf-conselho-2027"
+            ]
+          },
+          {
+            "id": "exemplo",
+            "role": "example",
+            "heading": "Como isso afetaria a classificação?",
+            "paragraphs": [
+              "Imagine que uma equipe tenha conquistado 35 pontos dentro de campo. Caso se enquadre nessa hipótese e receba a punição de seis pontos, sua pontuação na tabela passará a ser 29.",
+              "Consequentemente, a medida poderá interferir na disputa por uma vaga em competições continentais ou mesmo na luta contra o rebaixamento. Trata-se de um exemplo hipotético, e não da situação de um clube específico."
+            ],
+            "sourceIds": [
+              "cbf-conselho-2027"
+            ]
+          },
+          {
+            "id": "contratacoes",
+            "role": "analysis",
+            "heading": "O que muda para as contratações?",
+            "paragraphs": [
+              "Além da possível perda de pontos, a CBF anunciou medidas emergenciais para clubes em recuperação judicial ou extrajudicial, ou em processo coletivo de pagamento perante a Câmara Nacional de Resolução de Disputas (CNRD). Nessas situações, a contratação de atletas poderá ser restringida, de modo que novas inscrições e aquisições sejam proporcionais às saídas e às vendas.",
+              "Desse modo, a administração do elenco passa a exigir atenção não apenas às necessidades esportivas da equipe, mas também às condições financeiras e às regras aplicáveis."
+            ],
+            "sourceIds": [
+              "cbf-conselho-2027"
+            ]
+          },
+          {
+            "id": "limites",
+            "role": "limitations",
+            "heading": "O que é importante distinguir?",
+            "paragraphs": [
+              "As medidas anunciadas para 2027 não devem ser confundidas com as regras previstas para 2028, quando a própria iniciativa de entrar em recuperação ou reestruturação, nas hipóteses indicadas pela CBF, poderá acarretar a dedução de nove pontos.",
+              "Por fim, ao analisar o caso de um clube, é necessário considerar a regulamentação vigente, a natureza da dívida e os procedimentos estabelecidos pela CBF. A existência de dificuldades financeiras, por si só, não implica a perda de pontos."
+            ],
+            "sourceIds": [
+              "cbf-ssf",
+              "cbf-conselho-2027"
+            ]
+          }
+        ]
+      },
+      "en": {
+        "slug": "brasileirao-2027-financial-fair-play",
+        "title": "Financial fair play in Brazil's 2027 league: when can debt cost a club points?",
+        "summary": "A club's financial situation may directly affect its position in the Série A standings. Understand the circumstances in which the CBF has announced points deductions for 2027.",
+        "sections": [
+          {
+            "id": "context",
+            "role": "context",
+            "heading": "What do finances have to do with the standings?",
+            "paragraphs": [
+              "A team may win on the pitch and yet face difficulties in keeping the points it has earned in the standings. From 2027, certain financial circumstances may affect a club's points total in the Brasileirão.",
+              "In this context, in November 2025 the CBF introduced its Financial Sustainability System (SSF), which provides for the gradual implementation of measures concerning debt, football expenditure and clubs' financial balance."
+            ],
+            "sourceIds": [
+              "cbf-ssf",
+              "cbf-conselho-2027"
+            ]
+          },
+          {
+            "id": "rule",
+            "role": "rule",
+            "heading": "When could a club lose points?",
+            "paragraphs": [
+              "At the Technical Council meeting on 18 December 2026, the CBF announced that, in 2027, instalments under a recovery or restructuring plan that are more than 60 days overdue to football creditors, such as other clubs, players and coaching staff, could result in a six-point deduction.",
+              "This is not, therefore, an automatic penalty for any kind of debt. Before a decision, a club will have ten days to demonstrate that the payment is not overdue. The deduction will be applied only once per season, and making the payment later will not restore the points."
+            ],
+            "sourceIds": [
+              "cbf-conselho-2027"
+            ]
+          },
+          {
+            "id": "example",
+            "role": "example",
+            "heading": "How would this affect the standings?",
+            "paragraphs": [
+              "Imagine a team has earned 35 points on the pitch. If the circumstances described above apply and it receives a six-point penalty, its points total in the table would fall to 29.",
+              "Consequently, the measure could affect the race for a place in continental competitions or even the fight against relegation. This is a hypothetical example, not the situation of any particular club."
+            ],
+            "sourceIds": [
+              "cbf-conselho-2027"
+            ]
+          },
+          {
+            "id": "transfers",
+            "role": "analysis",
+            "heading": "What changes for player signings?",
+            "paragraphs": [
+              "In addition to the possible points deduction, the CBF announced emergency measures for clubs undergoing judicial or extrajudicial recovery, or a collective payment process before the National Dispute Resolution Chamber (CNRD). In such situations, signings may be restricted so that new registrations and acquisitions are proportionate to departures and sales.",
+              "Squad management therefore requires attention not only to a team's sporting needs, but also to its finances and the applicable rules."
+            ],
+            "sourceIds": [
+              "cbf-conselho-2027"
+            ]
+          },
+          {
+            "id": "limits",
+            "role": "limitations",
+            "heading": "What distinctions matter?",
+            "paragraphs": [
+              "The measures announced for 2027 should not be confused with those envisaged for 2028, when a club's own decision to enter recovery or restructuring, in the circumstances specified by the CBF, could result in a nine-point deduction.",
+              "Finally, when assessing a particular club's situation, it is necessary to consider the rules in force, the nature of the debt and the procedures established by the CBF. Financial difficulties alone do not mean a club will lose points."
+            ],
+            "sourceIds": [
+              "cbf-ssf",
               "cbf-conselho-2027"
             ]
           }

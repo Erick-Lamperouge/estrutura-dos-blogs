@@ -349,12 +349,12 @@
     },
     {
       "articleId": "brasileirao-transferencias-2027",
-      "fingerprint": "6ab2153c47b25dfde63d944b1680fc70b6325a64a2faf5232de4df2ea769128b",
+      "fingerprint": "983fd10102eb5be9095d941ae6da5c0233c0180281a4d2b6bfbbf4db65dabb6a",
       "state": "published",
       "review": {
         "by": "Erick Lamperouge",
-        "date": "2026-12-21",
-        "reference": "Material em português e inglês apresentado para revisão no boletim de 21/12/2026; autorização efetiva do responsável para prosseguir e publicar, com adequação editorial da linguagem solicitada na mesma decisão."
+        "date": "2026-12-29",
+        "reference": "O responsável confirmou a revisão dos dois materiais do boletim de 28/12/2026 (\"Revisei, tudo certo\") e autorizou expressamente a publicação em 29/12/2026, com adequação final da linguagem e conferência das fontes oficiais."
       },
       "checks": {
         "facts": true,
@@ -367,13 +367,13 @@
       "localeReviews": {
         "pt-BR": {
           "by": "Erick Lamperouge",
-          "date": "2026-12-21",
-          "reference": "Material em português incluído no lote bilíngue autorizado em 21/12/2026, com revisão final de linguagem delegada."
+          "date": "2026-12-29",
+          "reference": "Edição em português incluída no lote revisto e autorizado; conferência final de precisão e linguagem delegada."
         },
         "en": {
           "by": "Erick Lamperouge",
-          "date": "2026-12-21",
-          "reference": "Material em inglês incluído no lote bilíngue autorizado em 21/12/2026, com revisão final de linguagem delegada."
+          "date": "2026-12-29",
+          "reference": "Edição em inglês incluída no lote bilíngue autorizado; revisão final de tradução e precisão delegada."
         }
       },
       "author": {
@@ -382,11 +382,58 @@
       },
       "release": {
         "by": "Erick Lamperouge",
-        "date": "2026-12-21",
-        "reference": "O responsável autorizou em 21/12/2026 a publicação do material bilíngue apresentado no Boletim Futebolando — Edição 01, solicitando adequação final da linguagem ao seu estilo de escrita."
+        "date": "2026-12-29",
+        "reference": "Publicação dos dois materiais expressamente autorizada pelo responsável em 29/12/2026."
       },
       "publishedAt": "2026-12-21",
-      "modifiedAt": "2026-12-21"
+      "modifiedAt": "2026-12-29",
+      "previousPublication": {
+        "ledgerCommit": "a9408e5b5026c58caa208343a1aad967d2ee3358",
+        "fingerprint": "6ab2153c47b25dfde63d944b1680fc70b6325a64a2faf5232de4df2ea769128b",
+        "publishedAt": "2026-12-21",
+        "modifiedAt": "2026-12-21"
+      }
+    },
+    {
+      "articleId": "brasileirao-financial-sustainability-2027",
+      "fingerprint": "0cc1befb8275e14891abaf8c2fa68ab7e77834c7d6fb28b0379ee8e8c0f38392",
+      "state": "published",
+      "review": {
+        "by": "Erick Lamperouge",
+        "date": "2026-12-29",
+        "reference": "O responsável confirmou a revisão dos dois materiais do boletim de 28/12/2026 (\"Revisei, tudo certo\") e autorizou expressamente a publicação em 29/12/2026, com adequação final da linguagem e conferência das fontes oficiais."
+      },
+      "checks": {
+        "facts": true,
+        "sources": true,
+        "writing": true,
+        "media": true,
+        "rights": true,
+        "humanReview": true
+      },
+      "localeReviews": {
+        "pt-BR": {
+          "by": "Erick Lamperouge",
+          "date": "2026-12-29",
+          "reference": "Edição em português incluída no lote revisto e autorizado; conferência final de precisão e linguagem delegada."
+        },
+        "en": {
+          "by": "Erick Lamperouge",
+          "date": "2026-12-29",
+          "reference": "Edição em inglês incluída no lote bilíngue autorizado; revisão final de tradução e precisão delegada."
+        }
+      },
+      "author": {
+        "type": "Person",
+        "name": "Erick Lamperouge"
+      },
+      "release": {
+        "by": "Erick Lamperouge",
+        "date": "2026-12-29",
+        "reference": "Publicação dos dois materiais expressamente autorizada pelo responsável em 29/12/2026."
+      },
+      "publishedAt": "2026-12-29",
+      "modifiedAt": "2026-12-29"
     }
   ]
 }
